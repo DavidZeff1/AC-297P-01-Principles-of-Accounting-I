@@ -147,7 +147,7 @@
       });
     }
     if (HUB.guides) HUB.guides.bind(body, def, example);
-    setupFocus(body);
+    setupFocus(body, id);
     var lb = document.getElementById("listen-btn");
     lb.addEventListener("click", function () { if (HUB.voice) HUB.voice.listenAll(); });
     if (HUB.voice) HUB.voice.mount("lesson", app, def.pronounce, id);
@@ -156,7 +156,7 @@
 
   /* ---------- focus mode: one section at a time, no site chrome ---------- */
   var focusCtl = null;
-  function setupFocus(body) {
+  function setupFocus(body, id) {
     var secs = Array.prototype.slice.call(body.querySelectorAll("section[data-toc]"));
     if (!secs.length) return;
     var hero = document.querySelector(".lesson-hero"), foot = body.querySelector(".lesson-foot");
