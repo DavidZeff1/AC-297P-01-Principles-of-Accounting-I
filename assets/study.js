@@ -2,6 +2,7 @@
 "use strict";
 const L=H.learn,{state,save,esc,shuffle}=L;
 const money=x=>(x<0?'−':'')+'$'+Math.abs(x).toLocaleString('en-US',{maximumFractionDigits:2});
+const posting=v=>(v>0?'Dr ':'Cr ')+money(Math.abs(v));
 const button=(id,text,secondary=false)=>'<button type="button" data-action="'+id+'" class="btn small '+(secondary?'ghost':'')+'">'+text+'</button>';
 const link=(target,title)=>'<a class="study-link" href="#'+target+'">'+esc(title)+' →</a>';
 const field=(label,prop='')=>'<label>'+esc(label)+'<input type="text" inputmode="decimal" autocomplete="off" '+prop+'></label>';
@@ -25,11 +26,17 @@ function mountDrill(el,id,n=1,guided=true){
  function show(){
   const step=d.steps[i];
   const previous=guided?d.steps.slice(0,i).map(s=>row(s.label,s.value)).join(''):'';
+  const sign=step.label.includes('negative')?button('sign','Change sign ±',true):'';
   el.innerHTML='<div class="eyebrow">'+(guided?'Guided practice':'Independent practice')+' · '+(i+1)+' / '+d.steps.length+'</div><p>'+esc(d.scene)+'</p>'+previous+
-   '<form>'+(step.choices?'<fieldset><legend>'+esc(step.label)+'</legend>'+shuffle(step.choices).map(a=>'<label class="study-choice"><input type="radio" name="pick" value="'+esc(a)+'"> '+esc(a)+'</label>').join('')+'</fieldset>':field(step.label))+
+   '<form>'+(step.choices?'<fieldset><legend>'+esc(step.label)+'</legend>'+shuffle(step.choices).map(a=>'<label class="study-choice"><input type="radio" name="pick" value="'+esc(a)+'"> '+esc(a)+'</label>').join('')+'</fieldset>':field(step.label))+sign+
    '<div class="learn-nav"><button class="btn small">Check answer</button>'+button('hint','Hint',true)+button('reveal','Show solution',true)+'</div></form><div role="status"></div>'+
    (i===0&&guided?button('solo','Try independently',true):'')+
    (last&&i===0?'<div class="hint">Last attempt · '+(last.solo?'Independent':'With guidance')+' · '+new Date(last.at).toLocaleDateString()+'</div>':'');
+  if(sign)el.querySelector('[data-action=sign]').onclick=()=>{
+   const input=el.querySelector('input');
+   input.value=input.value.startsWith('-')?input.value.slice(1):'-'+input.value;
+   input.focus();
+  };
   function nextSet(){mountDrill(el,id,(n+Math.floor(Math.random()*6))%7+1,false);focus(el)}
   function solved(reveal){
    el.querySelector('form').hidden=true;
@@ -74,7 +81,7 @@ function simulator(el,k){
   b=L.workbook(k,p.n);
   const {entries,accounts,report}=b,tasks=entries.concat(report),step=tasks[p.i],posted=entries.slice(0,p.i);
   const balances=Object.entries(b.ledger(p.i)).filter(([,v])=>v!==0),t=balances.reduce((sum,[a,v])=>sum+Math.max(0,v),0);
-  const ledger='<details class="study-detail" '+(!step?'open':'')+'><summary>Ledger & trial balance · '+posted.length+' entries</summary>'+balances.map(([a,v])=>row(a,(v>0?'Dr ':'Cr ')+money(v))).join('')+row('Total debits = total credits',money(t))+'</details>';
+  const ledger='<details class="study-detail" '+(!step?'open':'')+'><summary>Ledger & trial balance · '+posted.length+' entries</summary>'+balances.map(([a,v])=>row(a,posting(v))).join('')+row('Total debits = total credits',money(t))+'</details>';
   const journal=posted.length?'<details class="study-detail"><summary>Posted journal</summary>'+posted.map(x=>'<h4>'+x.date+' · '+x.scene+'</h4>'+solution(x)).join('')+'</details>':'';
   el.innerHTML='<div class="eyebrow">Unit '+k+' · Case '+p.n+'</div><h2>'+b.title+'</h2><p>'+b.intro+'</p>'+ledger+journal;
   if(!step){
@@ -107,7 +114,7 @@ function simulator(el,k){
   form.querySelector('[data-action=hint]').onclick=()=>{help();say(el,step.hint)};
   form.querySelector('[data-action=reveal]').onclick=()=>{help();done(true)};
  };
- function solution(s){return s.lines?s.lines.map(([a,v])=>row(a,(v>0?'Dr ':'Cr ')+money(v))).join(''):row(s.scene,money(s.value))}
+ function solution(s){return s.lines?s.lines.map(([a,v])=>row(a,posting(v))).join(''):row(s.scene,money(s.value))}
  draw();
 }
 function directory(el){
@@ -185,12 +192,17 @@ function page(app,route){
  else if(view==='chapter')chapter(el,k);
  else{
   const solved=Object.values(state.labs).filter(v=>v.solo).length;
-  el.innerHTML='<p>'+solved+' of 75 lesson exercises last solved independently. Review missed questions now. Correct answers return after 1, 3, 7, 14 and 30 days of successful practice.</p><div class="study-pair">'+H.course.units.map((u,i)=>{
+  const weak=H.order.map(l=>{
+    const items=Object.entries(state.items).filter(([id,stat])=>id.startsWith(l.id+':')&&stat.misses>0&&stat.streak<2);
+    return {...l,misses:items.reduce((n,[key,x])=>n+x.misses,0)};
+  }).filter(l=>l.misses).sort((a,b)=>b.misses-a.misses).slice(0,5);
+  const review=weak.length?'<aside class="study-call"><h3>Topics to revisit</h3><p>These questions have fewer than two consecutive correct attempts since a miss.</p>'+weak.map(l=>'<div class="study-row">'+link('practice/quiz/'+l.id,l.num+' '+l.title)+'<span>'+l.misses+' missed</span></div>').join('')+'</aside>':'';
+  el.innerHTML='<p>'+solved+' of 75 lesson exercises last solved independently. Review missed questions now. Correct answers return after 1, 3, 7, 14 and 30 days of successful practice.</p>'+review+'<div class="study-pair">'+H.course.units.map((u,i)=>{
    const n=i+1,caseInfo=L.workbook(n,1),p=state.cases[n];
    return '<article class="study-call"><div class="eyebrow">Exam unit '+n+'</div><h2>'+u.name+'</h2>'+link('practice/quiz/unit'+n,'Unit quiz & timed mock exam')+L.history('exam-unit'+n)+'<h3>'+caseInfo.title+'</h3><p>'+caseInfo.intro+'</p>'+link('case-'+n,p?p.i>=caseInfo.entries.length+caseInfo.report.length?'View completed case':'Resume at step '+(p.i+1):'Start practical case')+'<div class="learn-nav">'+u.chapters.map(ch=>link('chapter-'+ch.n,'Ch '+ch.n)).join('')+'</div></article>';
   }).join('')+'</div>'+link('practice/problems/tx','Statement problems');
  }
  if(H.voice)H.voice.mount("practice",app);
 }
-Object.assign(L,{mountDrill,parse,validate,page});
+Object.assign(L,{mountDrill,parse,validate,page,posting});
 })(HUB);

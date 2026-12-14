@@ -450,7 +450,7 @@
       if (graded) status += pass ? " Lesson complete." : " Try the full check again to reach 75%.";
       if (retry && !short) status += " This practice round keeps your full score unchanged.";
       result.innerHTML = (graded ? L.history("lesson-"+id) : "") + (graded ? '<div class="big">' + pct + '%</div>' : '') +
-        (single ? '' : '<div role="status">' + status + '</div>') +
+        (single && short ? '' : '<div role="status">' + status + '</div>') +
         (missed.length && !single ? '<button type="button" class="btn small" data-missed>Retry missed (' + missed.length + ')</button>' : '') +
         (qs.length > 1 ? '<button type="button" class="btn ghost small" aria-expanded="false" data-review>Review answers</button>' : '') +
         '<button type="button" class="btn ghost small" data-reset>' + (short ? 'Reset' : 'Retake full check') + '</button>';

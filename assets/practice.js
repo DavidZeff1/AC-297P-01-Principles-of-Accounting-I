@@ -256,7 +256,7 @@
     if(/^unit[1-4]$/.test(scope))h+='<div class="study-call"><h3>Mock exam</h3><p>20 mixed questions including fresh calculations · 25 minutes · explanations at the end. The clock continues if you leave. Unanswered questions count as missed.</p>'+L.history("exam-"+scope)+'<button class="btn" id="timed">Start timed exam</button> <a class="btn ghost" href="#case-'+scope.slice(-1)+'">Practical case</a></div>';
     if(!pool.length)h+='<p>No reviews due. Try a new chapter or check back tomorrow.</p>';
     if(pool.length){
-    h += '<p>How many do you want to answer? Questions are picked at random.</p><div class="pq-sizes">';
+    h += '<p>How many do you want to answer? '+(scope==="due"?"We’ll start with your most frequent mistakes.":"Questions are picked at random.")+'</p><div class="pq-sizes">';
     sizes.forEach(function (n) { h += '<button type="button" class="pbtn" data-n="' + n + '">' + n + ' questions</button>'; });
     h += '<button type="button" class="pbtn primary" data-n="' + pool.length + '">All ' + pool.length + '</button></div></div>';
     }
@@ -264,7 +264,7 @@
     if(prev)main.querySelector('#continue-run').onclick=()=>hydrate(prev);
     const timed=main.querySelector('#timed');
     if(timed)timed.onclick=()=>startQuiz(sampleUnit(pool),false,true);
-    main.querySelectorAll("[data-n]").forEach(function (b) { b.addEventListener("click", function () { startQuiz(shuffle(pool).slice(0, +b.getAttribute("data-n"))); }); });
+    main.querySelectorAll("[data-n]").forEach(function (b) { b.addEventListener("click", function () { startQuiz((scope==="due"?pool:shuffle(pool)).slice(0, +b.getAttribute("data-n"))); }); });
     if (HUB.voice) HUB.voice.mount("practice", root);
   }
   function startQuiz(list,retry,timed) {
@@ -321,7 +321,15 @@
     if(run.end)run.list.forEach((it,i)=>{if(!it.fresh)L.note(it.key,run.picks[i]===it.q.answer)});
     if(!run.retry)L.score((run.end?"exam-":"practice-")+scope,right,n);
     var h = '<div class="pq-result"><div class="pq-score"><span class="pq-big num">' + pct + '%</span><span>' + right + ' of ' + n + ' correct</span></div>' +
-      '<p>' + (pct >= 90 ? "Excellent. You've really got this section." : pct >= 75 ? "Solid work. Review the misses below and you'll have it." : "Keep going. Read the explanations for the misses, then try them again.") + '</p><div class="pq-sizes">';
+      '<p>' + (missed.length ? "Check the reasoning below, then retry what you missed." : "All answers correct. Try an independent exercise to check your understanding.") + '</p><div class="pq-sizes">';
+    if(run.end){
+      const chapters=[...new Set(run.list.map(it=>it.lesson.chapter.n))].sort((a,b)=>a-b);
+      h+='<div class="exam-summary">'+chapters.map(ch=>{
+        const total=run.list.filter(it=>it.lesson.chapter.n===ch).length;
+        const correct=total-missed.filter(it=>it.lesson.chapter.n===ch).length;
+        return '<a class="study-link" href="#chapter-'+ch+'">Chapter '+ch+' · '+correct+'/'+total+' →</a>';
+      }).join('')+'</div>';
+    }
     if(run.retry)h+='<span>Review only · full scores unchanged</span>';
     if(run.end)h+='<a class="btn ghost" href="#case-'+scope.slice(-1)+'">Next · practical case</a>';
     if (missed.length) h += '<button type="button" class="pbtn primary" id="pq-retry">Retry the ' + missed.length + ' I missed</button>';
