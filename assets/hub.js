@@ -180,6 +180,13 @@
       if (i > 0) prevB.innerHTML = label("← Previous section", i - 1);
       if (i < secs.length - 1) nextB.innerHTML = label("Next section →", i + 1);
     }
+    if (HUB.maps) HUB.maps.mount(body, id, function (j) {
+      if (state.focus) go(j);
+      else secs[j].scrollIntoView({ block: "start" });
+      var heading = secs[j].querySelector("h2");
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    });
     function go(j) {
       i = Math.max(0, Math.min(secs.length - 1, j)); paint(); window.scrollTo(0, 0);
       if (HUB.voice) HUB.voice.sectionChanged(secs[i]);
