@@ -81,8 +81,8 @@ HUB.register("11-2", {
   quiz: [
     { q: "Before recording a disposal, you must:", options: ["Record a gain", "Update depreciation to the disposal date", "Reverse prior depreciation", "Revalue the asset"], answer: 1, why: "Book value must be current." },
     { q: "Equipment costing $100,000 with $75,000 accumulated depreciation is scrapped. The loss is:", options: ["$100,000", "$75,000", "$25,000", "$0"], answer: 2, why: "The undepreciated book value." },
-    { q: "The same equipment is sold for $10,000. The result is a:", options: ["$10,000 gain", "$15,000 loss", "$25,000 loss", "$15,000 gain"], answer: 1, why: "$10,000 − $25,000." },
-    { q: "It’s sold for $30,000 instead. The result is a:", options: ["$5,000 gain", "$30,000 gain", "$5,000 loss", "$70,000 loss"], answer: 0, why: "$30,000 − $25,000." },
+    { q: "Equipment cost $100,000. Accumulated depreciation through disposal is $75,000. It sells for $10,000 cash. What is the result?", options: ["$10,000 gain", "$15,000 loss", "$25,000 loss", "$15,000 gain"], answer: 1, why: "$10,000 − $25,000." },
+    { q: "Equipment cost $100,000. Accumulated depreciation through disposal is $75,000. It sells for $30,000 cash. What is the result?", options: ["$5,000 gain", "$30,000 gain", "$5,000 loss", "$70,000 loss"], answer: 0, why: "$30,000 − $25,000." },
     { q: "In the disposal entry, accumulated depreciation is:", options: ["Credited", "Debited to remove it", "Left on the books", "Added to the gain"], answer: 1, why: "Both the asset and its contra account are removed." }
   ]
 });

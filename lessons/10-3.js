@@ -88,7 +88,7 @@ HUB.register("10-3", {
     { q: "Book value equals:", options: ["Market value", "Cost − accumulated depreciation", "Cost − salvage value", "Depreciation expense"], answer: 1, why: "In the PP&E context." },
     { q: "Why might accelerated depreciation be justified?", options: ["It always lowers taxes", "With rising maintenance costs, it can level total yearly cost", "It’s required by GAAP", "It ignores salvage value"], answer: 1, why: "Better matching in that scenario." },
     { q: "A $2,300,000 building with $300,000 salvage and a 20-year life has annual straight-line depreciation of:", options: ["$115,000", "$100,000", "$130,000", "$2,000,000"], answer: 1, why: "$2,000,000 ÷ 20." },
-    { q: "Accumulated depreciation on that building is $1,500,000. Its age is:", options: ["10 years", "13 years", "15 years", "20 years"], answer: 2, why: "$1,500,000 ÷ $100,000." },
+    { q: "A building has $1,500,000 of accumulated depreciation at a constant $100,000 per full year. How many years of use does that represent?", options: ["10 years", "13 years", "15 years", "20 years"], answer: 2, why: "$1,500,000 ÷ $100,000." },
     { q: "Salvage value is also called:", options: ["Book value", "Residual value", "Depreciable base", "Fair value"], answer: 1, why: "Same thing." }
   ],
 

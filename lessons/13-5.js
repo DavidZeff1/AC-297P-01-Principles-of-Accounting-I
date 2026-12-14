@@ -110,8 +110,8 @@
 
     quiz: [
       { q: "$100,000 of 12% bonds dated April 1 are sold June 1. Accrued interest collected from buyers is:", options: ["$1,000", "$2,000", "$4,000", "$6,000"], answer: 1, why: "$100,000 × 12% × 2/12." },
-      { q: "On the first September 30 payment of $6,000, Thompson’s interest expense is:", options: ["$6,000", "$4,000", "$2,000", "$3,000"], answer: 1, why: "$2,000 was collected from buyers." },
-      { q: "With interest paid through September 30, the December 31 accrual is:", options: ["$1,000", "$3,000", "$6,000", "$12,000"], answer: 1, why: "Three months at 12% on $100,000." },
+      { q: "Thompson issues bonds at par on June 1 and receives $2,000 of accrued interest. The first coupon on September 30 is $6,000. How much is issuer interest expense for this period?", options: ["$6,000", "$4,000", "$2,000", "$3,000"], answer: 1, why: "$2,000 was collected from buyers." },
+      { q: "A $100,000 bond pays 12% annually in semiannual installments. Interest is paid through September 30. What accrual is needed on December 31?", options: ["$1,000", "$3,000", "$6,000", "$12,000"], answer: 1, why: "Three months at 12% on $100,000." },
       { q: "Before recording an early retirement, the company first:", options: ["Reverses all prior interest", "Brings interest and amortization up to date", "Records a gain", "Writes off the entire discount"], answer: 1, why: "The carrying value must be current." },
       { q: "Cabano’s bonds have a carrying value of $194,200 and are retired for $210,000. The result is:", options: ["$15,800 gain", "$15,800 loss", "$10,000 loss", "No gain or loss"], answer: 1, why: "It paid more than the carrying value." },
       { q: "If market interest rates rise, the fair value of a company’s fixed-rate bonds payable:", options: ["Rises", "Falls", "Stays at face", "Equals the call price"], answer: 1, why: "Higher discount rates mean lower present values." },

@@ -111,7 +111,7 @@ HUB.register("14-4", {
     { q: "Embassy’s 4-for-1 split changes $1 par on 400,000 shares to:", options: ["$4 par on 100,000", "$0.25 par on 1,600,000", "$1 par on 1,600,000", "$0.25 par on 400,000"], answer: 1, why: "Total par stays $400,000." },
     { q: "Why do growing companies split their stock?", options: ["To raise cash", "To keep the share price from getting too high for investors", "To reduce equity", "To pay taxes"], answer: 1, why: "It’s mostly about marketability." },
     { q: "Childers (1,000,000 shares, $1 par, $20 market) declares a 10% stock dividend. Retained Earnings is debited for:", options: ["$100,000", "$2,000,000", "$1,900,000", "$200,000"], answer: 1, why: "Small: 100,000 shares × $20." },
-    { q: "A 40% stock dividend by Childers debits Retained Earnings for:", options: ["$400,000", "$8,000,000", "$40,000", "$7,600,000"], answer: 0, why: "Large: 400,000 shares × $1 par." },
+    { q: "Childers has 1,000,000 shares outstanding at $1 par and a $20 market price. How much does a 40% stock dividend debit to Retained Earnings?", options: ["$400,000", "$8,000,000", "$40,000", "$7,600,000"], answer: 0, why: "Large: 400,000 shares × $1 par." },
     { q: "A stock dividend’s effect on total stockholders’ equity is:", options: ["Increase", "Decrease", "No change", "Depends on size"], answer: 2, why: "Equity is rearranged, not changed." },
     { q: "A shareholder with 100 shares receives a 25% stock dividend. Now they own:", options: ["100", "125", "250", "75"], answer: 1, why: "Similar to a 5-for-4 split." }
   ],

@@ -118,7 +118,7 @@ HUB.register("12-2", {
 
   quiz: [
     { q: "Oliva borrows $10,000 at 8% for six months. Interest is:", options: ["$800", "$400", "$200", "$80"], answer: 1, why: "$10,000 × 8% × 6/12." },
-    { q: "Repaying that note is recorded as:", options: ["Debit Cash, credit Notes Payable", "Debit Notes Payable $10,000 and Interest Expense $400, credit Cash $10,400", "Debit Interest Expense $10,400, credit Cash", "Debit Notes Payable $10,400, credit Cash"], answer: 1, why: "The note and interest are paid together." },
+    { q: "Oliva repays a $10,000 note bearing 8% annual interest after six months. No interest has been recorded yet. Which entry records repayment?", options: ["Debit Cash, credit Notes Payable", "Debit Notes Payable $10,000 and Interest Expense $400, credit Cash $10,400", "Debit Interest Expense $10,400, credit Cash", "Debit Notes Payable $10,400, credit Cash"], answer: 1, why: "The note and interest are paid together." },
     { q: "A 6-month 8% note on $10,000 is signed October 1. Interest accrued at December 31 is:", options: ["$400", "$200", "$100", "$0"], answer: 1, why: "Three months: $10,000 × 8% × 3/12." },
     { q: "Interest on $100,000 at 8% for 180 days using a 360-day year is:", options: ["$3,945", "$4,000", "$8,000", "$4,055"], answer: 1, why: "$100,000 × 8% × 180/360." },
     { q: "Under the rule of 78s, paying off a 12-month loan with $8,000 interest after 2 months costs about:", options: ["$1,333", "$2,359", "$8,000", "$667"], answer: 1, why: "23/78 × $8,000." },

@@ -1,6 +1,6 @@
 /* Lesson 9.4 · Equity Securities */
 HUB.register("9-4", {
-  summary: "Small stock investments are carried at fair value. Once an investor can significantly influence the investee (generally above 20%), the equity method tracks its share of the investee’s equity.",
+  summary: "Small stock investments are carried at fair value. Once an investor can significantly influence the investee (generally at 20% or more of voting stock), the equity method tracks its share of the investee’s equity.",
   objectives: [
     "Account for equity investments below 20% at fair value",
     "Explain significant influence",
@@ -18,7 +18,7 @@ HUB.register("9-4", {
 <section class="sec" data-toc="Significant influence">
   <div class="eyebrow kind">Concept</div>
   <h2>Significant influence calls for the equity method</h2>
-  <p>With enough stock, an investor has <b>significant influence</b>: some direction over corporate policy, sway over who’s elected to the board, and a voice in governance. Generally this starts above <b>20%</b> ownership, but it’s ultimately a judgment based on all the facts. Globally, these are called <b>associate investments</b>.</p>
+  <p>With enough stock, an investor has <b>significant influence</b>: some direction over corporate policy, sway over who’s elected to the board, and a voice in governance. Generally this starts at <b>20% or more</b> of voting stock, but it’s ultimately a judgment based on all the facts. Globally, these are called <b>associate investments</b>.</p>
   <p>Under the <b>equity method</b>, market value adjustments usually aren’t used. Instead, the investment account tracks the investor’s share of the investee’s <b>equity</b>: when the investee earns income, its equity rises, and so does the investor’s account.</p>
 </section>
 
@@ -55,7 +55,7 @@ HUB.register("9-4", {
   <h2>Remember this</h2>
   <ol class="recap">
     <li><span>Equity investments below ~20%: <b>fair value</b>, changes in income.</span></li>
-    <li><span><b>Significant influence</b> (generally over 20%) requires the <b>equity method</b>.</span></li>
+    <li><span><b>Significant influence</b> (generally 20% or more of voting stock) requires the <b>equity method</b>.</span></li>
     <li><span>Record the investment at cost; add the investor’s share of investee income (debit Investment, credit Investment Income).</span></li>
     <li><span>Dividends received reduce the Investment account (debit Cash, credit Investment). They’re not income.</span></li>
   </ol>
@@ -83,7 +83,7 @@ HUB.register("9-4", {
   cards: {
     terms: [
       { term: "Equity securities", back: "Ownership claims: capital stock and options to acquire stock." },
-      { term: "Significant influence", back: "Some direction over an investee’s policies and governance; generally presumed above 20% ownership." },
+      { term: "Significant influence", back: "Some direction over an investee’s policies and governance; generally presumed at 20% or more of voting stock." },
       { term: "Equity method", back: "Investment tracks the investor’s share of the investee’s equity: up for income, down for losses and dividends." },
       { term: "Associate investment", back: "The international term for an equity method investment." },
       { term: "Investment income (equity method)", back: "The investor’s share of the investee’s net income." }
@@ -92,7 +92,7 @@ HUB.register("9-4", {
 
   quiz: [
     { q: "A 10% investment in another company’s stock is generally reported at:", options: ["Cost", "Fair value, with changes in income", "The equity method", "Consolidation"], answer: 1, why: "No significant influence below about 20%." },
-    { q: "Significant influence is generally presumed at ownership above:", options: ["5%", "20%", "50%", "75%"], answer: 1, why: "But it’s ultimately a judgment." },
+    { q: "Significant influence is generally presumed starting at what voting ownership percentage?", options: ["5%", "20%", "50%", "75%"], answer: 1, why: "But it’s ultimately a judgment." },
     { q: "An investor owns 25% of Legg, which earns $10,000. The investor records:", options: ["$10,000 of income", "$2,500 of income and an increase in the investment", "Nothing until dividends", "$2,500 of dividends"], answer: 1, why: "Its share of Legg’s income." },
     { q: "Legg pays $4,000 of dividends. The 25% investor:", options: ["Records $1,000 of dividend income", "Debits Cash and credits the Investment $1,000", "Records $4,000 of income", "Makes no entry"], answer: 1, why: "Dividends are a return of investment." },
     { q: "Why are dividends not income under the equity method?", options: ["They’re taxed", "Income was already recorded when the investee earned it", "They’re too small", "GAAP prohibits dividends"], answer: 1, why: "Counting them would double-count." },

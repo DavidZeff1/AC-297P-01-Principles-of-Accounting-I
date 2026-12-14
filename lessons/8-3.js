@@ -129,10 +129,10 @@
     },
 
     quiz: [
-      { q: "Under perpetual FIFO, Gonzales’ April 17 sale of 7,000 units costs:", options: ["$84,000", "$90,000", "$96,000", "$92,400"], answer: 1, why: "4,000 × $12 + 3,000 × $14 = $48,000 + $42,000." },
+      { q: "Gonzales has 4,000 units at $12 each and then buys 6,000 at $14 each. Under perpetual FIFO, how much cost moves to expense on the next sale of 7,000 units?", options: ["$84,000", "$90,000", "$96,000", "$92,400"], answer: 1, why: "4,000 × $12 + 3,000 × $14 = $48,000 + $42,000." },
       { q: "Perpetual FIFO compared with periodic FIFO gives:", options: ["Always different results", "The same results", "Higher income", "Lower income"], answer: 1, why: "Layers are removed in the same order either way." },
       { q: "Why does perpetual LIFO usually differ from periodic LIFO?", options: ["It uses different prices", "Each sale can only use layers that existed at the time of the sale", "It ignores beginning inventory", "It uses averages"], answer: 1, why: "Periodic LIFO can use year-end layers bought after the sale." },
-      { q: "Under perpetual LIFO, the April 17 sale of 7,000 units costs:", options: ["$90,000", "$96,000", "$92,400", "$84,000"], answer: 1, why: "6,000 × $14 + 1,000 × $12." },
+      { q: "Gonzales has 4,000 units at $12 each and then buys 6,000 at $14 each. Under perpetual LIFO, how much cost moves to expense on the next sale of 7,000 units?", options: ["$90,000", "$96,000", "$92,400", "$84,000"], answer: 1, why: "6,000 × $14 + 1,000 × $12." },
       { q: "After Gonzales buys 6,000 units at $14 (with 4,000 on hand at $12), the moving average cost is:", options: ["$13.00", "$13.20", "$14.00", "$12.80"], answer: 1, why: "$132,000 ÷ 10,000 units." },
       { q: "In a perpetual system, each sale requires:", options: ["One entry at selling price only", "An entry at selling price and an entry at cost", "Only a cost entry", "No entry until year end"], answer: 1, why: "Record the revenue and move the cost out of inventory." }
     ],

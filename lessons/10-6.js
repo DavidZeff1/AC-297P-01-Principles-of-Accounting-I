@@ -19,7 +19,7 @@ HUB.register("10-6", {
   <h2>Finance leases and operating leases</h2>
   <div class="grid2">
     <div class="tile"><span class="k">Finance lease</span><p>Substantially like buying the asset on credit. The lessee records the <b>leased asset</b> (usually in PP&amp;E), depreciates it over its useful life to the lessee, and records a <b>liability</b> for the remaining payments, accounted for like a note payable with part of each payment as interest expense.</p></div>
-    <div class="tile alt"><span class="k">Operating lease</span><p><b>One year or less:</b> rent is simply expensed as incurred.<br><b>Longer:</b> the lessee records a <b>right-of-use asset</b> and a matching liability. Both decline over time as rent is paid and expensed, usually straight-line.</p></div>
+    <div class="tile alt"><span class="k">Operating lease</span><p><b>Short-term exemption.</b> At commencement the term must be 12 months or less with no purchase option reasonably certain to be exercised. If the lessee elects the exemption for that asset class, it generally expenses level rent over the term.<br><b>Without that exemption,</b> the lessee records a <b>right-of-use asset</b> and a matching liability. Both decline over time as rent is paid and expensed, usually straight-line.</p></div>
   </div>
   <div class="panel">
     <div class="panel-title"><h3>How would the lessee account for it?</h3></div>
@@ -52,7 +52,7 @@ HUB.register("10-6", {
   <ol class="recap">
     <li><span>The <b>lessee</b> pays the <b>lessor</b> for the right to use an asset; accounting follows economic substance.</span></li>
     <li><span><b>Finance lease</b>: record and depreciate the asset; record a liability with interest, like a note.</span></li>
-    <li><span><b>Operating lease</b>: one year or less, expense the rent; longer, record a right-of-use asset and liability.</span></li>
+    <li><span><b>Operating lease</b>: record a right-of-use asset and liability unless the lease qualifies for the short-term exemption and the lessee elects it.</span></li>
     <li><span>Reporting leases reveals assets used and payment commitments.</span></li>
   </ol>
 </section>`,
@@ -62,8 +62,8 @@ HUB.register("10-6", {
       categories: [{ id: "fin", label: "Finance lease" }, { id: "opl", label: "Operating, over 1 year" }, { id: "ops", label: "Operating, 1 year or less" }],
       items: [
         { text: "An airline leases a jet for most of its useful life, essentially buying it on credit", cat: "fin", why: "Substantially equivalent to a credit purchase." },
-        { text: "A company rents a forklift for three months during peak season", cat: "ops", why: "Short-term: expense the rent as incurred." },
-        { text: "A retailer leases store space for five years, with no transfer of ownership", cat: "opl", why: "Record a right-of-use asset and lease liability." },
+        { text: "A company rents a forklift for three months during peak season and elects the short-term exemption", cat: "ops", why: "Short-term: expense the rent as incurred." },
+        { text: "A retailer leases store space for five years. None of the finance lease criteria apply", cat: "opl", why: "Record a right-of-use asset and lease liability." },
         { text: "A manufacturer leases a machine with a lease that transfers ownership at the end", cat: "fin", why: "Economically a purchase." }
       ]
     }
@@ -74,7 +74,7 @@ HUB.register("10-6", {
       { term: "Lessee", back: "The party paying for the right to use a leased asset." },
       { term: "Lessor", back: "The owner of a leased asset." },
       { term: "Finance lease", back: "A lease substantially equivalent to a credit purchase; asset and liability recorded, asset depreciated, interest recognized." },
-      { term: "Operating lease", back: "Other leases: expensed if one year or less; otherwise a right-of-use asset and liability." },
+      { term: "Operating lease", back: "Generally record a right-of-use asset and liability. A lessee may elect to expense qualifying short-term leases." },
       { term: "Right-of-use asset", back: "The lessee’s asset representing its right to use a leased item under a longer operating lease." },
       { term: "Substance over form", back: "Accounting based on economic reality rather than legal form." }
     ]
@@ -84,7 +84,7 @@ HUB.register("10-6", {
     { q: "In a lease, the party paying for use of the asset is the:", options: ["Lessor", "Lessee", "Owner", "Trustee"], answer: 1, why: "The lessee uses the asset." },
     { q: "Lease accounting is based on:", options: ["Legal ownership", "Economic substance", "Tax rules", "Cash payments only"], answer: 1, why: "It looks through legal form." },
     { q: "Under a finance lease, the lessee:", options: ["Expenses all payments as rent", "Records the asset and a liability, depreciates the asset, and recognizes interest", "Records nothing", "Records only a liability"], answer: 1, why: "It’s like buying on credit." },
-    { q: "An operating lease of one year or less is accounted for by:", options: ["Recording a right-of-use asset", "Expensing rent as incurred", "Depreciating the asset", "Recording a note payable"], answer: 1, why: "Short leases are simply expensed." },
+    { q: "A lessee elects the exemption for a qualifying six-month operating lease with level rent. How does it account for rent?", options: ["Recording a right-of-use asset", "Expensing rent as incurred", "Depreciating the asset", "Recording a note payable"], answer: 1, why: "The lessee elected the short-term exemption. With level payments the expense follows the rental periods." },
     { q: "Why does lease reporting matter for airlines?", options: ["Planes are cheap", "Omitting leased aircraft and commitments would misrepresent the business", "Airlines don’t lease", "It lowers taxes"], answer: 1, why: "Leased planes are core assets and obligations." }
   ]
 });

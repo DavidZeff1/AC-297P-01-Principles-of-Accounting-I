@@ -31,7 +31,7 @@
       '<div class="talk-row">' +
         '<button type="button" class="talk-play" aria-label="Play audio lesson">' + IC.play + '</button>' +
         '<div class="talk-main">' +
-          '<div class="talk-title"><span class="talk-k">' + IC.head + 'Audio lesson</span><span class="talk-meta">' + mins + ' min · a teacher walks you through it</span></div>' +
+          '<div class="talk-title"><span class="talk-k">' + IC.head + 'Audio lesson</span><span class="talk-meta">' + mins + (T.voice === 'SLT' ? ' min · narrated case review (synthetic voice)' : ' min · a teacher walks you through it') + '</span></div>' +
           '<div class="talk-bar"><span class="talk-time num">0:00</span>' +
             '<input type="range" class="talk-seek" min="0" max="' + Math.round(T.dur * 10) + '" value="0" step="1" aria-label="Seek">' +
             '<span class="talk-time talk-dur num">' + clock(T.dur) + '</span></div>' +
@@ -147,3 +147,4 @@
     icon: IC.head
   };
 })();
+

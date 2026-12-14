@@ -86,7 +86,7 @@ HUB.register("11-3", {
   quiz: [
     { q: "Exchanges with commercial substance are recorded at:", options: ["Book value", "Fair value", "Original cost", "Tax basis"], answer: 1, why: "The earnings process is considered complete." },
     { q: "A truck with $250,000 book value and $150,000 fair value is traded for a boat. The result is a:", options: ["$100,000 gain", "$100,000 loss", "$150,000 loss", "No gain or loss"], answer: 1, why: "$150,000 − $250,000." },
-    { q: "Same truck, fair value $350,000. The result is a:", options: ["$100,000 gain", "$100,000 loss", "$350,000 gain", "No gain or loss"], answer: 0, why: "$350,000 − $250,000." },
+    { q: "A truck with a $250,000 book value and $350,000 fair value is exchanged for a boat. The exchange has commercial substance. What is the result?", options: ["$100,000 gain", "$100,000 loss", "$350,000 gain", "No gain or loss"], answer: 0, why: "$350,000 − $250,000." },
     { q: "Boot is:", options: ["A type of truck", "Additional cash or consideration in an exchange", "A tax rule", "A loss account"], answer: 1, why: "It adds one more account to the entry." },
     { q: "Truck (book value $250,000, fair value $100,000) plus $50,000 cash for a $150,000 boat. The loss is:", options: ["$50,000", "$100,000", "$150,000", "$200,000"], answer: 2, why: "$300,000 given up for $150,000." },
     { q: "An inventory swap where neither party’s cash flows change lacks:", options: ["Fair value", "Commercial substance", "Boot", "A journal entry"], answer: 1, why: "Gains aren’t recorded on such exchanges." }

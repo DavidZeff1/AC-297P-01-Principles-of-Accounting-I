@@ -19,7 +19,8 @@
   /* ---------- content by scope ---------- */
   function lessonsIn(scope) {
     var ready = HUB.order.filter(function (l) { return HUB.lessons[l.id]; });
-    if (scope === "all") return ready;
+    if (scope === "all" || scope === "due") return ready;
+    if (/^unit[1-4]$/.test(scope)) return ready.filter(l=>l.unitIndex===Number(scope.slice(-1))-1);
     var m = /^ch(\d+)$/.exec(scope);
     if (m) return ready.filter(function (l) { return String(l.chapter.n) === m[1]; });
     return ready.filter(function (l) { return l.id === scope; });
@@ -46,6 +47,8 @@
     return out;
   }
   function scopeName(scope) {
+    if (scope === "due") return "your review queue";
+    if (/^unit[1-4]$/.test(scope)) return HUB.course.units[Number(scope.slice(-1))-1].name;
     if (scope === "all") return "the whole course";
     var m = /^ch(\d+)$/.exec(scope);
     if (m) { var l = lessonsIn(scope)[0]; return "Chapter " + m[1] + (l ? ": " + l.chapter.title : ""); }
@@ -75,6 +78,8 @@
       '<a role="tab" href="#practice/cards/' + scope + '" class="' + (mode === "cards" ? "on" : "") + '" aria-selected="' + (mode === "cards") + '">' + IC.cards + 'Flashcards</a>' +
       '<a role="tab" href="#practice/quiz/' + scope + '" class="' + (mode === "quiz" ? "on" : "") + '" aria-selected="' + (mode === "quiz") + '">' + IC.quiz + 'Multiple choice</a>' +
       (HUB.problems ? '<a role="tab" href="#practice/problems/tx" aria-selected="false">' + IC.sheet + 'Statement problems</a>' : '') + '</div>';
+    h += HUB.learn.nav();
+    if(mode==="quiz") h += '<div class="pr-chips">'+HUB.course.units.map((u,i)=>'<a class="chip '+(scope==="unit"+(i+1)?"on":"")+'" href="#practice/quiz/unit'+(i+1)+'">Unit '+(i+1)+'</a>').join('')+'</div>';
     h += '<div class="pr-scope"><div class="pr-label">Section</div><div class="pr-chips" role="group" aria-label="Chapter">';
     h += '<a href="#practice/' + mode + '/all" class="chip' + (scope === "all" ? " on" : "") + '">All chapters</a>';
     chapters.forEach(function (c) { h += '<a href="#practice/' + mode + '/ch' + c.n + '" class="chip' + (String(c.n) === cur ? " on" : "") + '" title="' + esc(c.title) + '">Ch ' + c.n + '</a>'; });
@@ -192,22 +197,80 @@
   });
 
   /* ---------- multiple choice ---------- */
-  var run;
+  var run, timer;
+  const L=HUB.learn;
+  function saved(){try{return JSON.parse(sessionStorage.getItem("ac297p-run-"+scope))}catch{return null}}
+  function persist(value){try{sessionStorage.setItem("ac297p-run-"+scope,JSON.stringify(value))}catch{}}
+  function hydrate(snapshot){
+    run={...snapshot,list:snapshot.list.map(it=>({...it,lesson:HUB.order.find(l=>l.id===it.id)}))};
+    drawQ();
+  }
+  function checkpoint(){
+    persist({...run,list:run.list.map(({lesson,...it})=>({...it,id:lesson.id}))});
+  }
+  function clock(){
+    if(!run || !run.end)return;
+    const time=document.getElementById("exam-clock");
+    if(!time){clearInterval(timer);return}
+    const left=Math.ceil((run.end-Date.now())/1000);
+    if(left<=0){finish();return}
+    time.textContent="Time left "+Math.floor(left/60)+":"+String(left%60).padStart(2,"0");
+  }
+  function stop(){clearInterval(timer);run=null}
+  function sampleUnit(pool){
+    const byChapter={};
+    shuffle(pool).forEach(it=>(byChapter[it.lesson.chapter.n] ||= []).push(it));
+    const list=[];
+    while(list.length<20)for(const bucket of Object.values(byChapter)){
+      if(bucket.length && list.length<20)list.push(bucket.pop());
+    }
+    // Replace one item in each chapter with a fresh calculation.
+    for(const ch of Object.keys(byChapter)){
+      const eligible=shuffle(HUB.order.filter(l=>l.chapter.n===Number(ch)));
+      const scale=2+Math.floor(Math.random()*6);
+      for(const l of eligible){
+        const d=L.drill(l.id,scale),step=d.steps.find(s=>typeof s.value==="number" && s.value>0);
+        if(!step)continue;
+        const a=step.value;
+        const options=[a,a+Math.max(1,Math.round(a*.2)),Math.floor(a*.5),2*a+1].map(String);
+        if(new Set(options).size<4)continue;
+        const pos=list.findIndex(it=>it.lesson.chapter.n===Number(ch));
+        list[pos]={lesson:l,key:l.id+":drill",fresh:true,q:{q:d.scene+" "+step.label+"?",options,answer:0,why:step.hint}};
+        break;
+      }
+    }
+    return shuffle(list);
+  }
   function quizSetup() {
     var pool = questionsFor(scope), main = document.getElementById("pr-main");
-    if (!pool.length) { main.innerHTML = '<p class="pr-empty">No questions in this section yet.</p>'; return; }
-    var best = S.best[scope];
+    const prev=saved();
+    if(scope==="due"){
+      const index=new Map(pool.map(it=>[it.key,it]));
+      pool=L.due().map(k=>index.get(k)).filter(Boolean);
+    }
+    var best = L.history("practice-"+scope);
     var sizes = [10, 20, 50].filter(function (n) { return n < pool.length; });
     var h = '<div class="pq-setup"><h2>' + pool.length + ' questions in ' + esc(scopeName(scope)) + '</h2>';
-    if (best != null) h += '<p class="pq-best">Your best score here: <b>' + best + '%</b></p>';
+    if(prev)h+='<button class="btn" id="continue-run">Resume '+(prev.end?'timed exam':'practice')+' · '+(prev.i+1)+' of '+prev.list.length+'</button><p class="hint">Starting a new set replaces this unfinished attempt.</p>';
+    if(best) h+=best;
+    if(/^unit[1-4]$/.test(scope))h+='<div class="study-call"><h3>Mock exam</h3><p>20 mixed questions including fresh calculations · 25 minutes · explanations at the end. The clock continues if you leave. Unanswered questions count as missed.</p>'+L.history("exam-"+scope)+'<button class="btn" id="timed">Start timed exam</button> <a class="btn ghost" href="#case-'+scope.slice(-1)+'">Practical case</a></div>';
+    if(!pool.length)h+='<p>No reviews due. Try a new chapter or check back tomorrow.</p>';
+    if(pool.length){
     h += '<p>How many do you want to answer? Questions are picked at random.</p><div class="pq-sizes">';
     sizes.forEach(function (n) { h += '<button type="button" class="pbtn" data-n="' + n + '">' + n + ' questions</button>'; });
     h += '<button type="button" class="pbtn primary" data-n="' + pool.length + '">All ' + pool.length + '</button></div></div>';
+    }
     main.innerHTML = h;
+    if(prev)main.querySelector('#continue-run').onclick=()=>hydrate(prev);
+    const timed=main.querySelector('#timed');
+    if(timed)timed.onclick=()=>startQuiz(sampleUnit(pool),false,true);
     main.querySelectorAll("[data-n]").forEach(function (b) { b.addEventListener("click", function () { startQuiz(shuffle(pool).slice(0, +b.getAttribute("data-n"))); }); });
     if (HUB.voice) HUB.voice.mount("practice", root);
   }
-  function startQuiz(list) { run = { list: list, i: 0, picks: [] }; drawQ(); }
+  function startQuiz(list,retry,timed) {
+    run={list:list.map(it=>({...it,q:L.mix(it.fresh?it.q:HUB.lessons[it.lesson.id].quiz[Number(it.key.split(":")[1])],it.key)})),i:0,picks:[],retry:!!retry||scope==="due",end:timed?Date.now()+1500000:0};
+    drawQ();
+  }
   function drawQ() {
     var it = run.list[run.i], q = it.q, main = document.getElementById("pr-main");
     var h = '<div class="pq-top"><span class="num">Question ' + (run.i + 1) + ' of ' + run.list.length + '</span><span class="pq-meter"><span style="width:' + (100 * run.i / run.list.length).toFixed(1) + '%"></span></span>' +
@@ -215,21 +278,31 @@
     h += '<div class="pq-card"><p class="pq-q">' + q.q + '</p><div class="pq-opts" role="group" aria-label="Answer choices">';
     q.options.forEach(function (o, j) { h += '<button type="button" class="pq-opt" data-j="' + j + '"><span class="pq-l">' + LETTERS[j] + '</span><span>' + o + '</span></button>'; });
     h += '</div><div class="pq-fb" id="pq-fb" aria-live="polite"></div></div>';
+    if(run.end)h=h.replace(/<a [^>]*class="fc-tag".*?<\/a>/,'<strong id="exam-clock"></strong>');
     main.innerHTML = h;
     main.querySelectorAll(".pq-opt").forEach(function (b) { b.addEventListener("click", function () { answer(+b.getAttribute("data-j")); }); });
+    checkpoint();
+    clearInterval(timer);
+    if(run.end){timer=setInterval(clock,500);clock();if(!run)return;}
+    if(run.picks[run.i]!=null){answer(run.picks[run.i],true);return}
     var first = main.querySelector(".pq-opt"); if (first) first.focus({ preventScroll: true });
     toMain();
     if (HUB.voice) HUB.voice.mount("practice", root);
   }
-  function answer(j) {
+  function answer(j,restoring) {
+    if(!run)return;
+    if(run.end && Date.now()>=run.end){finish();return}
     var it = run.list[run.i], q = it.q, ok = j === q.answer, main = document.getElementById("pr-main");
     run.picks[run.i] = j;
+    if(run.end){if(run.i+1===run.list.length)finish();else{run.i++;drawQ()} return}
+    if(!restoring&&!it.fresh)L.note(it.key,ok,run.retry && scope!=="due");
+    checkpoint();
     main.querySelectorAll(".pq-opt").forEach(function (b) {
       var k = +b.getAttribute("data-j"); b.disabled = true;
       if (k === q.answer) b.classList.add("right"); else if (k === j) b.classList.add("wrong"); else b.classList.add("dim");
     });
     var last = run.i === run.list.length - 1;
-    var explanation = (!ok && q.hints && q.hints[j]) || q.why;
+    var explanation = ok?q.why:L.explain(q,j);
     document.getElementById("pq-fb").innerHTML = '<div class="pq-verdict ' + (ok ? "ok" : "no") + '">' + (ok ? "Correct!" : "Not quite. The answer is " + LETTERS[q.answer] + ": " + q.options[q.answer] + ".") + '</div>' +
       (explanation ? '<p class="pq-why">' + explanation + '</p>' : '') +
       '<div class="pq-next"><a href="#lesson-' + it.lesson.id + '" class="pq-review">Review lesson ' + it.lesson.num + '</a><button type="button" class="btn" id="pq-go">' + (last ? "See my score" : "Next question →") + '</button></div>';
@@ -243,26 +316,32 @@
   function finish() {
     var right = run.list.filter(function (it, i) { return run.picks[i] === it.q.answer; }).length, n = run.list.length, pct = Math.round(100 * right / n);
     var missed = run.list.filter(function (it, i) { return run.picks[i] !== it.q.answer; });
-    if (S.best[scope] == null || pct > S.best[scope]) { S.best[scope] = pct; save(); }
+    clearInterval(timer);persist(null);
+    
+    if(run.end)run.list.forEach((it,i)=>{if(!it.fresh)L.note(it.key,run.picks[i]===it.q.answer)});
+    if(!run.retry)L.score((run.end?"exam-":"practice-")+scope,right,n);
     var h = '<div class="pq-result"><div class="pq-score"><span class="pq-big num">' + pct + '%</span><span>' + right + ' of ' + n + ' correct</span></div>' +
       '<p>' + (pct >= 90 ? "Excellent. You've really got this section." : pct >= 75 ? "Solid work. Review the misses below and you'll have it." : "Keep going. Read the explanations for the misses, then try them again.") + '</p><div class="pq-sizes">';
+    if(run.retry)h+='<span>Review only · full scores unchanged</span>';
+    if(run.end)h+='<a class="btn ghost" href="#case-'+scope.slice(-1)+'">Next · practical case</a>';
     if (missed.length) h += '<button type="button" class="pbtn primary" id="pq-retry">Retry the ' + missed.length + ' I missed</button>';
     h += '<button type="button" class="pbtn" id="pq-new">New set</button></div></div>';
     if (missed.length) {
       h += '<h3 class="pq-mh">Questions to review</h3><ol class="pq-missed">';
       run.list.forEach(function (it, i) {
         if (run.picks[i] === it.q.answer) return;
-        h += '<li><p class="pq-q">' + it.q.q + '</p><p><span class="pq-yours">Your answer: ' + it.q.options[run.picks[i]] + '</span><br><span class="pq-correct">Correct: ' + it.q.options[it.q.answer] + '</span></p>' +
-          (it.q.why ? '<p class="pq-why">' + it.q.why + '</p>' : '') + '<a href="#lesson-' + it.lesson.id + '" class="pq-review">Lesson ' + it.lesson.num + '</a></li>';
+        h += '<li><p class="pq-q">' + it.q.q + '</p><p><span class="pq-yours">Your answer: ' + (it.q.options[run.picks[i]]||"Unanswered") + '</span><br><span class="pq-correct">Correct: ' + it.q.options[it.q.answer] + '</span></p>' +
+          (it.q.why ? '<p class="pq-why">' + L.explain(it.q,run.picks[i]) + '</p>' : '') + '<a href="#lesson-' + it.lesson.id + '" class="pq-review">Lesson ' + it.lesson.num + '</a></li>';
       });
       h += '</ol>';
     }
     document.getElementById("pr-main").innerHTML = h;
-    if (missed.length) document.getElementById("pq-retry").addEventListener("click", function () { startQuiz(shuffle(missed)); });
+    if (missed.length) document.getElementById("pq-retry").addEventListener("click", function () { startQuiz(shuffle(missed),true); });
+    run=null;
     document.getElementById("pq-new").addEventListener("click", quizSetup);
     toMain();
     if (HUB.voice) HUB.voice.mount("practice", root);
   }
 
-  HUB.practice = { render: render };
+  HUB.practice = { render: render, stop, sampleUnit };
 })();

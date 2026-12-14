@@ -114,13 +114,13 @@
 
     quiz: [
       { q: "Cost $100,000, salvage $10,000, life 4 years. Straight-line depreciation is:", options: ["$25,000", "$22,500", "$27,500", "$20,000"], answer: 1, why: "$90,000 ÷ 4." },
-      { q: "That asset is bought April 1. Year 1 straight-line depreciation is:", options: ["$22,500", "$16,875", "$5,625", "$18,750"], answer: 1, why: "9/12 × $22,500." },
+      { q: "A $100,000 machine with $10,000 salvage and four years of useful life enters service April 1. Using monthly straight-line depreciation through December 31, year one expense is:", options: ["$22,500", "$16,875", "$5,625", "$18,750"], answer: 1, why: "9/12 × $22,500." },
       { q: "Units-of-output: $90,000 base, 8,000 expected hours, 3,000 hours used this year. Depreciation is:", options: ["$22,500", "$33,750", "$30,000", "$11,250"], answer: 1, why: "$11.25 × 3,000." },
       { q: "The double-declining rate for a four-year life is:", options: ["25%", "40%", "50%", "200%"], answer: 2, why: "Twice the 25% straight-line rate." },
-      { q: "DDB Year 1 depreciation on the $100,000 asset (salvage $10,000) is:", options: ["$45,000", "$50,000", "$22,500", "$40,000"], answer: 1, why: "Salvage is ignored initially: 50% × $100,000." },
+      { q: "A $100,000 machine has a four-year life and $10,000 salvage. What is its first full year of double-declining balance depreciation?", options: ["$45,000", "$50,000", "$22,500", "$40,000"], answer: 1, why: "Salvage is ignored initially: 50% × $100,000." },
       { q: "DDB Year 4 depreciation is only $2,500 because:", options: ["Of a math error", "Depreciation stops once accumulated depreciation reaches the $90,000 depreciable base", "The rate drops", "Of a change in estimate"], answer: 1, why: "Book value can’t go below salvage." },
       { q: "A change in an asset’s estimated life is handled by:", options: ["Restating prior years", "Spreading the remaining depreciable base over the remaining life", "Ignoring it", "Recording a loss"], answer: 1, why: "Changes in estimates are prospective." },
-      { q: "After 2 years at $22,500, the life is revised to 7 years total with $5,000 salvage. New annual depreciation is:", options: ["$10,000", "$12,857", "$7,857", "$22,500"], answer: 0, why: "($100,000 − $45,000 − $5,000) ÷ 5." }
+      { q: "A $100,000 machine has had two years of $22,500 annual depreciation. Its life is now seven years in total, with $5,000 salvage. What is the revised annual straight-line expense?", options: ["$10,000", "$12,857", "$7,857", "$22,500"], answer: 0, why: "($100,000 − $45,000 − $5,000) ÷ 5." }
     ],
 
     init: function (root) {

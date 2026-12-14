@@ -170,7 +170,7 @@
       { q: "On the worksheet, Revenue is extended to the:", options: ["Balance sheet debit column", "Income statement credit column", "Retained earnings debit column", "Adjustments column"], answer: 1, why: "Revenue is an income statement account with a credit balance." },
       { q: "England’s income statement columns show credits of $32,800 and debits of $30,200. Net income is entered as:", options: ["A $2,600 credit in the income statement columns", "A $2,600 debit in the income statement columns and a credit in retained earnings", "A $2,600 debit in the balance sheet columns", "A $62,800 credit"], answer: 1, why: "The debit balances the income statement pair; the credit carries income to retained earnings." },
       { q: "With a net loss, the balancing amount is entered as a:", options: ["Debit in the income statement columns", "Credit in the income statement columns and a debit in retained earnings", "Credit in the balance sheet columns", "Debit in the adjustments column"], answer: 1, why: "A loss reduces retained earnings, so it’s a debit there." },
-      { q: "England Tours’ total assets at December 31, 20X3 are:", options: ["$28,800", "$23,800", "$60,000", "$17,200"], answer: 1, why: "Including equipment net of $5,000 accumulated depreciation, assets total $23,800." }
+      { q: "England Tours has $8,100 cash, $3,500 receivables, $400 supplies, $1,800 prepaid insurance and equipment costing $15,000 with $5,000 accumulated depreciation. Total assets are:", options: ["$28,800", "$23,800", "$60,000", "$17,200"], answer: 1, why: "Including equipment net of $5,000 accumulated depreciation, assets total $23,800." }
     ]
   });
 })();

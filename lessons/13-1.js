@@ -120,7 +120,7 @@
       { q: "The present value of $1,000 received in 5 years at 7% is:", options: ["$1,402.55", "$712.99", "$930.00", "$650.00"], answer: 1, why: "$1,000 ÷ 1.07⁵." },
       { q: "An annuity is:", options: ["A single lump sum", "A stream of level payments at regular intervals", "A type of bond", "An annual report"], answer: 1, why: "Level payments, regular intervals." },
       { q: "A $100,000, 5-year, 6% loan has an annuity PV factor of 4.21236. The annual payment is:", options: ["$20,000", "$23,739.64", "$21,236", "$26,000"], answer: 1, why: "$100,000 ÷ 4.21236." },
-      { q: "In the first payment on that loan, interest is:", options: ["$23,739.64", "$6,000", "$17,739.64", "$1,424"], answer: 1, why: "6% × $100,000." },
+      { q: "A loan starts at $100,000, carries 6% annual interest and has annual payments of $23,739.64. How much of the first payment is interest?", options: ["$23,739.64", "$6,000", "$17,739.64", "$1,424"], answer: 1, why: "6% × $100,000." },
       { q: "A $10,000, 5-year, 8% term note pays annual interest of:", options: ["$80", "$800", "$400", "$10,800"], answer: 1, why: "$10,000 × 8%." },
       { q: "For a quarterly loan at 8% a year over 2 years, use:", options: ["2 periods at 8%", "8 periods at 2%", "4 periods at 4%", "8 periods at 8%"], answer: 1, why: "Periods and rate both adjust to quarters." }
     ],

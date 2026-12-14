@@ -115,7 +115,7 @@
 
     quiz: [
       { q: "Total debt $400,000, total assets $1,000,000. Debt to total assets is:", options: ["0.67", "40%", "60%", "2.5"], answer: 1, why: "$400,000 ÷ $1,000,000." },
-      { q: "With those figures, debt to equity is:", options: ["0.40", "0.67", "1.50", "2.50"], answer: 1, why: "Equity is $600,000; $400,000 ÷ $600,000." },
+      { q: "Total liabilities are $400,000 and assets are $1,000,000. What is debt divided by equity, rounded to two decimals?", options: ["0.40", "0.67", "1.50", "2.50"], answer: 1, why: "Equity is $600,000; $400,000 ÷ $600,000." },
       { q: "Income before interest and taxes $120,000; interest $30,000. Times interest earned is:", options: ["0.25", "4", "3", "90,000"], answer: 1, why: "$120,000 ÷ $30,000." },
       { q: "A high debt ratio for a utility:", options: ["Always means distress", "May be normal for the industry", "Is impossible", "Means it has no assets"], answer: 1, why: "Interpret ratios by industry." },
       { q: "A long-term purchase commitment usually requires:", options: ["Recording a liability for all payments", "Note disclosure of future payments", "Nothing", "Recording an asset"], answer: 1, why: "Disclose, with a year-by-year breakdown." },

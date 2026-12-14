@@ -11,7 +11,7 @@
     try { var s = JSON.parse(localStorage.getItem(KEY) || "{}"); return { done: s.done || {}, quiz: s.quiz || {}, last: s.last || null, focus: !!s.focus }; }
     catch (e) { return { done: {}, quiz: {}, last: null, focus: false }; }
   }
-  var state = load();
+  var state = load(), L=HUB.learn, dispose=null;
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* storage unavailable */ } }
   function setDone(id, on) { if (on) state.done[id] = true; else delete state.done[id]; save(); updateProgress(); }
 
@@ -43,16 +43,18 @@
     h += '<div><div class="eyebrow">' + esc(c.code) + ' · ' + esc(c.term) + '</div>';
     h += '<h1>' + esc(c.name) + '</h1>';
     h += '<p>Every reading module from the course, rebuilt with diagrams, worked examples you can play with, and a practice check at the end of each lesson.</p>';
-    if (next) h += '<a class="btn" href="#lesson-' + next.id + '">' + (state.done[next.id] ? "Review " : "Start ") + next.num + ' · ' + esc(next.title) + ' →</a>';
+    const last=HUB.order.find(l=>l.id===state.last);
+    if(last) h+='<a class="btn" href="#lesson-'+last.id+'/resume">Resume '+last.num+' · '+esc(L.state.sections[last.id]||last.title)+' →</a> ';
+    if (next && next!==last) h += '<a class="btn" href="#lesson-' + next.id + '">' + (state.done[next.id] ? "Review " : "Start ") + next.num + ' · ' + esc(next.title) + ' →</a>';
     h += '</div>';
     h += '<div class="ledger-card" aria-label="Your progress">';
     h += '<div class="row"><span>Lessons in the course</span><span>' + HUB.order.length + '</span></div>';
-    h += '<div class="row"><span>Built so far</span><span>' + readyCount() + '</span></div>';
+    h += '<div class="row"><span>Independent exercises solved</span><span>' + Object.values(L.state.labs).filter(v=>v.solo).length + '</span></div>';
     h += '<div class="row"><span>Marked complete</span><span>' + doneCount() + '</span></div>';
     h += '<div class="row total"><span>Still to go</span><span>' + (HUB.order.length - doneCount()) + '</span></div>';
     h += '</div></div></header>';
 
-    h += '<main class="wrap units">';
+    h += '<main class="wrap units">'+L.nav();
     c.units.forEach(function (u, ui) {
       var ls = HUB.order.filter(function (l) { return l.unitIndex === ui; });
       var nd = ls.filter(function (l) { return state.done[l.id]; }).length;
@@ -64,7 +66,7 @@
         h += '<div class="meta">' + ch.lessons.length + ' lessons</div></div></div><ul class="lesson-list">';
         ch.lessons.forEach(function (t, i) {
           var id = ch.n + "-" + (i + 1), num = ch.n + "." + (i + 1), ready = !!HUB.lessons[id];
-          var st = state.done[id] ? '<span class="status done">Done</span>' : ready ? '<span class="status ready">Open</span>' : '<span class="status soon">Soon</span>';
+          var st = state.quiz[id]>=75 && state.done[id] ? '<span class="status done">Passed</span>' : state.done[id] ? '<span class="status done">Read</span>' : ready ? '<span class="status ready">Open</span>' : '<span class="status soon">Soon</span>';
           var au = HUB.talk && HUB.talk.has(id) ? '<span class="has-talk" title="Has an audio lesson">' + HUB.talk.icon + '</span>' : '';
           if (ready) h += '<li><a class="lesson-link ready" href="#lesson-' + id + '"><span class="num">' + num + '</span><span>' + esc(t) + au + '</span>' + st + '</a></li>';
           else h += '<li><a class="lesson-link pending" href="#lesson-' + id + '"><span class="num">' + num + '</span><span>' + esc(t) + '</span>' + st + '</a></li>';
@@ -73,9 +75,9 @@
         (HUB.problemSets || []).filter(function (p) { return p.chapter === ch.n; }).forEach(function (p) {
           h += '<li><a class="lesson-link ready prob" href="#practice/problems/' + p.id + '"><span class="num">' + ch.n + '.P</span><span>' + esc(p.title) + '</span><span class="status">Practice</span></a></li>';
         });
-        h += '</ul></article>';
+        h += '</ul><a class="study-link" href="#chapter-'+ch.n+'">Chapter map & drills →</a></article>';
       });
-      h += '</div><div class="exam-milestone"><span class="tag">Exam</span><strong>' + esc(u.exam) + '</strong><span>covers chapters ' + u.chapters[0].n + '–' + u.chapters[u.chapters.length - 1].n + '</span></div></section>';
+      h += '</div><div class="exam-milestone"><span class="tag">Exam</span><strong>' + esc(u.exam) + '</strong><a class="study-link" href="#practice/quiz/unit'+(ui+1)+'">Mock exam →</a><span>covers chapters ' + u.chapters[0].n + '–' + u.chapters[u.chapters.length - 1].n + '</span></div></section>';
     });
     h += '</main>';
     app.innerHTML = h;
@@ -112,6 +114,7 @@
       '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="2.5"/></svg>Focus mode</button>' +
       '<button type="button" class="btn ghost small listen-btn" id="listen-btn" title="Read this lesson aloud (V toggles voice-over)">' + (HUB.voice ? HUB.voice.iconSpeaker : '') + 'Read aloud</button></div>';
     h += '<div class="lesson-title"><div class="lesson-tab">' + meta.num + '</div><h1>' + esc(meta.title) + '</h1></div>';
+    h += '<a class="study-link quick-drill" href="#chapter-'+meta.chapter.n+'">Chapter map & drills →</a>';
     if (example) h += '<button type="button" class="gx-outline" aria-expanded="false" aria-controls="gx-outline-body">Lesson overview and goals</button><div id="gx-outline-body" hidden>';
     if (def.summary) h += '<p class="lesson-sub">' + def.summary + '</p>';
     if (def.objectives) {
@@ -133,11 +136,24 @@
     app.innerHTML = h;
 
     var body = document.getElementById("lesson-body");
+    const drill=document.createElement("section");
+    drill.className="sec";drill.dataset.toc="Your turn";
+    drill.innerHTML='<div class="eyebrow kind try">Your turn</div><h2>Work through a new case</h2><div class="study-drill"></div><div class="learn-nav"><a href="#chapter-'+meta.chapter.n+'">Chapter map</a><a href="#case-'+(meta.unitIndex+1)+'">Full simulator</a><a href="#dictionary">Dictionary</a></div>';
+    body.querySelector('[data-toc="Practice check"]').before(drill);
+    L.mountDrill(drill.querySelector(".study-drill"),id);
     buildToc(body);
     mountWidgets(body, def, id);
     wireComplete(id);
     if (typeof def.init === "function") {
       try { def.init(body, api); } catch (e) { console.error("Lesson init failed", e); }
+    }
+    if(id==="13-4"){
+      const table=body.querySelector("#ei-t"),ctrl=document.createElement("button");
+      ctrl.className="btn ghost small schedule-toggle";
+      ctrl.textContent="Show full schedule";
+      ctrl.setAttribute("aria-expanded","false");
+      ctrl.onclick=()=>{const full=table.classList.toggle("full");ctrl.textContent=full?"Show selected period":"Show full schedule";ctrl.setAttribute("aria-expanded",full)};
+      table.parentElement.before(ctrl);
     }
     if (example) {
       var outline = app.querySelector(".gx-outline"), goals = document.getElementById("gx-outline-body");
@@ -162,6 +178,22 @@
     var hero = document.querySelector(".lesson-hero"), foot = body.querySelector(".lesson-foot");
     var segs = document.getElementById("fb-segs"), prevB = document.getElementById("fn-prev"), nextB = document.getElementById("fn-next");
     var i = 0;
+    const picker=document.createElement("select");
+    picker.className="study-picker";
+    picker.setAttribute("aria-label","Jump to section");
+    picker.innerHTML=secs.map((s,j)=>'<option value="'+j+'">'+(j+1)+' · '+esc(s.dataset.toc)+'</option>').join('');
+    body.before(picker);
+    const resume=location.hash.endsWith("/resume") ? secs.findIndex(s=>s.dataset.toc===L.state.sections[id]) : -1;
+    function remember(j){
+      picker.value=j;
+      if(L.state.sections[id]!==secs[j].dataset.toc){L.state.sections[id]=secs[j].dataset.toc;L.save()}
+    }
+    let frame=0;
+    function scroll(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;if(body.isConnected&&!state.focus)remember(currentInView())})}
+    window.addEventListener("scroll",scroll,{passive:true});
+    const prevDispose=dispose;
+    dispose=()=>{if(prevDispose)prevDispose();window.removeEventListener("scroll",scroll);cancelAnimationFrame(frame)};
+    picker.onchange=()=>{const j=+picker.value;remember(j);secs[j].scrollIntoView({block:"start"})};
     segs.innerHTML = secs.map(function (s, j) {
       return '<button type="button" class="seg-b" data-j="' + j + '" aria-label="Section ' + (j + 1) + ': ' + esc(s.getAttribute("data-toc")) + '"><i></i></button>';
     }).join("");
@@ -173,6 +205,7 @@
       hero.hidden = on && i !== 0;
       foot.hidden = on && i !== secs.length - 1;
       if (!on) return;
+      remember(i);
       document.getElementById("fb-sec").textContent = secs[i].getAttribute("data-toc");
       document.getElementById("fb-count").textContent = (i + 1) + " / " + secs.length;
       segs.querySelectorAll(".seg-b").forEach(function (b, j) { b.classList.toggle("done", j < i); b.classList.toggle("on", j === i); });
@@ -221,7 +254,9 @@
         return false;
       }
     };
+    if(resume>0)i=resume;
     paint();
+    if(resume>0&&!state.focus)requestAnimationFrame(()=>{if(body.isConnected)secs[resume].scrollIntoView({block:"start"})});
   }
   document.addEventListener("keydown", function (e) {
     if (!focusCtl || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -234,7 +269,7 @@
     var btn = document.getElementById("complete-btn"), hint = document.getElementById("complete-hint");
     function paint() {
       var d = !!state.done[id];
-      btn.textContent = d ? "✓ Completed" : "Mark lesson complete";
+      btn.textContent = d ? "✓ Completed" : "Mark as read";
       btn.classList.toggle("ghost", d);
       hint.textContent = d ? "Tap again to un-mark." : "Scoring 75% or better on the practice check marks it for you.";
     }
@@ -259,6 +294,7 @@
       });
     }, { rootMargin: "-30% 0px -60% 0px" });
     secs.forEach(function (s) { io.observe(s); });
+    dispose=()=>io.disconnect();
   }
 
   /* ---------- widgets ---------- */
@@ -326,6 +362,7 @@
 
   function checkDeck(el, all, id, categories, retry) {
     var qs = retry || all, missed = [], current = 0;
+    if(!categories) qs=qs.map(q=>{const j=q.key?Number(q.key.split(":")[1]):all.indexOf(q);return L.mix(all[j],id+":"+j)});
     if (!qs.length) return;
     var short = !!categories, single = short && qs.length === 1;
     var h = '<div class="check-deck">';
@@ -376,6 +413,7 @@
         b.addEventListener("click", function () {
           if (i !== current || b.disabled) return;
           var ok = j === q.answer;
+          if(!short)L.note(q.key,ok,!!retry);
           buttons.forEach(function (opt) { opt.disabled = true; });
           buttons[q.answer].classList.add("right");
           if (!ok) { b.classList.add("wrong"); missed.push(q); }
@@ -383,7 +421,7 @@
           fb.className = "feedback " + (ok ? "right" : "wrong");
           fb.setAttribute("role", "status");
           fb.innerHTML = (ok ? "<b>Correct.</b> " : "<b>Correct answer — " + q.options[q.answer] + ".</b> ") +
-            ((!ok && q.hints && q.hints[j]) || q.why || "");
+            (!ok&&!short?L.explain(q,j):q.why||"");
           row.appendChild(fb);
           count(current + 1);
           if (i + 1 === qs.length) finish(fb);
@@ -400,6 +438,7 @@
       var right = qs.length - missed.length, pct = Math.round(100 * right / qs.length), pass = pct >= 75;
       var graded = !short && !retry;
       if (graded) {
+        L.score("lesson-"+id,right,qs.length);
         state.quiz[id] = Math.max(state.quiz[id] || 0, pct);
         if (pass) state.done[id] = true;
         save(); updateProgress(); if (api.repaintComplete) api.repaintComplete();
@@ -410,7 +449,7 @@
       var status = right + ' of ' + qs.length + ' correct.';
       if (graded) status += pass ? " Lesson complete." : " Try the full check again to reach 75%.";
       if (retry && !short) status += " This practice round keeps your full score unchanged.";
-      result.innerHTML = (graded ? '<div class="big">' + pct + '%</div>' : '') +
+      result.innerHTML = (graded ? L.history("lesson-"+id) : "") + (graded ? '<div class="big">' + pct + '%</div>' : '') +
         (single ? '' : '<div role="status">' + status + '</div>') +
         (missed.length && !single ? '<button type="button" class="btn small" data-missed>Retry missed (' + missed.length + ')</button>' : '') +
         (qs.length > 1 ? '<button type="button" class="btn ghost small" aria-expanded="false" data-review>Review answers</button>' : '') +
@@ -446,16 +485,21 @@
   /* ---------- router ---------- */
   function route() {
     var hsh = (location.hash || "").replace(/^#/, "");
-    var m = /^lesson-(\d+-\d+)$/.exec(hsh);
+    if(dispose){dispose();dispose=null}
+    HUB.practice.stop();
+    if(hsh==="review")hsh="practice/quiz/due";
+    const study=/^(study|exams|dictionary|chapter-([1-9]|1[0-4])|case-[1-4])$/.test(hsh);
+    var m = /^lesson-(\d+-\d+)(?:\/resume)?$/.exec(hsh);
     var pm = /^practice(?:\/(cards|quiz|problems))?(?:\/([\w-]+))?$/.exec(hsh);
     document.querySelectorAll("[data-nav]").forEach(function (a) {
-      var on = a.getAttribute("data-nav") === (pm ? "practice" : m ? "" : "home");
+      var on = a.getAttribute("data-nav") === (pm || study ? "practice" : m ? "" : "home");
       a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
     focusCtl = null; HUB.focusReveal = null;
     if (HUB.talk) HUB.talk.stop();
     document.body.classList.remove("focus-mode");
-    if (pm && HUB.practice) HUB.practice.render(app, pm[1] || "cards", pm[2] || "all");
+    if(study)L.page(app,hsh);
+    else if (pm && HUB.practice) HUB.practice.render(app, pm[1] || "cards", pm[2] || "all");
     else if (m) renderLesson(m[1]); else renderHome();
     window.scrollTo(0, 0);
     updateProgress();

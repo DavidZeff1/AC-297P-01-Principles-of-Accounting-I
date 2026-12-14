@@ -109,10 +109,10 @@
       { q: "A $1,000, 5%, 10-year bond pays annual interest of:", options: ["$5", "$50", "$100", "$500"], answer: 1, why: "$1,000 × 5%." },
       { q: "A bond quoted at 103 costs, per $1,000 of face:", options: ["$103", "$1,003", "$1,030", "$970"], answer: 2, why: "103% of $1,000." },
       { q: "A bond sells at a premium when its stated rate is:", options: ["Below the market rate", "Above the market rate", "Equal to the market rate", "Zero"], answer: 1, why: "Investors pay extra for the higher interest." },
-      { q: "A $5,000 bond bought at 106 for 3 years with semiannual interest: premium amortization per period is:", options: ["$300", "$100", "$50", "$25"], answer: 2, why: "$300 ÷ 6 periods." },
-      { q: "For that premium bond, each $125 interest receipt is recorded as:", options: ["$125 of interest income", "$75 of interest income and a $50 credit to the investment", "$175 of interest income", "$50 of interest income"], answer: 1, why: "Part of each receipt returns the premium." },
-      { q: "A $5,000 bond bought at 97: each period’s interest income is:", options: ["$125", "$100", "$150", "$25"], answer: 2, why: "$125 cash + $25 discount amortization." },
-      { q: "Total interest income on the discount bond over its life is:", options: ["$750", "$900", "$450", "$150"], answer: 1, why: "$5,750 received − $4,850 paid." },
+      { q: "A $5,000 bond bought at 106 matures in three years and pays semiannually. What is straight-line premium amortization per period?", options: ["$300", "$100", "$50", "$25"], answer: 2, why: "$300 ÷ 6 periods." },
+      { q: "A bond pays $125 each half-year. Its $300 purchase premium is spread evenly over six periods. How do you record each receipt?", options: ["$125 of interest income", "$75 of interest income and a $50 credit to the investment", "$175 of interest income", "$50 of interest income"], answer: 1, why: "Part of each receipt returns the premium." },
+      { q: "A three-year bond bought for $4,850 pays $125 every six months and returns $5,000 at maturity. With straight-line amortization, what is interest income per half-year?", options: ["$125", "$100", "$150", "$25"], answer: 2, why: "$125 cash + $25 discount amortization." },
+      { q: "A three-year bond bought for $4,850 pays $125 every six months and returns $5,000 at maturity. With straight-line amortization, what is total interest income over its life?", options: ["$750", "$900", "$450", "$150"], answer: 1, why: "$5,750 received − $4,850 paid." },
       { q: "Held-to-maturity bonds are accounted for at:", options: ["Fair value through income", "Fair value through OCI", "Amortized cost", "Lower of cost or market"], answer: 2, why: "That’s the amortized cost approach." }
     ],
 

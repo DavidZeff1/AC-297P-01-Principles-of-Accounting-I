@@ -120,10 +120,10 @@
     quiz: [
       { q: "Under the effective-interest method, interest expense equals:", options: ["Face × stated rate", "Carrying value × market rate", "Premium ÷ periods", "Cash paid"], answer: 1, why: "The market rate on the current carrying value." },
       { q: "Schultz’s premium bonds: carrying value $108,530, market rate 6%. First six-month interest expense is:", options: ["$4,000.00", "$3,255.90", "$3,147.00", "$6,511.80"], answer: 1, why: "$108,530 × 6% × 6/12." },
-      { q: "With $4,000 of cash interest, the first period’s premium amortization is:", options: ["$853.00", "$744.10", "$3,255.90", "$613.90"], answer: 1, why: "$4,000 − $3,255.90." },
+      { q: "A bond opens at $108,530 with a 6% annual yield. The six-month cash coupon is $4,000. How much premium is amortized in the first half-year under effective interest?", options: ["$853.00", "$744.10", "$3,255.90", "$613.90"], answer: 1, why: "$4,000 − $3,255.90." },
       { q: "For a bond issued at a premium, interest expense under the effective-interest method each period:", options: ["Increases", "Decreases", "Stays the same", "Equals cash paid"], answer: 1, why: "The carrying value falls, so expense falls." },
-      { q: "Schultz’s discount bonds: carrying value $92,278 at 10%. First-period interest expense is:", options: ["$4,613.90", "$4,000.00", "$4,772.20", "$9,227.80"], answer: 0, why: "$92,278 × 10% × 6/12." },
-      { q: "After that first discount period, the carrying value is:", options: ["$92,278.00", "$91,664.10", "$92,891.90", "$100,000.00"], answer: 2, why: "$92,278 + $613.90 amortization." },
+      { q: "Schultz’s discount bonds start at $92,278 with a 10% nominal annual yield with semiannual payments. First six-month interest expense is:", options: ["$4,613.90", "$4,000.00", "$4,772.20", "$9,227.80"], answer: 0, why: "$92,278 × 10% × 6/12." },
+      { q: "The bond starts at $92,278. The six-month effective rate is 5% and the cash coupon is $4,000. What is the carrying amount just after the first payment?", options: ["$92,278.00", "$91,664.10", "$92,891.90", "$100,000.00"], answer: 2, why: "$92,278 + $613.90 amortization." },
       { q: "Compared with straight-line, total interest expense over the bond’s life under effective-interest is:", options: ["Higher", "Lower", "The same", "Unrelated"], answer: 2, why: "Only the timing differs." },
       { q: "Straight-line may be used instead when:", options: ["Never", "Results aren’t materially different", "The bond is callable", "The bond sells at par"], answer: 1, why: "Effective-interest is otherwise required." }
     ],
@@ -139,6 +139,9 @@
         var te = s.rows.reduce(function (a, x) { return a + x.exp; }, 0);
         h += '<tr class="tot"><td><b>Total</b></td><td class="num">$40,000.00</td><td class="num"><b>' + m2(te) + '</b></td><td></td><td></td><td class="num">' + m2(s.rows[0].sl * 10) + '</td></tr></tbody>';
         root.querySelector("#ei-t").innerHTML = h;
+        const table=root.querySelector("#ei-t");
+        const labels=Array.from(table.querySelectorAll("th"),th=>th.textContent);
+        table.querySelectorAll("tr.hl td").forEach((td,i)=>td.dataset.label=labels[i]);
         chart(s);
       }
       function chart(s) {

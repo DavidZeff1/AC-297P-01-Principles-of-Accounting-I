@@ -31,7 +31,7 @@
   <div class="eyebrow kind try">Try it</div>
   <h2>From gross pay to take-home pay</h2>
   <p><b>Gross pay</b> is total earnings: hours × rate, or a flat salary, plus any required overtime. <b>Net pay</b> is what’s left after deductions. I. M. Fictitious earns $3,000 a month and takes home $1,834. Change the gross pay to see the stub update.</p>
-  <div class="panel"><div data-widget="calc" data-key="stub"></div></div>
+  <p class="hint">Use the hypothetical rates in this exercise. Actual payroll rates and wage limits vary by year.</p><div class="panel"><div data-widget="calc" data-key="stub"></div></div>
   <div data-widget="steps" data-key="ded"></div>
 </section>
 
@@ -125,7 +125,7 @@
 
     quiz: [
       { q: "A company controls only the result of a contractor’s work. That person is:", options: ["An employee", "An independent contractor", "A partner", "A shareholder"], answer: 1, why: "Employees are directed in how they work." },
-      { q: "Gross pay $3,000; social security at 6.5% is:", options: ["$45", "$195", "$300", "$65"], answer: 1, why: "$3,000 × 6.5%." },
+      { q: "Using this exercise’s hypothetical 6.5% social security rate, how much is withheld on $3,000 of eligible gross pay?", options: ["$45", "$195", "$300", "$65"], answer: 1, why: "$3,000 × 6.5%." },
       { q: "Unlike social security, the Medicare tax:", options: ["Isn’t matched by employers", "Has no annual maximum", "Is optional", "Is paid only by employers"], answer: 1, why: "It applies to every dollar earned." },
       { q: "Withheld income taxes not yet remitted are reported as:", options: ["Expenses", "Current liabilities", "Revenue", "Assets"], answer: 1, why: "They’re collected for the government." },
       { q: "In the payroll entry, Cash is credited for:", options: ["Gross pay", "Net pay", "Total withholdings", "Employer taxes"], answer: 1, why: "Only take-home pay is paid to the employee." },

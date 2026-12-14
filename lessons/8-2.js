@@ -139,9 +139,9 @@
     quiz: [
       { q: "If $1 less is assigned to ending inventory, gross profit:", options: ["Rises $1", "Falls $1", "Doesn’t change", "Rises $2"], answer: 1, why: "$1 more goes to cost of goods sold." },
       { q: "Which cost is included in inventory?", options: ["Freight-in", "Freight-out", "Storage costs", "Sales commissions"], answer: 0, why: "Freight-in is needed to get goods in place." },
-      { q: "Mueller’s 120 lb of nails under FIFO cost:", options: ["$123", "$136", "$150", "$156"], answer: 2, why: "90 lb × $1.30 + 30 lb × $1.10 = $117 + $33 = $150." },
-      { q: "Under LIFO, Mueller’s ending inventory is:", options: ["$123", "$136", "$150", "$183"], answer: 0, why: "100 lb × $1.01 + 20 lb × $1.10 = $101 + $22 = $123." },
-      { q: "Under weighted average, Mueller’s ending inventory is:", options: ["$123", "$136", "$150", "$170"], answer: 1, why: "$306 ÷ 270 × 120 = $136." },
+      { q: "Mueller buys 100 lb at $1.01, then 80 lb at $1.10 and 90 lb at $1.30. There is no beginning inventory. Under periodic FIFO, what is the cost of the 120 lb left?", options: ["$123", "$136", "$150", "$156"], answer: 2, why: "90 lb × $1.30 + 30 lb × $1.10 = $117 + $33 = $150." },
+      { q: "Mueller buys 100 lb at $1.01, then 80 lb at $1.10 and 90 lb at $1.30. There is no beginning inventory. Under periodic LIFO, what is the cost of the 120 lb left?", options: ["$123", "$136", "$150", "$183"], answer: 0, why: "100 lb × $1.01 + 20 lb × $1.10 = $101 + $22 = $123." },
+      { q: "Mueller buys 100 lb at $1.01, then 80 lb at $1.10 and 90 lb at $1.30. There is no beginning inventory. Under periodic weighted average, what is the cost of the 120 lb left?", options: ["$123", "$136", "$150", "$170"], answer: 1, why: "$306 ÷ 270 × 120 = $136." },
       { q: "When prices are rising, which method generally produces the highest income?", options: ["LIFO", "FIFO", "Weighted average", "They’re all equal"], answer: 1, why: "FIFO assigns the cheapest, oldest costs to cost of goods sold." },
       { q: "A company that uses LIFO for U.S. taxes generally must:", options: ["Use FIFO for reporting", "Use LIFO for financial reporting too", "Use specific identification", "Disclose nothing"], answer: 1, why: "That’s the LIFO conformity rule." },
       { q: "Specific identification is best suited to:", options: ["Nails in a barrel", "Unique, high-cost items like cars", "Grain", "Office supplies"], answer: 1, why: "Each unit can be identified and costed." },

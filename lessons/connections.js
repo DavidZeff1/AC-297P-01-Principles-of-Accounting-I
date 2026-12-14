@@ -34,7 +34,7 @@ HUB.connections = {
     }
   },
   "1-4": {
-    overview: ["flow", "Identify the transaction", "Find affected accounts", "Update both sides", "Verify the equation"],
+    overview: ["flow", "Identify the transaction", "Find affected accounts", "Update affected accounts", "Verify the equation"],
     sections: {
       "The rule": ["formula", "Change in assets", "=", "Change in liabilities", "+", "Change in equity"],
       "Four transactions": ["branch", "Edelweiss transactions", "Collect a debt~Cash rises, receivables fall", "Finance equipment~Assets and debt rise", "Earn $5,000, spend $3,000~Equity rises $2,000"],
@@ -189,7 +189,7 @@ HUB.connections = {
     }
   },
   "4-3": {
-    overview: ["flow", "Accrue at cutoff", "Optionally reverse", "Record the routine payment", "Same expense in each period"],
+    overview: ["flow", "Accrue at cutoff", "Optionally reverse", "Record the routine payment", "Either route gives the same split~December $2,000 · January $3,000"],
     sections: {
       "What it is": ["flow", "Period end~Record an accrual", "Next day~Swap debits and credits", "Payment day~Record the full payment"],
       "Side by side": ["branch", "Two routes to the same result", "With reversal~Record the whole payment as expense", "Without reversal~Clear payable and expense the new part"],
@@ -371,7 +371,7 @@ HUB.connections = {
     }
   },
   "8-4": {
-    overview: ["flow", "Estimate sale proceeds", "Deduct remaining costs", "Compare NRV with cost", "Write down any shortfall"],
+    overview: ["flow", "For this NRV test, exclude LIFO and retail-method inventory", "Estimate proceeds less remaining costs", "Compare NRV with cost", "Write down any shortfall"],
     sections: {
       "Conservatism": ["branch", "Compare cost and NRV", "NRV below cost~Recognize a write-down", "NRV at or above cost~Keep original cost"],
       "What NRV is": ["formula", "Expected selling price", "−", "Completion costs", "−", "Necessary selling costs", "=", "Net realizable value"],

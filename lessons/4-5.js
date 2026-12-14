@@ -95,10 +95,10 @@ HUB.register("4-5", {
   quiz: [
     { q: "Liquidity refers to a company’s ability to:", options: ["Earn a profit", "Meet near-term obligations as they come due", "Issue stock", "Grow sales"], answer: 1, why: "It’s about paying bills on time." },
     { q: "Current assets $450,000 and current liabilities $150,000. Working capital is:", options: ["$600,000", "$300,000", "3:1", "$150,000"], answer: 1, why: "$450,000 − $150,000 = $300,000." },
-    { q: "The current ratio for the same company is:", options: ["1:3", "3:1", "1.5:1", "4:1"], answer: 1, why: "$450,000 ÷ $150,000 = 3." },
+    { q: "Current assets are $450,000 and current liabilities are $150,000. What is the current ratio?", options: ["1:3", "3:1", "1.5:1", "4:1"], answer: 1, why: "$450,000 ÷ $150,000 = 3." },
     { q: "Quick assets include:", options: ["Cash, short-term investments, and receivables", "Inventory and prepaids", "All current assets", "Equipment"], answer: 0, why: "Inventory and prepaids are excluded." },
     { q: "Cash $100,000, short-term investments $50,000, receivables $75,000, current liabilities $150,000. The quick ratio is:", options: ["3:1", "1.5:1", "2:1", "0.67:1"], answer: 1, why: "$225,000 ÷ $150,000 = 1.5." },
-    { q: "Classy pays $50,000 of payables with cash. Its current ratio moves from 3:1 to:", options: ["2:1", "3:1", "4:1", "5:1"], answer: 2, why: "($450,000 − $50,000) ÷ ($150,000 − $50,000) = 4." },
+    { q: "Classy has $450,000 current assets and $150,000 current liabilities. After it pays $50,000 of payables in cash, its current ratio is:", options: ["2:1", "3:1", "4:1", "5:1"], answer: 2, why: "($450,000 − $50,000) ÷ ($150,000 − $50,000) = 4." },
     { q: "Why might a fast-food chain be healthy despite negative working capital?", options: ["It has huge inventories", "Its cash flows through so quickly that it pays obligations as they come due", "It never has payables", "Working capital doesn’t apply to restaurants"], answer: 1, why: "High cash velocity can offset low current assets." }
   ]
 });

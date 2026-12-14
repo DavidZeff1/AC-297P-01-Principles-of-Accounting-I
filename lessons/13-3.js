@@ -33,7 +33,7 @@
     <div class="tile"><span class="k">Market &lt; stated</span><p>The bond pays more than investors require, so they pay a <b>premium</b>: $108,530.</p></div>
     <div class="tile alt"><span class="k">Market &gt; stated</span><p>The bond pays less than the market, so it sells at a <b>discount</b>: $92,278.</p></div>
   </div>
-  <p class="hint">Bond prices are quoted in 32nds. A quote of 103.08 means 103 and 8/32, or 103.25% of face: $1,032.50 per $1,000 bond, not $1,030.80.</p>
+  <p class="hint">Check the quote format first. In thirty-seconds, 103 and 8/32 means 103.25% of face, or $1,032.50 per $1,000. A decimal quote of 103.08% would mean $1,030.80.</p>
 </section>
 
 <section class="sec" data-toc="Recording the issue">
@@ -104,10 +104,10 @@
     quiz: [
       { q: "An 8% bond is issued when the market rate is 6%. It sells at:", options: ["Par", "A premium", "A discount", "Face value minus interest"], answer: 1, why: "It pays more than the market requires." },
       { q: "For a 5-year bond paying interest semiannually at an 8% market rate, the present value factors use:", options: ["5 periods at 8%", "10 periods at 4%", "10 periods at 8%", "5 periods at 4%"], answer: 1, why: "Ten six-month periods at half the annual rate." },
-      { q: "A bond quoted at 103.08 costs, per $1,000 of face:", options: ["$1,030.80", "$1,032.50", "$1,038.00", "$1,308.00"], answer: 1, why: "103 and 8/32 = 103.25%." },
+      { q: "A bond is quoted at 103 and 8/32 percent of face value. What is the price per $1,000 of face value?", options: ["$1,030.80", "$1,032.50", "$1,038.00", "$1,308.00"], answer: 1, why: "103 and 8/32 = 103.25%." },
       { q: "Schultz issues $100,000 of bonds for $108,530 and repays $140,000 in total. Total interest expense over the bond’s life is:", options: ["$40,000", "$31,470", "$48,530", "$8,530"], answer: 1, why: "$140,000 − $108,530." },
-      { q: "Straight-line interest expense each period on that premium bond is:", options: ["$4,000", "$4,853", "$3,147", "$853"], answer: 2, why: "$4,000 cash − $853 premium amortization." },
-      { q: "Issued for $92,278, the discount bond’s straight-line interest expense per period is:", options: ["$4,000", "$3,227.80", "$4,772.20", "$772.20"], answer: 2, why: "$4,000 + $772.20 discount amortization." },
+      { q: "A $100,000 five-year bond pays $4,000 every six months and was issued for $108,530. What is straight-line interest expense per half-year?", options: ["$4,000", "$4,853", "$3,147", "$853"], answer: 2, why: "$4,000 cash − $853 premium amortization." },
+      { q: "A $100,000 five-year bond pays $4,000 every six months and was issued for $92,278. What is straight-line interest expense per half-year?", options: ["$4,000", "$3,227.80", "$4,772.20", "$772.20"], answer: 2, why: "$4,000 + $772.20 discount amortization." },
       { q: "Discount on Bonds Payable is reported as:", options: ["An asset", "An expense", "A contra account subtracted from Bonds Payable", "An adjunct account added to Bonds Payable"], answer: 2, why: "Premium is the adjunct." },
       { q: "At maturity, the balance in Premium on Bonds Payable is:", options: ["The original premium", "Half the original premium", "Zero", "Equal to face value"], answer: 2, why: "It’s fully amortized." }
     ],
