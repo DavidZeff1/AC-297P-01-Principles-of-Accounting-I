@@ -81,6 +81,31 @@
         '<div class="cm-subtitle">How it all fits together</div>' + diagram(lesson.overview) +
         link(recap, "Review all section diagrams →") + '</div>';
       if (!topic.chart) box.classList.add("cm-compact");
+      if (topic.chart) {
+        var recall = document.createElement("button");
+        recall.className = "cm-recall";
+        recall.type = "button";
+        recall.textContent = "Test yourself · hide a step";
+        var graph = box.querySelector(".cm-graph");
+        var nodes = graph.querySelectorAll(".cm-node");
+        var index = nodes.length - 1, original = graph.dataset.say;
+        recall.onclick = function () {
+          var covered = graph.querySelector(".cm-covered");
+          if (covered) {
+            covered.classList.remove("cm-covered");
+            covered.removeAttribute("aria-label");
+            graph.dataset.say = original;
+            index = (index + nodes.length - 1) % nodes.length;
+            recall.textContent = "Hide another step";
+          } else {
+            nodes[index].classList.add("cm-covered");
+            nodes[index].setAttribute("aria-label", "Missing step");
+            graph.dataset.say = "Recall the missing step.";
+            recall.textContent = "Reveal the missing step";
+          }
+        };
+        box.appendChild(recall);
+      }
       topic.el.appendChild(box);
     });
 
@@ -96,7 +121,7 @@
     }
     body.addEventListener("click", function (e) {
       var b = e.target.closest(".cm-box button");
-      if (!b) return;
+      if (!b || b.classList.contains("cm-recall")) return;
       if (b.hasAttribute("data-cm-go")) {
         jump(Number(b.getAttribute("data-cm-go")));
         return;

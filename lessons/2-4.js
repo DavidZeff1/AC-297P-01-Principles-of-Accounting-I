@@ -1,6 +1,7 @@
 /* Lesson 2.4 · The Trial Balance */
 HUB.register("2-4", {
-  summary: "A trial balance lists every ledger balance to check that debits equal credits. Learn what it can and can’t catch, how statements flow from it, and how charts of accounts and subsidiary ledgers keep the system organized.",
+    summary: "Equal totals check the arithmetic. A missing sale leaves both totals equally short, so compare the entries with the original receipts too.",
+    sectionMap: "12113455",
   objectives: [
     "Prepare a trial balance and explain its purpose",
     "Identify errors a balanced trial balance won’t reveal",

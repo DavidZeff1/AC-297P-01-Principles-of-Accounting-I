@@ -10,7 +10,8 @@
   }
 
   HUB.register("12-4", {
-    summary: "From gross pay to net pay: withholdings, FICA, other deductions, the payroll entry, the employer’s own payroll costs, and why payroll must be handled with great care.",
+    summary: "Start with gross wages. Employee deductions become amounts owed to others and the remainder is take-home pay. Employer payroll taxes add a separate cost.",
+    sectionMap: "12233445",
     objectives: [
       "Distinguish employees from independent contractors",
       "Compute net pay from gross pay and deductions",
@@ -124,13 +125,13 @@
     },
 
     quiz: [
-      { q: "A company controls only the result of a contractor’s work. That person is:", options: ["An employee", "An independent contractor", "A partner", "A shareholder"], answer: 1, why: "Employees are directed in how they work." },
+      { q: "A worker controls how a job is done, uses personal tools and serves several clients. Which classification do those facts suggest?", options: ["An employee", "An independent contractor", "A partner", "A shareholder"], answer: 1, why: "Independence over methods and business risk point toward contracting. The full relationship matters." },
       { q: "Using this exercise’s hypothetical 6.5% social security rate, how much is withheld on $3,000 of eligible gross pay?", options: ["$45", "$195", "$300", "$65"], answer: 1, why: "$3,000 × 6.5%." },
       { q: "Unlike social security, the Medicare tax:", options: ["Isn’t matched by employers", "Has no annual maximum", "Is optional", "Is paid only by employers"], answer: 1, why: "It applies to every dollar earned." },
       { q: "Withheld income taxes not yet remitted are reported as:", options: ["Expenses", "Current liabilities", "Revenue", "Assets"], answer: 1, why: "They’re collected for the government." },
       { q: "In the payroll entry, Cash is credited for:", options: ["Gross pay", "Net pay", "Total withholdings", "Employer taxes"], answer: 1, why: "Only take-home pay is paid to the employee." },
       { q: "Which is an employer payroll cost, not an employee deduction?", options: ["Federal income tax withholding", "FUTA", "The employee’s retirement contribution", "Charitable contribution"], answer: 1, why: "Unemployment tax is paid by the employer." },
-      { q: "An employee’s total cost to an employer is often:", options: ["Exactly gross pay", "Net pay", "125% to 150% of gross pay", "50% of gross pay"], answer: 2, why: "Taxes and benefits add significantly." },
+      { q: "Gross pay is $1,000. Employer taxes and benefits add $300. Which range contains total employer cost?", options: ["Exactly gross pay", "Net pay", "125% to 150% of gross pay", "50% of gross pay"], answer: 2, why: "$1,300 divided by $1,000 is 130%. Employee deductions already come out of gross pay." },
       { q: "A W-2 is:", options: ["An employee’s withholding certificate", "An annual wage and tax statement", "A contractor payment form", "A bank form"], answer: 1, why: "It summarizes the year for employee and government." }
     ]
   });

@@ -1,6 +1,7 @@
 /* Lesson 4.4 · Classified Balance Sheets */
 HUB.register("4-4", {
-  summary: "A classified balance sheet groups assets and liabilities into meaningful categories, like current vs. long-term, so readers can analyze a company’s condition. Notes fill in what numbers can’t.",
+    summary: "A building and a bank balance are both assets. Separating near-term resources from long-term ones helps you judge whether the business can cover bills coming due.",
+    sectionMap: "11223235",
   objectives: [
     "Name the asset sections of a classified balance sheet",
     "Classify liabilities as current or long-term, including a split note",
@@ -168,7 +169,7 @@ HUB.register("4-4", {
   quiz: [
     { q: "Current assets are those converted to cash or consumed within:", options: ["Six months", "One year or the operating cycle, whichever is shorter", "One year or the operating cycle, whichever is longer", "Five years"], answer: 2, why: "Whichever is longer." },
     { q: "The operating cycle is:", options: ["One fiscal year", "The time to convert cash back into cash", "The life of a building", "The time between paydays"], answer: 1, why: "Buy inventory, sell on account, collect the cash." },
-    { q: "Land purchased for speculation is classified as:", options: ["Property, plant, and equipment", "A long-term investment", "A current asset", "An intangible asset"], answer: 1, why: "It isn’t used in operations." },
+    { q: "Land held for long-term appreciation outside normal operations is classified as:", options: ["Property, plant, and equipment", "A long-term investment", "A current asset", "An intangible asset"], answer: 1, why: "It isn’t used in operations." },
     { q: "Which is an intangible asset?", options: ["Inventory", "Goodwill", "Equipment", "Prepaid rent"], answer: 1, why: "Goodwill lacks physical existence." },
     { q: "A $400,000 note with $50,000 due next year is reported as:", options: ["$400,000 current", "$400,000 long-term", "$50,000 current and $350,000 long-term", "$350,000 current and $50,000 long-term"], answer: 2, why: "Next year’s principal is current; the rest is long-term." },
     { q: "In current assets, items are listed:", options: ["Alphabetically", "In order of liquidity, most liquid first", "Largest first", "Any order"], answer: 1, why: "Cash, short-term investments, receivables, then inventories and prepaids." },

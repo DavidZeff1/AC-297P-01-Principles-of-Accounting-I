@@ -1,6 +1,7 @@
 /* Lesson 14.2 · Common and Preferred Stock */
 HUB.register("14-2", {
-  summary: "Common and preferred stock carry different rights. Learn what par value means, record stock issuances, follow the dates of a cash dividend, and split dividends between cumulative preferred and common shareholders.",
+    summary: "When shares are issued, split proceeds between par value and additional paid-in capital. When dividends are declared, check preferred rights before allocating the rest to common shareholders.",
+    sectionMap: "12233412",
   objectives: [
     "Compare the typical features of common and preferred stock",
     "Explain par value and record stock issued for cash or other assets",

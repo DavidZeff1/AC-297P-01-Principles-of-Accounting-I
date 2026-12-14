@@ -1,6 +1,7 @@
 /* Lesson 2.2 · The Journal */
 HUB.register("2-2", {
-  summary: "The journal is accounting’s logbook: every transaction, in date order, written in debit/credit shorthand. Walk through Xao Corporation’s January journal.",
+    summary: "A journal entry tells one event in full. If a $900 machine costs $200 in cash and a $700 promise, debit Equipment $900 and credit both sources of payment.",
+    sectionMap: "11233462",
   objectives: [
     "Describe the general journal as the book of original entry",
     "Read and write a journal entry, including a compound entry",
@@ -119,7 +120,7 @@ HUB.register("2-2", {
     { q: "In what order are journal entries recorded?", options: ["By account number", "Alphabetically", "Chronologically", "By dollar amount"], answer: 2, why: "The journal is a chronological log of transactions." },
     { q: "In a journal entry, credits are customarily:", options: ["Listed first, flush left", "Indented to the right, after the debits", "Written in red", "Omitted"], answer: 1, why: "Debits come first flush left; credits follow, indented." },
     { q: "Xao buys $30,000 of land, paying $5,000 cash and signing a $25,000 note. This entry is a:", options: ["Compound entry", "Special entry", "Closing entry", "Reversing entry"], answer: 0, why: "It involves three accounts: Land, Cash, and Notes Payable." },
-    { q: "For the land purchase, which is correct?", options: ["Debit Cash $5,000, debit Notes Payable $25,000, credit Land $30,000", "Debit Land $30,000, credit Cash $5,000, credit Notes Payable $25,000", "Debit Land $25,000, credit Notes Payable $25,000", "Debit Land $30,000, credit Cash $30,000"], answer: 1, why: "Land (asset) increases with a debit; Cash decreases and Notes Payable increases, both with credits." },
+    { q: "Buy $30,000 of land with $5,000 cash and a $25,000 note. Which entry records the purchase?", options: ["Debit Cash $5,000, debit Notes Payable $25,000, credit Land $30,000", "Debit Land $30,000, credit Cash $5,000, credit Notes Payable $25,000", "Debit Land $25,000, credit Notes Payable $25,000", "Debit Land $30,000, credit Cash $30,000"], answer: 1, why: "Land (asset) increases with a debit; Cash decreases and Notes Payable increases, both with credits." },
     { q: "Why might a business use special journals?", options: ["To replace the general journal", "To handle large volumes of repetitive transactions efficiently", "Because GAAP requires them", "To compute account balances"], answer: 1, why: "Special journals strip out repetitive transactions; they don’t replace the general journal." },
     { q: "Why is the journal alone not enough?", options: ["It isn’t in date order", "It doesn’t show the balance of each account", "It can’t record compound entries", "It ignores source documents"], answer: 1, why: "Finding a balance means netting every entry to that account across the whole journal. The ledger solves this." },
     { q: "Paying $2,000 for advertising is journalized as:", options: ["Debit Cash, credit Advertising Expense", "Debit Advertising Expense, credit Cash", "Debit Advertising Expense, credit Accounts Payable", "Debit Capital Stock, credit Cash"], answer: 1, why: "Expenses increase with debits; cash decreases with a credit." }

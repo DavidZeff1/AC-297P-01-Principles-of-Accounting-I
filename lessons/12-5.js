@@ -1,6 +1,7 @@
 /* Lesson 12.5 · Other Components of Employee Compensation */
 HUB.register("12-5", {
-  summary: "Compensated absences, pensions, and retiree benefits are costs of today’s work paid in the future. Accrue them while employees work, and know why defined benefit plans are so uncertain.",
+    summary: "Employees may earn benefits now and receive them later. Ask what the employer promised and how much of that obligation today’s work has created.",
+    sectionMap: "112223",
   objectives: [
     "State the conditions for accruing compensated absences",
     "Contrast defined contribution and defined benefit pension plans",
@@ -91,7 +92,7 @@ HUB.register("12-5", {
   quiz: [
     { q: "Which is NOT a condition for accruing compensated absences?", options: ["Relates to services already rendered", "The right vests or accumulates", "Payment is probable", "The employee has worked 10 years"], answer: 3, why: "The four conditions don’t include a tenure requirement." },
     { q: "Vacation pay is typically:", options: ["Expensed when taken", "Accrued as employees earn it", "Never expensed", "A contingent gain"], answer: 1, why: "It usually meets all four conditions." },
-    { q: "Under a defined contribution plan, the employer’s obligation is:", options: ["Uncertain", "Known and fixed", "Determined by actuaries", "A lifetime payment"], answer: 1, why: "It’s the agreed contribution." },
+    { q: "Under a defined contribution plan, the employer’s obligation is:", options: ["Uncertain", "The contribution set by the plan formula", "Determined by actuaries", "A lifetime payment"], answer: 1, why: "An agreed formula, such as 4% of pay, determines the contribution. The employee’s ultimate benefit depends on investment results." },
     { q: "Under a defined benefit plan paying 2% per year of service, a 30-year employee with a $60,000 final salary receives:", options: ["$1,200", "$18,000", "$36,000", "$60,000"], answer: 2, why: "60% of $60,000." },
     { q: "Who estimates the cost of a defined benefit plan?", options: ["Auditors", "Actuaries", "Employees", "The IRS"], answer: 1, why: "They assess life expectancy and workforce trends." },
     { q: "Post-retirement health benefits are expensed:", options: ["When paid to retirees", "During the employees’ working years", "Never", "When the plan is terminated"], answer: 1, why: "Matching ties the cost to the service period." }

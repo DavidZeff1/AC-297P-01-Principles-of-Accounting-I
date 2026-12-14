@@ -115,8 +115,8 @@
       '<button type="button" class="btn ghost small listen-btn" id="listen-btn" title="Read this lesson aloud (V toggles voice-over)">' + (HUB.voice ? HUB.voice.iconSpeaker : '') + 'Read aloud</button></div>';
     h += '<div class="lesson-title"><div class="lesson-tab">' + meta.num + '</div><h1>' + esc(meta.title) + '</h1></div>';
     h += '<a class="study-link quick-drill" href="#chapter-'+meta.chapter.n+'">Chapter map & drills →</a>';
-    if (example) h += '<button type="button" class="gx-outline" aria-expanded="false" aria-controls="gx-outline-body">Lesson overview and goals</button><div id="gx-outline-body" hidden>';
     if (def.summary) h += '<p class="lesson-sub">' + def.summary + '</p>';
+    if (example) h += '<button type="button" class="gx-outline" aria-expanded="false" aria-controls="gx-outline-body">Lesson goals</button><div id="gx-outline-body" hidden>';
     if (def.objectives) {
       h += '<div class="objectives">';
       def.objectives.forEach(function (o, i) { h += '<div class="objective"><b>' + (i + 1) + '</b><span>' + o + '</span></div>'; });
@@ -183,7 +183,9 @@
     picker.setAttribute("aria-label","Jump to section");
     picker.innerHTML=secs.map((s,j)=>'<option value="'+j+'">'+(j+1)+' · '+esc(s.dataset.toc)+'</option>').join('');
     body.before(picker);
-    const resume=location.hash.endsWith("/resume") ? secs.findIndex(s=>s.dataset.toc===L.state.sections[id]) : -1;
+    const target=/\/section-(\d+)$/.exec(location.hash);
+    const name=target?Object.keys(HUB.connections[id].sections)[Number(target[1])-1]:location.hash.endsWith("/resume")?L.state.sections[id]:null;
+    const resume=name?secs.findIndex(s=>s.dataset.toc===name):-1;
     function remember(j){
       picker.value=j;
       if(L.state.sections[id]!==secs[j].dataset.toc){L.state.sections[id]=secs[j].dataset.toc;L.save()}
@@ -254,9 +256,9 @@
         return false;
       }
     };
-    if(resume>0)i=resume;
+    if(resume>=0)i=resume;
     paint();
-    if(resume>0&&!state.focus)requestAnimationFrame(()=>{if(body.isConnected)secs[resume].scrollIntoView({block:"start"})});
+    if(resume>=0&&!state.focus)requestAnimationFrame(()=>{if(body.isConnected)secs[resume].scrollIntoView({block:"start"})});
   }
   document.addEventListener("keydown", function (e) {
     if (!focusCtl || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -423,6 +425,7 @@
           fb.innerHTML = (ok ? "<b>Correct.</b> " : "<b>Correct answer — " + q.options[q.answer] + ".</b> ") +
             (!ok&&!short?L.explain(q,j):q.why||"");
           row.appendChild(fb);
+          if(!ok&&!short)fb.insertAdjacentHTML("afterend",L.coach(q));
           count(current + 1);
           if (i + 1 === qs.length) finish(fb);
           else {
@@ -488,8 +491,8 @@
     if(dispose){dispose();dispose=null}
     HUB.practice.stop();
     if(hsh==="review")hsh="practice/quiz/due";
-    const study=/^(study|exams|dictionary|chapter-([1-9]|1[0-4])|case-[1-4])$/.test(hsh);
-    var m = /^lesson-(\d+-\d+)(?:\/resume)?$/.exec(hsh);
+    const study=/^(study|tutor(?:-\d+-\d+-\d+)?|exams|dictionary|chapter-([1-9]|1[0-4])|case-[1-4])$/.test(hsh);
+    var m = /^lesson-(\d+-\d+)(?:\/(?:resume|section-\d+))?$/.exec(hsh);
     var pm = /^practice(?:\/(cards|quiz|problems))?(?:\/([\w-]+))?$/.exec(hsh);
     document.querySelectorAll("[data-nav]").forEach(function (a) {
       var on = a.getAttribute("data-nav") === (pm || study ? "practice" : m ? "" : "home");

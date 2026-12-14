@@ -1,6 +1,7 @@
 /* Lesson 5.1 · The Merchandising Operation: Sales */
 HUB.register("5-1", {
-  summary: "Merchants buy inventory and resell it at a profit. Learn gross profit, how sales, returns, and allowances are recorded, and how trade discounts, credit cards, and cash discounts work.",
+    summary: "Returns and sales discounts reduce the selling price to net sales. Subtract the cost of the items sold to find gross profit. That cost is an expense.",
+    sectionMap: "12235554",
   objectives: [
     "Explain gross profit and why it’s reported separately",
     "Record sales and sales returns and allowances, and compute net sales",
@@ -159,7 +160,7 @@ HUB.register("5-1", {
   },
 
   quiz: [
-    { q: "Gross profit equals:", options: ["Sales − operating expenses", "Sales − cost of goods sold", "Net sales − net income", "Revenue − all expenses"], answer: 1, why: "It’s the margin on the merchandise itself." },
+    { q: "Gross profit equals:", options: ["Sales − operating expenses", "Net sales − cost of goods sold", "Net sales − net income", "Revenue − all expenses"], answer: 1, why: "Returns and sales discounts reduce sales first. Then deduct the cost of the goods sold. Operating expenses come later." },
     { q: "A customer returns $500 of goods bought on account. The seller debits:", options: ["Sales", "Sales Returns and Allowances", "Accounts Receivable", "Cash"], answer: 1, why: "The contra-revenue account is debited; Accounts Receivable is credited." },
     { q: "Sales $520,000 and returns and allowances $20,000. Net sales are:", options: ["$540,000", "$520,000", "$500,000", "$20,000"], answer: 2, why: "$520,000 − $20,000 = $500,000." },
     { q: "Goods listed at $5,000 are sold with a 20% trade discount. The sale is recorded at:", options: ["$5,000", "$4,000", "$1,000", "$5,000 with a $1,000 discount account"], answer: 1, why: "Trade discounts aren’t recorded; the invoice price is." },

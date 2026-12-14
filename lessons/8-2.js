@@ -19,7 +19,8 @@
   }
 
   HUB.register("8-2", {
-    summary: "Inventory measurement drives income. Learn what goes into inventory cost, then compare FIFO, LIFO, weighted average, and specific identification on a nail barrel and a chemical company.",
+    summary: "Under periodic inventory, put all costs for the period in one pool. Each method divides that same pool between goods sold and goods left. The two totals must add back up.",
+    sectionMap: "123335555",
     objectives: [
       "Explain how ending inventory and cost of goods sold trade off",
       "Identify which costs are inventoriable",

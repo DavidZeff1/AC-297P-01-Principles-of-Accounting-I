@@ -18,7 +18,8 @@
   function money(n) { return "$" + n.toLocaleString("en-US", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
 
   HUB.register("10-4", {
-    summary: "Compute straight-line, units-of-output, and double-declining balance depreciation, including partial years, then revise depreciation when estimates change.",
+    summary: "Start depreciation when the asset is ready for use. If expectations change, take today’s book value, subtract revised residual value and spread the rest over the remaining life.",
+    sectionMap: "11111133",
     objectives: [
       "Compute straight-line depreciation, including partial periods",
       "Compute units-of-output depreciation",

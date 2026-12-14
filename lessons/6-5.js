@@ -1,6 +1,7 @@
 /* Lesson 6.5 · Short-Term Investments */
 HUB.register("6-5", {
-  summary: "Investments bought to resell soon are marked to fair value at each reporting date, with unrealized gains and losses in income. Follow Webster Company’s investment in Merriam stock.",
+    summary: "Track purchase cost, income received and changes in market price separately. When you sell, compare proceeds with the latest carrying amount to avoid counting a gain twice.",
+    sectionMap: "1122324",
   objectives: [
     "Classify short-term investments as current assets",
     "Record purchase at cost and mark to fair value",
@@ -13,7 +14,7 @@ HUB.register("6-5", {
   <h2>Bought to sell soon: a current asset at fair value</h2>
   <p>Investments acquired for the long term, or to gain control of another company, are noncurrent (Chapter 9). Investments bought simply to <b>resell in the very near future for a profit</b> are <b>current assets</b>, listed right after cash.</p>
   <div class="grid2">
-    <div class="tile"><span class="k">At purchase</span><p>Recorded at <b>cost</b>, including brokerage fees.</p></div>
+    <div class="tile"><span class="k">At purchase</span><p>This example uses <b>cost</b> including brokerage fees. Check the investment classification before applying that convention elsewhere.</p></div>
     <div class="tile alt"><span class="k">At each reporting date</span><p>Adjusted to <b>fair value</b>, with the change reported in income. This is <b>mark-to-market</b> accounting.</p></div>
   </div>
   <p><b>Fair value</b> is the price that would be received to sell the asset in an orderly transaction between market participants.</p>
@@ -109,7 +110,7 @@ HUB.register("6-5", {
 
   quiz: [
     { q: "Investments bought to resell in the very near future are classified as:", options: ["Long-term investments", "Current assets", "Intangible assets", "Liabilities"], answer: 1, why: "They follow cash in current assets." },
-    { q: "Short-term investments are initially recorded at:", options: ["Fair value at year end", "Cost, including brokerage fees", "Par value", "The expected selling price"], answer: 1, why: "Purchase is recorded at cost." },
+    { q: "In this lesson’s cost model, which amount enters the investment account at purchase?", options: ["Fair value at year end", "Cost, including brokerage fees", "Par value", "The expected selling price"], answer: 1, why: "Purchase is recorded at cost." },
     { q: "Webster’s 5,000 shares bought at $10 fall to $9. The entry is:", options: ["Debit Short-Term Investments $5,000, credit Unrealized Gain", "Debit Unrealized Loss on Investments $5,000, credit Short-Term Investments $5,000", "No entry until sold", "Debit Cash $5,000"], answer: 1, why: "The investment is written down to fair value with a charge to income." },
     { q: "Webster holds 5,000 trading shares carried at $9 each. They rise to $12. What unrealized gain does Webster record for this change?", options: ["$10,000", "$15,000", "$60,000", "$5,000"], answer: 1, why: "5,000 × $3 = $15,000." },
     { q: "Why is the loss called “unrealized”?", options: ["It’s not recorded", "It’s recognized before the final cash result is known", "It’s a tax loss", "It’s an error"], answer: 1, why: "The investment hasn’t been sold yet." },

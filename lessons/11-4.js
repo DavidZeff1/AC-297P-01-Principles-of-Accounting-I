@@ -1,6 +1,7 @@
 /* Lesson 11.4 · Asset Impairment */
 HUB.register("11-4", {
-  summary: "When an asset can no longer generate enough cash to recover its book value, it’s impaired: write it down to fair value and depreciate the new amount.",
+    summary: "For a long-lived asset held for use under US GAAP, first test recovery with undiscounted cash flows. If it fails, measure the loss using fair value.",
+    sectionMap: "12221",
   objectives: [
     "Define impairment",
     "Apply the U.S. recoverability test, then measure the loss at fair value",
@@ -10,10 +11,10 @@ HUB.register("11-4", {
 <section class="sec" data-toc="What impairment is">
   <div class="eyebrow kind">Concept</div>
   <h2>When book value can’t be recovered</h2>
-  <p>An <b>impairment</b> occurs when a long-lived asset’s (or asset group’s) carrying amount isn’t recoverable from expected future cash flows: the owner no longer expects to get enough cash out of it to recapture its net book value. A loss is recognized to reduce the asset to its <b>fair value</b> (debit loss, credit the asset). The written-down amount is depreciated over the remaining life.</p>
+  <p>Under US GAAP, when warning signs appear, compare a long-lived asset group held for use with its expected <b>undiscounted</b> cash flows from use and eventual disposal. If these fall short of carrying amount, the group fails the recovery test. A loss is recognized to reduce the asset to its <b>fair value</b> (debit loss, credit the asset). The written-down amount is depreciated over the remaining life.</p>
   <div class="grid2">
     <div class="tile"><span class="k">Signs to watch for</span><ul><li>A significant drop in market value</li><li>Unexpected decline in physical condition</li><li>No longer used as intended</li><li>Legal or regulatory obstacles</li><li>The business itself threatened by poor performance</li></ul></div>
-    <div class="tile alt"><span class="k">U.S. vs. global</span><p>U.S. rules first ask whether expected cash flows recover book value; only then is the loss measured at fair value. Global standards use a more restrictive fair value test. Either way, judgment is involved.</p></div>
+    <div class="tile alt"><span class="k">Two different comparisons</span><p>Cash flows answer whether there is a loss. Fair value tells you how large it is. Keep those two numbers in separate columns.</p></div>
   </div>
 </section>
 
@@ -63,16 +64,16 @@ HUB.register("11-4", {
 
   cards: {
     terms: [
-      { term: "Impairment", back: "When a long-lived asset’s carrying amount isn’t recoverable from expected future cash flows." },
+      { term: "Impairment", back: "When a long-lived asset’s carrying amount exceeds expected undiscounted cash flows." },
       { term: "Recoverability test (U.S.)", back: "Compare expected future cash flows with book value; if lower, the asset is impaired." },
       { term: "Impairment loss", back: "Book value minus fair value; debit loss, credit the asset." }
     ]
   },
 
   quiz: [
-    { q: "An asset is impaired when:", options: ["Its market value rises", "Its carrying amount isn’t recoverable from expected future cash flows", "It’s fully depreciated", "It’s sold"], answer: 1, why: "That’s the definition." },
-    { q: "Book value $300,000; expected cash flows $250,000; fair value $180,000. The impairment loss is:", options: ["$50,000", "$120,000", "$70,000", "$0"], answer: 1, why: "$300,000 − $180,000." },
-    { q: "Book value $300,000; expected cash flows $350,000. Under U.S. rules:", options: ["Record a $50,000 gain", "No impairment is recorded", "Record a loss to fair value", "Revalue upward"], answer: 1, why: "The cash flows recover book value." },
+    { q: "Under US GAAP, when does a long-lived asset group held for use fail the recovery test?", options: ["Its market value rises", "Its carrying amount exceeds expected undiscounted cash flows", "It’s fully depreciated", "It’s sold"], answer: 1, why: "Compare carrying value to undiscounted cash flows before measuring any loss." },
+    { q: "A US held-for-use asset has book value $300,000 and undiscounted cash flows of $250,000; fair value $180,000. The impairment loss is:", options: ["$50,000", "$120,000", "$70,000", "$0"], answer: 1, why: "$300,000 − $180,000." },
+    { q: "A US held-for-use asset has book value $300,000 and undiscounted cash flows of $350,000. Under U.S. rules:", options: ["Record a $50,000 gain", "No impairment is recorded", "Record a loss to fair value", "Revalue upward"], answer: 1, why: "The cash flows recover book value." },
     { q: "After an impairment write-down, the asset’s new carrying value is:", options: ["Never depreciated", "Depreciated over its remaining life", "Expensed immediately", "Restored next year"], answer: 1, why: "It becomes the new basis." },
     { q: "Which could signal impairment?", options: ["Rising sales", "A significant drop in the asset’s market value", "Routine maintenance", "A dividend"], answer: 1, why: "One of the listed indicators." }
   ]

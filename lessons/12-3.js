@@ -1,6 +1,7 @@
 /* Lesson 12.3 · Contingent Liabilities */
 HUB.register("12-3", {
-  summary: "Lawsuits, spills, and warranties may become liabilities. Record them when probable and estimable, disclose them when reasonably possible, and estimate warranty obligations when goods are sold.",
+    summary: "For a possible loss, ask how likely it is and whether you can reasonably estimate it. A probable, estimable loss creates an expense and a liability before cash is paid.",
+    sectionMap: "22221341",
   objectives: [
     "Distinguish contingent liabilities from general business risks",
     "Decide whether to record, disclose, or ignore a contingency",
@@ -24,7 +25,7 @@ HUB.register("12-3", {
     <div class="cont-out" id="cont" aria-live="polite"></div>
   </div>
   <div class="grid2">
-    <div class="tile"><span class="k">Estimating a range</span><p>If the loss can only be estimated as a range, U.S. rules generally record the <b>low end</b>; international standards use the <b>midpoint</b>.</p></div>
+    <div class="tile"><span class="k">Estimating a range</span><p>Under US GAAP, accrue the best estimate of a probable loss. If no amount in a range is a better estimate than the others, accrue the <b>low end</b> and consider disclosure of additional exposure.</p></div>
     <div class="tile warn"><span class="k">Read the notes</span><p>Accounting is usually conservative, but not here: many significant risks never reach the balance sheet because recording requires “probable” and “reasonably estimable.” Read the notes before investing or lending.</p></div>
   </div>
   <ul>
@@ -72,7 +73,7 @@ HUB.register("12-3", {
   <h2>Remember this</h2>
   <ol class="recap">
     <li><span><b>Probable and estimable</b>: record a loss and liability. <b>Reasonably possible</b>, or probable but not estimable: disclose in a note. <b>Remote</b>: nothing.</span></li>
-    <li><span>For a range, the U.S. records the low end; IFRS the midpoint.</span></li>
+    <li><span>Use the best estimate. Use the low end under US GAAP only when no amount in the range is a better estimate.</span></li>
     <li><span>Contingent gains are rarely recognized before settlement.</span></li>
     <li><span>The year the underlying event occurs determines which statements are affected.</span></li>
     <li><span>Warranties: debit Warranty Expense, credit Warranty Liability at sale; debit the liability as work is done.</span></li>
@@ -112,9 +113,9 @@ HUB.register("12-3", {
     { q: "A contingent liability should be recorded when it is:", options: ["Reasonably possible", "Probable and reasonably estimable", "Remote", "Any amount over $10,000"], answer: 1, why: "Both conditions are required." },
     { q: "A reasonably possible loss is:", options: ["Recorded", "Disclosed in a note", "Ignored", "Recorded at the midpoint"], answer: 1, why: "Disclose, don’t record." },
     { q: "A probable loss that can’t be estimated is:", options: ["Recorded at zero", "Disclosed in a note", "Ignored", "Recorded as a gain"], answer: 1, why: "It must be disclosed." },
-    { q: "U.S. rules for a loss estimated as a range generally record:", options: ["The high end", "The midpoint", "The low end", "Nothing"], answer: 2, why: "IFRS uses the midpoint." },
+    { q: "A probable loss can be estimated within a range. No amount is a better estimate. Under US GAAP, what do you accrue?", options: ["The high end", "The midpoint", "The low end", "Nothing"], answer: 2, why: "The minimum is used when no amount is a better estimate. A better estimate within the range takes priority." },
     { q: "Risk of war or storms is:", options: ["A contingent liability", "A general business risk, not accounted for in advance", "Always disclosed", "Recorded as a liability"], answer: 1, why: "It’s not firm-specific." },
-    { q: "A customer was injured in Year 1; the company learns of it in Year 2 before issuing Year 1 statements. The probable loss affects:", options: ["Year 2 only", "Year 1", "Neither", "Retained earnings directly"], answer: 1, why: "The event occurred in Year 1." },
+    { q: "A customer was injured in Year 1; the company learns of it in Year 2 before issuing Year 1 statements. Which year includes the probable, reasonably estimable loss?", options: ["Year 2 only", "Year 1", "Neither", "Retained earnings directly"], answer: 1, why: "The event occurred in Year 1." },
     { q: "Zeff: beginning warranty liability $25,000, accrued $70,000, work performed $80,000. Ending liability is:", options: ["$15,000", "$35,000", "$175,000", "$5,000"], answer: 0, why: "$25,000 + $70,000 − $80,000." },
     { q: "A company’s patent infringement claim against a competitor is usually:", options: ["Recorded as a gain immediately", "Not recognized until payment is received", "Recorded as a receivable", "Disclosed as a liability"], answer: 1, why: "Contingent gains are rarely recognized early." }
   ],

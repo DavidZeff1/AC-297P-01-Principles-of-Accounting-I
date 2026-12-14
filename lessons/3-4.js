@@ -1,6 +1,7 @@
 /* Lesson 3.4 · Basic Elements of Expense Recognition */
 HUB.register("3-4", {
-  summary: "Expenses are recognized in one of three ways: matched to the revenue they create, spread systematically over the periods they benefit, or recognized immediately. Payment timing doesn’t decide it.",
+    summary: "Ask when the benefit is used. Goods become expense when sold. Equipment cost is spread over use. A cost with no future benefit usually becomes expense immediately.",
+    sectionMap: "112123",
   objectives: [
     "Describe the three approaches to expense recognition",
     "Explain the matching principle",
@@ -116,8 +117,8 @@ HUB.register("3-4", {
     { q: "Recording sales commissions in the same period as the related sales is an example of:", options: ["Immediate recognition", "Systematic and rational allocation", "Associating cause and effect", "Cash-basis accounting"], answer: 2, why: "Commissions are caused by sales, so they’re matched to them." },
     { q: "Associating cause and effect is also known as the:", options: ["Periodicity assumption", "Matching principle", "Historical cost principle", "Revenue principle"], answer: 1, why: "Costs are matched with the revenues they produce." },
     { q: "Depreciating a truck over its useful life is an example of:", options: ["Systematic and rational allocation", "Immediate recognition", "Cause and effect", "Revenue recognition"], answer: 0, why: "The cost benefits many periods and is spread across them." },
-    { q: "Severance pay to a terminated employee is recognized:", options: ["Over the next five years", "When the employee is terminated", "When paid", "Matched against future sales"], answer: 1, why: "It has no link to revenue or future benefit, so it’s recognized immediately." },
-    { q: "A $60,000 truck used for 5 years with straight allocation gives yearly depreciation of:", options: ["$60,000", "$12,000", "$5,000", "$15,000"], answer: 1, why: "$60,000 ÷ 5 = $12,000." },
+    { q: "A one-time severance obligation arises on termination today. No future work is required and the amount is known. When is the expense recognized?", options: ["Over the next five years", "When the employee is terminated", "When paid", "Matched against future sales"], answer: 1, why: "It has no link to revenue or future benefit, so it’s recognized immediately." },
+    { q: "A $60,000 truck has a five-year useful life and zero residual value. What is annual straight-line depreciation?", options: ["$60,000", "$12,000", "$5,000", "$15,000"], answer: 1, why: "$60,000 ÷ 5 = $12,000." },
     { q: "Under accrual accounting, which statement is true?", options: ["Revenue is recognized only when cash is received", "Expenses are recognized when paid", "Payment timing is not the criterion for recognizing revenues or expenses", "Credit sales are never revenue"], answer: 2, why: "Recognition follows earning and incurring, not cash flow." }
   ]
 });

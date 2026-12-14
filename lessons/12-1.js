@@ -1,6 +1,7 @@
 /* Lesson 12.1 · Current Liabilities */
 HUB.register("12-1", {
-  summary: "What makes a liability current, the common kinds (payables, notes, current portion of long-term debt, accruals, customer prepayments, third-party collections), and when debt being refinanced can stay long-term.",
+    summary: "Look at when the obligation must be settled. Separate the near-term portion of a long loan so readers can see how much cash the next period requires.",
+    sectionMap: "112223",
   objectives: [
     "Define current liabilities using the one-year-or-operating-cycle rule",
     "Identify typical current obligations",

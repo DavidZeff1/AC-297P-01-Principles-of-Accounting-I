@@ -1,6 +1,7 @@
 /* Lesson 6.3 · Bank Reconciliation */
 HUB.register("6-3", {
-  summary: "Reconcile the bank statement to the books to catch errors and unrecorded items. Work through The Tackle Shop’s July reconciliation, then see why a proof of cash catches what a reconciliation misses.",
+    summary: "Find which side is missing each event. A deposit in transit is already in the books. A new bank fee belongs in the books. Adjust each side until both agree.",
+    sectionMap: "11111244",
   objectives: [
     "Explain why bank reconciliations are prepared, and by whom",
     "Classify reconciling items as bank-side or book-side",

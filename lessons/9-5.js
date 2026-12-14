@@ -10,7 +10,8 @@
   function fmt(n) { return n ? (n < 0 ? "(" : "") + Math.abs(n).toLocaleString() + (n < 0 ? ")" : "") : ""; }
 
   HUB.register("9-5", {
-    summary: "Owning more than half of another company means controlling it, and the parent must consolidate the subsidiary. Work through Premier Tools’ purchase of Sledge Hammer, including goodwill and the consolidation worksheet.",
+    summary: "Treat a parent and its controlled subsidiary as one business. Remove transactions within the group. In a full acquisition, compare the purchase price with the fair value of identifiable net assets to find goodwill.",
+    sectionMap: "12344435",
     objectives: [
       "Explain control and the economic entity concept",
       "Compute the acquisition differential and goodwill",

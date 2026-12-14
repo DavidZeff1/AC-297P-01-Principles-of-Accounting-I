@@ -1,6 +1,7 @@
 /* Lesson 2.1 · Accounts, Debits, and Credits */
 HUB.register("2-1", {
-  summary: "Why a business needs a real accounting system, what an account is, and the debit and credit rules you’ll use for the rest of the course.",
+    summary: "Debit means left and credit means right. Assets grow on the left of the accounting equation. Liabilities and equity grow on the right. Expenses reduce equity, so expenses grow on the left.",
+    sectionMap: "314455671",
   objectives: [
     "Explain what an account is and how its balance is found",
     "Know that every transaction has equal debits and credits",

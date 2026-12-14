@@ -1,6 +1,7 @@
 /* Lesson 1.5 · Four Core Financial Statements */
 HUB.register("1-5", {
-  summary: "What financial reports can and can’t tell an investor, the four core statements with their headings and dates, and how the statements lock together so the balance sheet balances.",
+    summary: "Follow a dollar of profit into retained earnings, then find that balance in equity. Use the cash flow statement to see how much cash actually moved.",
+    sectionMap: "222535445",
   objectives: [
     "Name the four core financial statements and what each reports",
     "Head each statement correctly: point in time or period of time",

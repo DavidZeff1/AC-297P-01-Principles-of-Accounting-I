@@ -75,3 +75,19 @@
  #ei-t:not(.full) tr.hl td:before{content:attr(data-label);text-align:left;font:600 14px var(--f-body)}
 }
 .exam-summary{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;flex-basis:100%;margin-block:12px}
+
+/* Keep coaching separate from graded feedback. */
+.coach{color:var(--ink);text-align:left;grid-column:1/-1;margin:10px 0;overflow-wrap:anywhere}
+.coach summary{font:600 16px/1.4 var(--f-body);color:var(--ledger);cursor:pointer}
+.coach[open] summary{margin-bottom:16px}
+.coach .learn-nav{margin:14px 0 0}
+.coach .cm-graph{font-size:16px}
+.tutor-options{display:grid;gap:9px;margin:18px 0}
+.tutor-options button.study-choice{display:block;width:100%;text-align:left;color:var(--ink);font:inherit;line-height:1.45;background:var(--card);border:1px solid var(--rule);padding:13px 18px;border-radius:10px;cursor:pointer}
+.tutor-options button.study-choice:enabled:hover{border-color:var(--ledger);background:var(--ledger-soft)}
+.tutor-options .study-choice.correct-choice{background:var(--good-soft);border-color:var(--good);font-weight:700}
+.tutor-options .correct-choice::after{content:" ✓"}
+.tutor-options button:disabled{cursor:default}
+.study-row .study-link{overflow-wrap:anywhere}
+#work-area{scroll-margin-top:100px}
+.study-drill>.btn{margin:12px 8px 0 0}

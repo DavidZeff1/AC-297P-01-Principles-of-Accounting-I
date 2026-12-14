@@ -1,6 +1,7 @@
 /* Lesson 10.5 · Tax Laws */
 HUB.register("10-5", {
-  summary: "Tax depreciation and book depreciation often differ. Governments use fast tax write-offs to encourage investment, and companies keep records of the differences.",
+    summary: "Keep two schedules. The financial statements allocate cost over expected use. Tax rules can allow deductions at a different pace, so the same machine can have two remaining balances.",
+    sectionMap: "12123",
   objectives: [
     "Explain why tax and financial accounting depreciation differ",
     "Describe MACRS in general terms",

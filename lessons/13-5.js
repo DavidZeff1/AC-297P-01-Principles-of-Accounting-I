@@ -3,7 +3,8 @@
   function money(n) { var r = Math.round(n); return (r < 0 ? "(" : "") + "$" + Math.abs(r).toLocaleString() + (r < 0 ? ")" : ""); }
 
   HUB.register("13-5", {
-    summary: "Buyers pay for interest that has already accrued when bonds are sold between interest dates; year-end entries accrue what’s owed; early retirements produce gains or losses; and companies may choose to carry bonds at fair value.",
+    summary: "Separate interest earned since the last coupon from the price of the debt. On early retirement, compare the price paid to cancel the debt with its carrying amount.",
+    sectionMap: "11122333",
     objectives: [
       "Record bonds issued between interest dates",
       "Accrue bond interest at year end",
@@ -32,10 +33,10 @@
 <section class="sec" data-toc="Fair value option">
   <div class="eyebrow kind try">Try it</div>
   <h2>When market rates move</h2>
-  <p>A bond’s value depends on its stated rate compared with the going market rate. When market rates <b>rise</b>, the present value of a bond’s fixed payments <b>falls</b>, and vice versa. Companies may, but needn’t, carry their bonds payable at fair value, reporting unrealized gains and losses in earnings each period.</p>
+  <p>A bond’s value depends on its stated rate compared with the going market rate. When market rates <b>rise</b>, the present value of a bond’s fixed payments <b>falls</b>, and vice versa. For eligible bonds payable under the US fair value option, market-rate changes generally affect earnings. The portion due to changes in the issuer’s own credit risk generally goes to other comprehensive income (OCI). The calculator holds credit risk constant.</p>
   <div class="panel"><div data-widget="calc" data-key="fv"></div></div>
   <div class="grid3">
-    <div class="tile"><span class="k">Level 1</span><p>The debt trades in a public market: use its observable price.</p></div>
+    <div class="tile"><span class="k">Level 1</span><p>Use an unadjusted price quoted for identical debt in an active market the issuer can access.</p></div>
     <div class="tile"><span class="k">Level 2</span><p>No clear market: price it from similar securities.</p></div>
     <div class="tile alt"><span class="k">Level 3</span><p>Rarely, nothing observable: management’s own pricing model.</p></div>
   </div>
@@ -61,7 +62,7 @@
     <li><span>Bonds sold between interest dates: collect accrued interest from buyers, return it with the first payment.</span></li>
     <li><span>Accrue interest (and amortize any premium or discount) from the last payment date to year end.</span></li>
     <li><span>Early retirement: update interest and amortization first, then remove the carrying value; the difference from cash paid is a gain or loss.</span></li>
-    <li><span>Rising market rates lower a bond’s fair value; under the fair value option, the change goes to earnings.</span></li>
+    <li><span>Rising market rates lower a bond’s fair value. Under the fair value option, separate market-rate effects in earnings from own-credit effects generally in OCI.</span></li>
   </ol>
 </section>`,
 
@@ -103,7 +104,7 @@
         { term: "Early retirement (extinguishment)", back: "Paying off bonds before maturity; remove the carrying value and record a gain or loss." },
         { term: "Refinancing", back: "Replacing old debt with new debt, often at a lower interest rate." },
         { term: "Call price", back: "The price stated in the indenture at which the issuer may retire bonds early." },
-        { term: "Fair value option", back: "An election to carry bonds payable at fair value, reporting unrealized gains and losses in earnings." },
+        { term: "Fair value option", back: "Eligible debt is remeasured at fair value. Market-rate changes generally enter earnings and own-credit changes generally enter OCI." },
         { term: "Level 1 / 2 / 3", back: "Fair value inputs: quoted prices; similar securities; management models." }
       ]
     },
@@ -115,8 +116,8 @@
       { q: "Before recording an early retirement, the company first:", options: ["Reverses all prior interest", "Brings interest and amortization up to date", "Records a gain", "Writes off the entire discount"], answer: 1, why: "The carrying value must be current." },
       { q: "Cabano’s bonds have a carrying value of $194,200 and are retired for $210,000. The result is:", options: ["$15,800 gain", "$15,800 loss", "$10,000 loss", "No gain or loss"], answer: 1, why: "It paid more than the carrying value." },
       { q: "If market interest rates rise, the fair value of a company’s fixed-rate bonds payable:", options: ["Rises", "Falls", "Stays at face", "Equals the call price"], answer: 1, why: "Higher discount rates mean lower present values." },
-      { q: "Under the fair value option, changes in the bonds’ value are reported:", options: ["Only in the notes", "In earnings", "Directly in common stock", "Never"], answer: 1, why: "Unrealized gains and losses go to earnings." },
-      { q: "A company’s bonds trade on a public exchange. Fair value is a:", options: ["Level 1 measurement", "Level 2 measurement", "Level 3 measurement", "Management estimate"], answer: 0, why: "Observable market price." }
+      { q: "Under the fair value option, how does an issuer report a bond value change caused solely by benchmark interest rates?", options: ["Only in the notes", "In earnings", "Directly in common stock", "Never"], answer: 1, why: "The benchmark-rate component affects earnings. Changes due to the issuer’s own credit risk generally go to OCI." },
+      { q: "An issuer can use an unadjusted quoted price for identical bonds in an active market it can access. Which input level applies?", options: ["Level 1 measurement", "Level 2 measurement", "Level 3 measurement", "Management estimate"], answer: 0, why: "The price is unadjusted and the market is active for the identical instrument." }
     ],
 
     init: function (root) {

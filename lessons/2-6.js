@@ -1,6 +1,7 @@
 /* Lesson 2.6 · T-Accounts */
 HUB.register("2-6", {
-  summary: "The T-account is accountants’ scratch pad: a quick way to think through a handful of transactions. Compare it with the running-balance ledger and build a few yourself.",
+    summary: "Draw one T for each account. Put the opening balance on its side, add debits on the left and credits on the right. The difference stays on the larger side.",
+    sectionMap: "11342",
   objectives: [
     "Describe what a T-account is and when it’s used",
     "Prepare a T-account that matches a ledger account",

@@ -1,6 +1,7 @@
 /* Lesson 11.3 · Accounting for Asset Exchanges */
 HUB.register("11-3", {
-  summary: "Trading one asset for another. Exchanges with commercial substance are recorded at fair value, recognizing a gain or loss, and any cash (boot) just adds a line to the entry.",
+    summary: "For an exchange with commercial substance and reliable fair values, compare the old asset’s fair value with its book value for the gain or loss. Include cash paid in the new asset’s cost.",
+    sectionMap: "122121",
   objectives: [
     "Explain commercial substance",
     "Record exchanges at fair value with a gain or loss",
@@ -85,7 +86,7 @@ HUB.register("11-3", {
 
   quiz: [
     { q: "Exchanges with commercial substance are recorded at:", options: ["Book value", "Fair value", "Original cost", "Tax basis"], answer: 1, why: "The earnings process is considered complete." },
-    { q: "A truck with $250,000 book value and $150,000 fair value is traded for a boat. The result is a:", options: ["$100,000 gain", "$100,000 loss", "$150,000 loss", "No gain or loss"], answer: 1, why: "$150,000 − $250,000." },
+    { q: "A truck with $250,000 book value and $150,000 fair value is traded for a boat in an exchange with commercial substance. What results?", options: ["$100,000 gain", "$100,000 loss", "$150,000 loss", "No gain or loss"], answer: 1, why: "$150,000 − $250,000." },
     { q: "A truck with a $250,000 book value and $350,000 fair value is exchanged for a boat. The exchange has commercial substance. What is the result?", options: ["$100,000 gain", "$100,000 loss", "$350,000 gain", "No gain or loss"], answer: 0, why: "$350,000 − $250,000." },
     { q: "Boot is:", options: ["A type of truck", "Additional cash or consideration in an exchange", "A tax rule", "A loss account"], answer: 1, why: "It adds one more account to the entry." },
     { q: "Truck (book value $250,000, fair value $100,000) plus $50,000 cash for a $150,000 boat. The loss is:", options: ["$50,000", "$100,000", "$150,000", "$200,000"], answer: 2, why: "$300,000 given up for $150,000." },

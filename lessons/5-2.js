@@ -1,6 +1,7 @@
 /* Lesson 5.2 · Purchase Considerations for Merchandising Businesses */
 HUB.register("5-2", {
-  summary: "How a merchant records inventory purchases under the periodic system: returns, purchase discounts (gross and net methods), freight terms, net purchases, cost of goods sold, and the merchandising closing entries.",
+    summary: "Start with the invoice. Subtract returns and discounts and add buyer-paid freight-in. Add beginning inventory, then remove the cost still on the shelf to find cost of goods sold.",
+    sectionMap: "1233445527",
   objectives: [
     "Record purchases and purchase returns under the periodic system",
     "Compare the gross and net methods for purchase discounts",
@@ -209,7 +210,7 @@ HUB.register("5-2", {
     { q: "Under periodic inventory, a buyer returns goods before paying the supplier. Which entry records the return?", options: ["Debit Purchase Returns and Allowances, credit Accounts Payable", "Debit Accounts Payable, credit Purchase Returns and Allowances", "Debit Sales Returns, credit Accounts Receivable", "Debit Inventory, credit Purchases"], answer: 1, why: "The payable falls; the contra-purchases account is credited." },
     { q: "Under the net method, a missed discount is recorded in:", options: ["Purchase Discounts", "Purchase Discounts Lost", "Sales Discounts", "Freight-in"], answer: 1, why: "Discounts lost are an expense under the net method." },
     { q: "A merchant uses periodic inventory and the gross method. On a $5,000 purchase at 2/10, n/30, it pays within ten days. Alongside the $4,900 credit to Cash, what else is credited?", options: ["Purchases $100", "Purchase Discounts $100", "Accounts Payable $100", "Purchase Discounts Lost $100"], answer: 1, why: "Accounts Payable is debited $5,000; the $100 discount is credited to Purchase Discounts." },
-    { q: "Goods are shipped F.O.B. shipping point. Who pays the freight?", options: ["The seller, as freight-out", "The buyer, as freight-in", "The carrier", "They split it"], answer: 1, why: "Ownership transfers at shipping, so the buyer pays to bring the goods home." },
+    { q: "Goods ship F.O.B. shipping point with no separate freight agreement. Who bears the freight cost?", options: ["The seller, as freight-out", "The buyer, as freight-in", "The carrier", "They split it"], answer: 1, why: "Ownership transfers at shipping, so the buyer pays to bring the goods home." },
     { q: "Freight-out is reported as:", options: ["Part of cost of goods sold", "A selling expense", "A reduction of sales", "An asset"], answer: 1, why: "It’s the seller’s cost of delivering goods." },
     { q: "Purchases $400,000, freight-in $40,000, purchase discounts $8,000, purchase returns $12,000. Net purchases are:", options: ["$400,000", "$420,000", "$440,000", "$460,000"], answer: 1, why: "$400,000 + $40,000 − $8,000 − $12,000 = $420,000." },
     { q: "Beginning inventory $75,000, net purchases $420,000, ending inventory $95,000. COGS is:", options: ["$400,000", "$495,000", "$590,000", "$345,000"], answer: 0, why: "$75,000 + $420,000 − $95,000 = $400,000." },

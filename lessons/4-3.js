@@ -1,6 +1,7 @@
 /* Lesson 4.3 · Reversing Entries */
 HUB.register("4-3", {
-  summary: "A reversing entry undoes an accrual adjustment on the first day of the new period, so the next routine entry can be recorded normally. With or without it, the results are identical.",
+    summary: "Reversing an accrual lets the next payment be entered in full. The reversal offsets the part already counted last period, so only the new cost remains.",
+    sectionMap: "112232",
   objectives: [
     "Define a reversing entry and explain why it’s optional",
     "Record accrued salaries with and without reversing entries",

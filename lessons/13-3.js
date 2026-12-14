@@ -11,7 +11,8 @@
   var SC = { 6: "premium", 8: "par", 10: "discount" };
 
   HUB.register("13-3", {
-    summary: "A bond is an annuity of interest plus a lump sum at maturity, so its price is a present value. Price Schultz Company’s bonds at par, a premium, and a discount, then record them with straight-line amortization.",
+    summary: "Compare the promised coupon rate with the return buyers demand. A low coupon makes buyers pay less than face value. A high coupon makes them willing to pay more.",
+    sectionMap: "11123333",
     objectives: [
       "Explain how the market rate determines a bond’s issue price",
       "Compute a bond’s price with present value factors",

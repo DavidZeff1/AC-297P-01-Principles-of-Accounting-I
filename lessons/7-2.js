@@ -1,6 +1,7 @@
 /* Lesson 7.2 · Accounting for Uncollectible Receivables */
 HUB.register("7-2", {
-  summary: "Some customers never pay. The direct write-off method is simple but breaks the matching principle, so allowance methods are required unless bad debts are immaterial.",
+    summary: "A sale in December can go bad in March. Waiting for a specific default can leave December’s profit too high and March’s too low.",
+    sectionMap: "22233",
   objectives: [
     "Record a direct write-off of an uncollectible account",
     "Explain materiality",

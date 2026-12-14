@@ -1,6 +1,7 @@
 /* Lesson 1.2 · Accounting Profession */
 HUB.register("1-2", {
-  summary: "Where accountants work, what they do there, why the CPA license matters, and why ethics sits at the center of the profession.",
+    summary: "Management prepares the numbers. An independent auditor tests the evidence behind them. Ask who made the estimate and who can challenge it.",
+    sectionMap: "22233355",
   objectives: [
     "Tell public accounting apart from private (industry) accounting",
     "Describe audit, tax, and consulting services",

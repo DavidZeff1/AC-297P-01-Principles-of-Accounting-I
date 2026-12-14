@@ -1,6 +1,7 @@
 /* Lesson 7.4 · Notes Receivable */
 HUB.register("7-4", {
-  summary: "A note receivable is a written promise to pay a definite amount, usually with interest. Compute interest, then record a note from start to maturity, including a dishonored note and a year-end accrual.",
+    summary: "Interest is the price of time. Multiply principal by the annual rate and the fraction of a year elapsed. Split the interest at year-end if the note crosses periods.",
+    sectionMap: "1223342",
   objectives: [
     "Define a note receivable and its parts",
     "Compute interest as principal × rate × time",

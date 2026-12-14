@@ -1,6 +1,7 @@
 /* Lesson 3.6 · Accrual Versus Cash-Basis Accounting */
 HUB.register("3-6", {
-  summary: "GAAP requires the accrual basis; some small businesses use the cash basis. Ortiz Company’s April shows how far apart the two can be, and why it mattered when a buyer offered 100 times monthly income.",
+    summary: "A customer pays $600 in advance. After half the work, cash receipts are $600 and earned revenue is $300. The other $300 is work you still owe.",
+    sectionMap: "1112223",
   objectives: [
     "Contrast cash-basis and accrual-basis accounting",
     "Describe the modified cash basis",

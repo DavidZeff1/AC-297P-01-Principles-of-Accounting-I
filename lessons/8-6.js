@@ -1,6 +1,7 @@
 /* Lesson 8.6 · Inventory Management */
 HUB.register("8-6", {
-  summary: "Balance the cost of holding inventory against the cost of running out, track inventory turnover, and see how a counting error ripples through two years of income.",
+    summary: "Every dollar missed in ending inventory raises this year’s cost of goods sold by a dollar. Next year the same error enters beginning inventory and reverses the income effect if the next count is correct.",
+    sectionMap: "111222",
   objectives: [
     "Explain the trade-off in managing inventory levels",
     "Compute and interpret inventory turnover",

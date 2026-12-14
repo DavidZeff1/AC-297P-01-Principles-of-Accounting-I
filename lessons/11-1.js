@@ -1,6 +1,7 @@
 /* Lesson 11.1 · Costs Subsequent to Asset Acquisition */
 HUB.register("11-1", {
-  summary: "After an asset is bought, which later costs are capitalized and which are expensed? Routine upkeep is expensed; restorations and improvements that add future benefits are capitalized.",
+    summary: "Ask what the spending buys. Routine work that keeps a machine running is an expense. A major upgrade that adds productive capacity can benefit several years.",
+    sectionMap: "11222",
   objectives: [
     "Apply the criteria for capitalizing costs after acquisition",
     "Distinguish routine maintenance, restorations, and betterments",
@@ -91,7 +92,7 @@ HUB.register("11-1", {
   quiz: [
     { q: "Which later cost should be capitalized?", options: ["Routine oil changes", "A cost that prolongs the asset’s service life", "Fuel", "Cleaning"], answer: 1, why: "Prolonging life is one of the three criteria." },
     { q: "Routine maintenance is a:", options: ["Capital expenditure", "Revenue expenditure (expensed)", "Betterment", "Restoration"], answer: 1, why: "It maintains normal operating condition." },
-    { q: "Replacing a truck’s worn engine is recorded with a debit to:", options: ["Repair Expense", "Accumulated Depreciation", "Truck", "Cash"], answer: 1, why: "A restoration “un-depreciates” the asset." },
+    { q: "In this lesson’s restoration method, replacing a worn engine to extend a truck’s life debits which account?", options: ["Repair Expense", "Accumulated Depreciation", "Truck", "Cash"], answer: 1, why: "This method reduces accumulated depreciation, which increases book value. A separately capitalized replacement would use a different entry." },
     { q: "Improving an asset beyond its original condition is recorded with a debit to:", options: ["Accumulated Depreciation", "The asset account", "Expense", "Retained Earnings"], answer: 1, why: "That’s a betterment." },
     { q: "Debiting Accumulated Depreciation for a restoration:", options: ["Lowers book value", "Raises book value", "Has no effect on book value", "Creates a gain"], answer: 1, why: "Less accumulated depreciation means higher net book value." }
   ]

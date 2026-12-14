@@ -1,6 +1,7 @@
 /* Lesson 10.3 · Depreciation Concepts */
 HUB.register("10-3", {
-  summary: "Why there are several depreciation methods, and the vocabulary you need: cost, service life, salvage value, depreciable base, and book value.",
+    summary: "Choose a pattern that reflects use. Equal annual benefits suggest straight-line. Wear driven by production suggests units of output. Faster early use can justify accelerated expense.",
+    sectionMap: "221332",
   objectives: [
     "Explain why different depreciation patterns can be justified",
     "Define cost, service life, salvage value, depreciable base, and book value",
@@ -86,7 +87,7 @@ HUB.register("10-3", {
   quiz: [
     { q: "Depreciable base equals:", options: ["Cost", "Cost − salvage value", "Cost − accumulated depreciation", "Salvage value"], answer: 1, why: "The amount to allocate over the life." },
     { q: "Book value equals:", options: ["Market value", "Cost − accumulated depreciation", "Cost − salvage value", "Depreciation expense"], answer: 1, why: "In the PP&E context." },
-    { q: "Why might accelerated depreciation be justified?", options: ["It always lowers taxes", "With rising maintenance costs, it can level total yearly cost", "It’s required by GAAP", "It ignores salvage value"], answer: 1, why: "Better matching in that scenario." },
+    { q: "Why might accelerated depreciation be justified?", options: ["It always lowers taxes", "The asset provides more of its benefits early in its life", "It’s required by GAAP", "It ignores salvage value"], answer: 1, why: "A larger early charge reflects the faster early consumption of benefits." },
     { q: "A $2,300,000 building with $300,000 salvage and a 20-year life has annual straight-line depreciation of:", options: ["$115,000", "$100,000", "$130,000", "$2,000,000"], answer: 1, why: "$2,000,000 ÷ 20." },
     { q: "A building has $1,500,000 of accumulated depreciation at a constant $100,000 per full year. How many years of use does that represent?", options: ["10 years", "13 years", "15 years", "20 years"], answer: 2, why: "$1,500,000 ÷ $100,000." },
     { q: "Salvage value is also called:", options: ["Book value", "Residual value", "Depreciable base", "Fair value"], answer: 1, why: "Same thing." }

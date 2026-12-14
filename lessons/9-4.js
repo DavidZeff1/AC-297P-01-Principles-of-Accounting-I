@@ -1,6 +1,7 @@
 /* Lesson 9.4 · Equity Securities */
 HUB.register("9-4", {
-  summary: "Small stock investments are carried at fair value. Once an investor can significantly influence the investee (generally at 20% or more of voting stock), the equity method tracks its share of the investee’s equity.",
+    summary: "With significant influence, your share of the investee’s profit raises the investment. Dividends return part of that investment, so recording them again as income would count profit twice.",
+    sectionMap: "122333",
   objectives: [
     "Account for equity investments below 20% at fair value",
     "Explain significant influence",
@@ -91,7 +92,7 @@ HUB.register("9-4", {
   },
 
   quiz: [
-    { q: "A 10% investment in another company’s stock is generally reported at:", options: ["Cost", "Fair value, with changes in income", "The equity method", "Consolidation"], answer: 1, why: "No significant influence below about 20%." },
+    { q: "A 10% investment in another company’s stock is generally reported at:", options: ["Cost", "Fair value, with changes in income", "The equity method", "Consolidation"], answer: 1, why: "Below 20% of voting rights, significant influence is generally presumed absent. Evidence about actual participation can change that judgment." },
     { q: "Significant influence is generally presumed starting at what voting ownership percentage?", options: ["5%", "20%", "50%", "75%"], answer: 1, why: "But it’s ultimately a judgment." },
     { q: "An investor owns 25% of Legg, which earns $10,000. The investor records:", options: ["$10,000 of income", "$2,500 of income and an increase in the investment", "Nothing until dividends", "$2,500 of dividends"], answer: 1, why: "Its share of Legg’s income." },
     { q: "Legg pays $4,000 of dividends. The 25% investor:", options: ["Records $1,000 of dividend income", "Debits Cash and credits the Investment $1,000", "Records $4,000 of income", "Makes no entry"], answer: 1, why: "Dividends are a return of investment." },

@@ -1,6 +1,7 @@
 /* Lesson 8.5 · Inventory Estimation Techniques */
 HUB.register("8-5", {
-  summary: "When a physical count isn’t possible or practical, estimate inventory with the gross profit method (Tiki’s fire) or the retail method (Crock Buster’s pots).",
+    summary: "To estimate missing stock, reconstruct what was available and deduct estimated cost sold. A gross margin is a share of selling price, so a 30% margin leaves 70% as cost.",
+    sectionMap: "122333",
   objectives: [
     "Explain when inventory must be estimated",
     "Estimate inventory with the gross profit method",

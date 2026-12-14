@@ -40,7 +40,8 @@
   function m2(n) { return "$" + n.toLocaleString("en-US", { minimumFractionDigits: Math.round(n) === n ? 0 : 2, maximumFractionDigits: 2 }); }
 
   HUB.register("8-3", {
-    summary: "A perpetual system keeps a running count and cost of inventory. Follow Gonzales Chemical layer by layer under perpetual FIFO, LIFO, and moving average.",
+    summary: "Stop at each sale. Use only the units available on that date to price what leaves. A later delivery can change the next sale’s cost.",
+    sectionMap: "222243",
     objectives: [
       "Maintain a perpetual inventory record by cost layers",
       "Record perpetual purchases and sales",

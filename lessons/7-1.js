@@ -1,6 +1,7 @@
 /* Lesson 7.1 · The Costs and Benefits of Selling on Credit */
 HUB.register("7-1", {
-  summary: "Selling on credit brings in customers but costs money. Learn the kinds of receivables and how credit card sales are recorded, whether funded immediately or later.",
+    summary: "A credit sale trades immediate cash for a claim on a customer. Compare the extra sales with collection delays, card fees and the risk of default.",
+    sectionMap: "112333",
   objectives: [
     "Distinguish trade and nontrade receivables",
     "Weigh the costs and benefits of extending credit",

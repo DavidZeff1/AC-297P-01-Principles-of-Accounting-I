@@ -1,6 +1,7 @@
 /* Lesson 3.1 · "Measurement Triggering" Transactions and Events */
 HUB.register("3-1", {
-  summary: "What triggers an accounting measurement: mostly exchange transactions, sometimes non-exchange events like a fire. Learn how revenues, expenses, gains, and losses combine into income.",
+    summary: "Separate what the business earned from what it used up. Add gains and subtract losses too. A storm can reduce income even when nobody pays cash.",
+    sectionMap: "112232",
   objectives: [
     "Contrast economic income with accounting income",
     "Define revenues, expenses, gains, and losses",
@@ -130,7 +131,7 @@ HUB.register("3-1", {
     { q: "Accounting income is generally based on:", options: ["Changes in market value of all assets", "Exchange transactions measured at historical cost", "Management’s estimate of company value", "Cash receipts only"], answer: 1, why: "Accounting measurements tend to rely on exchanges with other parties." },
     { q: "Gains differ from revenues because gains arise from:", options: ["Central, ongoing operations", "Peripheral transactions or events", "Owner investments", "Borrowing"], answer: 1, why: "Revenues come from central operations; gains from peripheral activities." },
     { q: "Revenues $100,000, gains $4,000, expenses $70,000, losses $9,000. Income is:", options: ["$25,000", "$34,000", "$30,000", "$183,000"], answer: 0, why: "$100,000 + $4,000 − $70,000 − $9,000 = $25,000." },
-    { q: "An uninsured building worth $50,000 is destroyed by a storm. The entry is:", options: ["Debit Building, credit Loss", "Debit Loss, credit Building", "No entry; there was no exchange", "Debit Cash, credit Building"], answer: 1, why: "Losses increase with debits; the asset decreases with a credit." },
+    { q: "A storm destroys an uninsured building that cost $50,000. No depreciation has been recorded and nothing can be salvaged. Which entry removes it?", options: ["Debit Building, credit Loss", "Debit Loss, credit Building", "No entry; there was no exchange", "Debit Cash, credit Building"], answer: 1, why: "Losses increase with debits; the asset decreases with a credit." },
     { q: "For a software company, selling an old office building at a profit produces a:", options: ["Revenue", "Gain", "Expense", "Loss"], answer: 1, why: "Selling buildings is peripheral to a software business." }
   ]
 });

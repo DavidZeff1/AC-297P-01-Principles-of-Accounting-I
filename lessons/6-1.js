@@ -1,6 +1,7 @@
 /* Lesson 6.1 · Cash Composition */
 HUB.register("6-1", {
-  summary: "What counts as cash on the balance sheet, what doesn’t, and what “cash equivalents” are.",
+    summary: "Ask whether the money is available for ordinary payments. Restricted funds have a designated use. A cash equivalent must be highly liquid with very little risk of a change in value.",
+    sectionMap: "111232",
   objectives: [
     "Define cash for accounting purposes",
     "Classify items that look like cash but aren’t",
@@ -35,7 +36,7 @@ HUB.register("6-1", {
 <section class="sec" data-toc="Cash equivalents">
   <div class="eyebrow kind">Concept</div>
   <h2>Cash and cash equivalents</h2>
-  <p>Many companies park cash in very short-term, highly secure instruments that will convert back to cash within <b>90 days</b>, such as short-term government treasury bills. These are very marketable if cash is needed quickly. They’re reported together with cash:</p>
+  <p>A cash equivalent converts readily to a known amount of cash and carries insignificant risk of a change in value. Generally its maturity must be <b>three months or less when acquired</b>. A six-month bill bought at issue does not qualify simply because only two months remain. They’re reported together with cash:</p>
   <div class="grid2">
     <div data-widget="statement" data-key="bs"></div>
     <div class="tile"><span class="k">Note to the statements</span><p>Cash and cash equivalents include currency, bank deposits, and highly liquid investments with original maturities of three months or less, such as treasury bills.</p></div>
@@ -62,7 +63,7 @@ HUB.register("6-1", {
     <li><span><b>Cash</b>: items acceptable for deposit and free from restrictions: coins, currency, bank deposits, checks, money orders.</span></li>
     <li><span>Postdated checks, CDs, IOUs, stamps, and travel advances are <b>not</b> cash.</span></li>
     <li><span>Disclose compensating balances; sinking funds and restricted foreign currency may go in long-term investments.</span></li>
-    <li><span><b>Cash equivalents</b> are secure instruments converting to cash within 90 days, like treasury bills.</span></li>
+    <li><span><b>Cash equivalents</b> are highly liquid investments with insignificant value risk and generally three months or less to maturity at acquisition.</span></li>
   </ol>
 </section>`,
 
@@ -96,7 +97,7 @@ HUB.register("6-1", {
       { term: "Postdated check", back: "A check dated in the future; a receivable, not cash." },
       { term: "Compensating balance", back: "An amount that must be left on deposit; disclosed and reported separately if significant." },
       { term: "Sinking fund", back: "Money set aside to satisfy debts; may be a long-term investment." },
-      { term: "Cash equivalents", back: "Highly secure short-term instruments converting to cash within 90 days, like treasury bills." }
+      { term: "Cash equivalents", back: "Readily convertible to known amounts of cash, with insignificant risk of value changes and generally three months or less to maturity at purchase." }
     ]
   },
 
@@ -105,7 +106,7 @@ HUB.register("6-1", {
     { q: "Which is classified as cash?", options: ["A postdated check", "Postage stamps", "A money order", "An IOU"], answer: 2, why: "Money orders are acceptable for deposit." },
     { q: "A certificate of deposit is usually classified as a:", options: ["Cash item", "Short-term investment", "Supply", "Liability"], answer: 1, why: "CDs are investments, not cash." },
     { q: "A compensating balance should be:", options: ["Ignored", "Disclosed and, if significant, reported separately", "Reported as revenue", "Reported as a liability"], answer: 1, why: "It isn’t freely available to pay debts." },
-    { q: "Cash equivalents convert to cash within:", options: ["One year", "90 days", "One week", "The operating cycle"], answer: 1, why: "Three months or less, like short-term treasury bills." },
+    { q: "For an otherwise qualifying cash equivalent, what is the usual maximum maturity measured at acquisition?", options: ["One year", "Three months", "One week", "The operating cycle"], answer: 1, why: "Measure from the purchase date. A long-term holding does not qualify just because maturity is near." },
     { q: "Money set aside to pay off a debt (a sinking fund) may be reported in:", options: ["Cash", "Long-term investments", "Revenue", "Accounts payable"], answer: 1, why: "It isn’t available for current needs." }
   ]
 });

@@ -3,7 +3,8 @@
   function m2(n) { var r = Math.round(n * 100) / 100; return "$" + r.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 
   HUB.register("13-6", {
-    summary: "Debt ratios and times interest earned gauge how heavily a company leans on borrowing; commitments call for disclosure; and financing leases put both an asset and a loan-like obligation on the lessee’s balance sheet.",
+    summary: "Debt relative to assets shows how much lenders finance. Interest coverage asks how comfortably earnings can pay interest. Check lease obligations as well.",
+    sectionMap: "11112333",
     objectives: [
       "Compute debt to total assets, debt to equity, and times interest earned",
       "Interpret debt ratios with care across industries",

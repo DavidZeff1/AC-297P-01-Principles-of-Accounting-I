@@ -1,6 +1,7 @@
 /* Lesson 10.6 · Equipment Leases */
 HUB.register("10-6", {
-  summary: "Lease accounting looks past legal ownership to economic substance. Finance leases put an asset and a liability on the lessee’s books; operating leases over a year create a right-of-use asset and liability too.",
+    summary: "A lease gives the right to use an asset and usually creates an obligation to pay. Separate that right from the liability, then trace how each changes over time.",
+    sectionMap: "11223",
   objectives: [
     "Identify the lessee and lessor",
     "Explain substance over form in lease accounting",

@@ -229,10 +229,10 @@
       const eligible=shuffle(HUB.order.filter(l=>l.chapter.n===Number(ch)));
       const scale=2+Math.floor(Math.random()*6);
       for(const l of eligible){
-        const d=L.drill(l.id,scale),step=d.steps.find(s=>typeof s.value==="number" && s.value>0);
+        const d=L.challenge(l.id,scale),step=d.steps.find(s=>typeof s.value==="number" && s.value>0);
         if(!step)continue;
         const a=step.value;
-        const options=[a,a+Math.max(1,Math.round(a*.2)),Math.floor(a*.5),2*a+1].map(String);
+        const options=[a,a+Math.max(1,Math.round(a*.2)),Math.floor(a*.5),2*a+1].map(v=>String(Math.round(v*100)/100));
         if(new Set(options).size<4)continue;
         const pos=list.findIndex(it=>it.lesson.chapter.n===Number(ch));
         list[pos]={lesson:l,key:l.id+":drill",fresh:true,q:{q:d.scene+" "+step.label+"?",options,answer:0,why:step.hint}};
@@ -305,6 +305,7 @@
     var explanation = ok?q.why:L.explain(q,j);
     document.getElementById("pq-fb").innerHTML = '<div class="pq-verdict ' + (ok ? "ok" : "no") + '">' + (ok ? "Correct!" : "Not quite. The answer is " + LETTERS[q.answer] + ": " + q.options[q.answer] + ".") + '</div>' +
       (explanation ? '<p class="pq-why">' + explanation + '</p>' : '') +
+      (!ok?L.coach(q):'') +
       '<div class="pq-next"><a href="#lesson-' + it.lesson.id + '" class="pq-review">Review lesson ' + it.lesson.num + '</a><button type="button" class="btn" id="pq-go">' + (last ? "See my score" : "Next question →") + '</button></div>';
     var go = document.getElementById("pq-go"); go.focus({ preventScroll: true });
     go.addEventListener("click", function () { if (last) finish(); else { run.i++; drawQ(); } });
@@ -339,7 +340,7 @@
       run.list.forEach(function (it, i) {
         if (run.picks[i] === it.q.answer) return;
         h += '<li><p class="pq-q">' + it.q.q + '</p><p><span class="pq-yours">Your answer: ' + (it.q.options[run.picks[i]]||"Unanswered") + '</span><br><span class="pq-correct">Correct: ' + it.q.options[it.q.answer] + '</span></p>' +
-          (it.q.why ? '<p class="pq-why">' + L.explain(it.q,run.picks[i]) + '</p>' : '') + '<a href="#lesson-' + it.lesson.id + '" class="pq-review">Lesson ' + it.lesson.num + '</a></li>';
+          (it.q.why ? '<p class="pq-why">' + L.explain(it.q,run.picks[i]) + '</p>' : '') + L.coach(it.q) + '<a href="#lesson-' + it.lesson.id + '" class="pq-review">Lesson ' + it.lesson.num + '</a></li>';
       });
       h += '</ol>';
     }

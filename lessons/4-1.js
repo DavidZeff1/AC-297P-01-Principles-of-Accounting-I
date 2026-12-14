@@ -11,7 +11,8 @@
   function v(n) { return E.adjusted(n); }
 
   HUB.register("4-1", {
-    summary: "Put Chapter 3’s adjustments to work: take England Tours from an unadjusted trial balance through adjusting entries to an adjusted trial balance and finished statements, then do it all on a worksheet.",
+    summary: "Update each balance first. Send revenue and expenses to the income statement, carry profit into retained earnings and check that the balance sheet balances.",
+    sectionMap: "11344443",
     objectives: [
       "Explain how adjusting entries are proposed, approved, and entered",
       "Prepare an adjusted trial balance",
@@ -163,7 +164,7 @@
     },
 
     quiz: [
-      { q: "Financial statements prepared from an unadjusted trial balance would be:", options: ["Complete and correct", "Incomplete and incorrect", "Required by GAAP", "The same as adjusted statements"], answer: 1, why: "Adjustments are needed to bring the accounts up to date." },
+      { q: "Wages earned this month remain unrecorded. How would statements prepared before adjustment look?", options: ["Complete and correct", "Incomplete and incorrect", "Required by GAAP", "The same as adjusted statements"], answer: 1, why: "Adjustments are needed to bring the accounts up to date." },
       { q: "A journal voucher is:", options: ["A customer invoice", "A form documenting a proposed entry for approval", "The post-closing trial balance", "A special journal"], answer: 1, why: "Approved vouchers authorize entering the adjustments." },
       { q: "Financial statements are ordinarily prepared directly from the:", options: ["Unadjusted trial balance", "Adjusted trial balance", "Chart of accounts", "Source documents"], answer: 1, why: "The adjusted trial balance contains every updated balance." },
       { q: "One reason to use a worksheet is to:", options: ["Replace the general ledger", "Prepare adjusted statements without updating the journal and ledger", "Record source documents", "Close the accounts"], answer: 1, why: "Useful for monthly reports or reviewing proposed adjustments." },

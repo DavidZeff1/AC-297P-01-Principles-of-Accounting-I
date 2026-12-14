@@ -1,6 +1,7 @@
 /* Lesson 11.5 · Natural Resources */
 HUB.register("11-5", {
-  summary: "Oil, minerals, and timber are recorded at cost and then depleted per unit extracted. Depletion on unsold output stays in inventory, and extraction equipment may be depreciated over the resource’s life.",
+    summary: "Divide the resource’s depletable cost by recoverable units. Extraction moves cost into inventory. Selling those units moves their cost into expense.",
+    sectionMap: "12223",
   objectives: [
     "Determine the cost of a natural resource",
     "Compute a depletion rate per unit",

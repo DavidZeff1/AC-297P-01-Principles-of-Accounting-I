@@ -1,6 +1,7 @@
 /* Lesson 1.4 · How Transactions Impact the Equation */
 HUB.register("1-4", {
-  summary: "Every transaction changes the accounts, but a properly recorded transaction never breaks the equation. Watch four Edelweiss transactions keep it in balance, and learn the difference between revenue and income.",
+    summary: "Follow both sides of each event. Collecting an old invoice raises cash and lowers receivables by the same amount. The sale already counted as revenue.",
+    sectionMap: "22234414",
   objectives: [
     "Show how a transaction changes accounts while keeping the equation balanced",
     "Explain how revenue and expenses flow into retained earnings",
@@ -133,8 +134,8 @@ HUB.register("1-4", {
     { q: "Edelweiss collects $10,000 from a customer for an existing receivable. What happens?", options: ["Total assets increase $10,000", "Cash rises and accounts receivable falls; total assets are unchanged", "Revenue increases $10,000", "Liabilities fall $10,000"], answer: 1, why: "It’s an exchange of one asset for another, not a new sale." },
     { q: "Buying $30,000 of equipment with a loan causes:", options: ["Assets and liabilities to each increase $30,000", "Assets to increase and equity to increase", "No change in total assets", "Assets to increase and liabilities to decrease"], answer: 0, why: "Equipment (asset) and loans payable (liability) rise together." },
     { q: "Providing $5,000 of services on account increases:", options: ["Cash and capital stock", "Accounts receivable and retained earnings", "Accounts receivable and liabilities", "Cash and revenue only"], answer: 1, why: "Revenue increases income, and therefore retained earnings, while the customer’s promise is a receivable." },
-    { q: "Paying $3,000 of expenses:", options: ["Increases assets and decreases equity", "Decreases cash and decreases retained earnings", "Decreases cash and increases liabilities", "Has no effect on equity"], answer: 1, why: "Cash leaves, and the expense lowers income and therefore retained earnings." },
-    { q: "Which equation describes income?", options: ["Assets − Liabilities = Income", "Revenues + Expenses = Income", "Revenues − Expenses = Income", "Revenues − Dividends = Income"], answer: 2, why: "Income is what remains of revenue after expenses." },
+    { q: "Paying $3,000 cash for this month’s previously unrecorded utilities has what effect?", options: ["Increases assets and decreases equity", "Decreases cash and decreases retained earnings", "Decreases cash and increases liabilities", "Has no effect on equity"], answer: 1, why: "Cash leaves, and the expense lowers income and therefore retained earnings." },
+    { q: "With no gains or losses, which equation gives net income?", options: ["Assets − Liabilities = Income", "Revenues + Expenses = Income", "Revenues − Expenses = Income", "Revenues − Dividends = Income"], answer: 2, why: "Income is what remains of revenue after expenses." },
     { q: "Revenue is described as the:", options: ["Bottom line", "Top line", "Net assets", "Owners’ equity"], answer: 1, why: "Revenue is the top line; net income is the bottom line." },
     { q: "Can a properly recorded transaction make assets unequal to liabilities plus equity?", options: ["Yes, whenever cash changes", "Yes, for revenue transactions", "No, never", "Only when a loan is involved"], answer: 2, why: "Every properly recorded transaction keeps the equation in balance." },
     { q: "In some countries, revenue is also called:", options: ["Turnover", "Retained earnings", "Net assets", "Dividends"], answer: 0, why: "Turnover is a common term for revenue outside the United States." }

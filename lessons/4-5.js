@@ -1,6 +1,7 @@
 /* Lesson 4.5 · Business Liquidity and the Operating Cycle */
 HUB.register("4-5", {
-  summary: "Can the company pay its bills as they come due? Measure liquidity with working capital, the current ratio, and the tougher quick ratio, and learn how these numbers can mislead.",
+    summary: "Subtract current liabilities to find the dollar cushion. Divide by them to measure coverage per dollar owed. Then check whether paying a bill changes each measure.",
+    sectionMap: "1222231",
   objectives: [
     "Define liquidity and working capital",
     "Compute and interpret the current ratio",

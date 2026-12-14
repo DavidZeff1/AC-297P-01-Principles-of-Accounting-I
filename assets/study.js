@@ -19,34 +19,43 @@ function say(el,s,ok=false){
  out.textContent=s;
  out.scrollIntoView({block:'nearest'});
 }
-function mountDrill(el,id,n=1,guided=true){
- const d=L.drill(id,n);
- let i=0,assisted=false;
+function mountDrill(el,id,n,guided){
  const last=state.labs[id];
+ const topic=L.priorities().find(t=>t.id===id&&t.due<=Date.now());
+ guided??=!last||!!topic||!!last.struggling;
+ n??=last?1+(last.variant||1)%7:1;
+ const d=guided?L.drill(id,n):L.challenge(id,n);
+ let i=0,assisted=false,errors=0;
+ const fixed=!guided&&d.scene===L.challenge(id,n%7+1).scene;
  function show(){
   const step=d.steps[i];
-  const previous=guided?d.steps.slice(0,i).map(s=>row(s.label,s.value)).join(''):'';
+  const previous=d.steps.slice(0,i).map(s=>row(s.label,s.value)).join('');
   const sign=step.label.includes('negative')?button('sign','Change sign ±',true):'';
   el.innerHTML='<div class="eyebrow">'+(guided?'Guided practice':'Independent practice')+' · '+(i+1)+' / '+d.steps.length+'</div><p>'+esc(d.scene)+'</p>'+previous+
    '<form>'+(step.choices?'<fieldset><legend>'+esc(step.label)+'</legend>'+shuffle(step.choices).map(a=>'<label class="study-choice"><input type="radio" name="pick" value="'+esc(a)+'"> '+esc(a)+'</label>').join('')+'</fieldset>':field(step.label))+sign+
    '<div class="learn-nav"><button class="btn small">Check answer</button>'+button('hint','Hint',true)+button('reveal','Show solution',true)+'</div></form><div role="status"></div>'+
-   (i===0&&guided?button('solo','Try independently',true):'')+
-   (last&&i===0?'<div class="hint">Last attempt · '+(last.solo?'Independent':'With guidance')+' · '+new Date(last.at).toLocaleDateString()+'</div>':'');
+   (i===0?button('solo',guided?'Try independently':'Back to guided practice',true):'')+
+   '<div class="drill-help"></div>'+
+   (last&&i===0?'<div class="hint">Last attempt · '+(last.solo?'Independent':last.struggling?'Review suggested':'With guidance')+' · '+new Date(last.at).toLocaleDateString()+'</div>':'');
   if(sign)el.querySelector('[data-action=sign]').onclick=()=>{
    const input=el.querySelector('input');
    input.value=input.value.startsWith('-')?input.value.slice(1):'-'+input.value;
    input.focus();
   };
-  function nextSet(){mountDrill(el,id,(n+Math.floor(Math.random()*6))%7+1,false);focus(el)}
+  function nextSet(back=false){mountDrill(el,id,(n+Math.floor(Math.random()*6))%7+1,back);focus(el)}
   function solved(reveal){
    el.querySelector('form').hidden=true;
    el.querySelector('[data-action=solo]')?.remove();
    const end=i===d.steps.length-1;
-   if(end){state.labs[id]={at:Date.now(),solo:!guided&&!assisted};save()}
+   if(end){state.labs[id]={at:Date.now(),solo:!guided&&!assisted,variant:n,struggling:assisted};save()}
    say(el,(reveal?'Solution':'Correct')+' · '+step.label+' = '+step.value+'. '+step.hint+(end?(!assisted&&!guided?' Independent set complete.':' Try the next set without hints.'):'') ,true);
-   el.insertAdjacentHTML('beforeend',button('next',end?'New independent set':'Next step →'));
+   el.insertAdjacentHTML('beforeend',button('next',end?(fixed?'Repeat this case':guided?'Try a different case →':'New numbers →'):'Next step →'));
+   if(end&&!guided){
+    el.insertAdjacentHTML('beforeend',button('guided','Guided practice',true));
+    el.querySelector('[data-action=guided]').onclick=()=>nextSet(true);
+   }
    const b=el.querySelector('[data-action=next]');
-   b.onclick=()=>{if(end)nextSet();else{i++;show();focus(el.querySelector('form'))}};focus(b);
+   b.onclick=()=>{if(end)nextSet();else{i++;errors=0;show();focus(el.querySelector('form'))}};focus(b);
   }
   el.querySelector('form').onsubmit=e=>{
    e.preventDefault();
@@ -54,11 +63,14 @@ function mountDrill(el,id,n=1,guided=true){
    if(v===undefined||Number.isNaN(v))return say(el,step.choices?'Choose an answer first.':'Enter a number, including a minus sign for a loss.');
    if(v===step.value)return solved(false);
    assisted=true;
+   if(++errors>=2){
+    el.querySelector('.drill-help').innerHTML='<div class="cm-box"><div class="cm-title">Review the idea</div><p>'+esc(H.lessons[id].summary)+'</p>'+H.maps.diagram(H.connections[id].overview)+'</div>';
+   }
    say(el,step.trap&&step.trap[0]===v?step.trap[1]:step.hint+' Try again.');
   };
   el.querySelector('[data-action=hint]').onclick=()=>{assisted=true;say(el,step.hint)};
   el.querySelector('[data-action=reveal]').onclick=()=>{assisted=true;solved(true)};
-  const solo=el.querySelector('[data-action=solo]');if(solo)solo.onclick=nextSet;
+  const solo=el.querySelector('[data-action=solo]');if(solo)solo.onclick=()=>nextSet(!guided);
  }
  show();
 }
@@ -183,20 +195,17 @@ function retail(el){
 }
 function page(app,route){
  const [view,num]=route.split('-'),k=Number(num);
- const title={study:'Study tools',exams:'Exam practice',case:'Accounting simulator',dictionary:'Accounting dictionary',chapter:'Chapter '+k+' · '+H.order.find(l=>l.chapter.n===k)?.chapter.title}[view];
+ const title={tutor:'Personal tutor',study:'Study tools',exams:'Exam practice',case:'Accounting simulator',dictionary:'Accounting dictionary',chapter:'Chapter '+k+' · '+H.order.find(l=>l.chapter.n===k)?.chapter.title}[view];
  document.title=title+' · AC-297P';
  app.innerHTML='<main class="wrap study"><div class="eyebrow">AC 297P · Practice</div><h1>'+esc(title)+'</h1>'+L.nav()+'<div id="work-area"></div></main>';
  const el=app.querySelector('#work-area');
- if(view==='case')simulator(el,k);
+ if(view==='tutor')L.tutor(el,route);
+ else if(view==='case')simulator(el,k);
  else if(view==='dictionary')directory(el);
  else if(view==='chapter')chapter(el,k);
  else{
   const solved=Object.values(state.labs).filter(v=>v.solo).length;
-  const weak=H.order.map(l=>{
-    const items=Object.entries(state.items).filter(([id,stat])=>id.startsWith(l.id+':')&&stat.misses>0&&stat.streak<2);
-    return {...l,misses:items.reduce((n,[key,x])=>n+x.misses,0)};
-  }).filter(l=>l.misses).sort((a,b)=>b.misses-a.misses).slice(0,5);
-  const review=weak.length?'<aside class="study-call"><h3>Topics to revisit</h3><p>These questions have fewer than two consecutive correct attempts since a miss.</p>'+weak.map(l=>'<div class="study-row">'+link('practice/quiz/'+l.id,l.num+' '+l.title)+'<span>'+l.misses+' missed</span></div>').join('')+'</aside>':'';
+  const review=L.recommendations();
   el.innerHTML='<p>'+solved+' of 75 lesson exercises last solved independently. Review missed questions now. Correct answers return after 1, 3, 7, 14 and 30 days of successful practice.</p>'+review+'<div class="study-pair">'+H.course.units.map((u,i)=>{
    const n=i+1,caseInfo=L.workbook(n,1),p=state.cases[n];
    return '<article class="study-call"><div class="eyebrow">Exam unit '+n+'</div><h2>'+u.name+'</h2>'+link('practice/quiz/unit'+n,'Unit quiz & timed mock exam')+L.history('exam-unit'+n)+'<h3>'+caseInfo.title+'</h3><p>'+caseInfo.intro+'</p>'+link('case-'+n,p?p.i>=caseInfo.entries.length+caseInfo.report.length?'View completed case':'Resume at step '+(p.i+1):'Start practical case')+'<div class="learn-nav">'+u.chapters.map(ch=>link('chapter-'+ch.n,'Ch '+ch.n)).join('')+'</div></article>';

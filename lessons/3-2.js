@@ -1,6 +1,7 @@
 /* Lesson 3.2 · The Periodicity Assumption */
 HUB.register("3-2", {
-  summary: "Business never stops, but reports need a cutoff. The periodicity assumption divides activity into months, quarters, and years, which is what makes accrual accounting necessary.",
+    summary: "Draw a line at year-end. Work done before that line belongs in this year’s results, even if the customer pays next year.",
+    sectionMap: "122341",
   objectives: [
     "Explain the periodicity assumption and why it’s needed",
     "Distinguish a calendar year from a fiscal year",

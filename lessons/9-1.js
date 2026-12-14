@@ -1,6 +1,7 @@
 /* Lesson 9.1 · Nature and Intent-Based Accounting */
 HUB.register("9-1", {
-  summary: "How an investment is accounted for depends on what it is (debt or equity) and why it’s held. Get the map of methods for the whole chapter.",
+    summary: "Identify what you bought and why. A bond gives a claim to payments. A share gives ownership. The investment category determines where changes in value appear.",
+    sectionMap: "122223",
   objectives: [
     "Distinguish investments in debt from investments in equity",
     "Match debt investments to trading, available-for-sale, or held-to-maturity",
@@ -112,7 +113,7 @@ HUB.register("9-1", {
 
   quiz: [
     { q: "Debt bought to profit from near-term price changes is classified as:", options: ["Held-to-maturity", "Available-for-sale", "Trading", "Equity method"], answer: 2, why: "Trading securities seek short-term gains." },
-    { q: "Changes in the fair value of available-for-sale debt are reported in:", options: ["Net income", "Other comprehensive income", "Retained earnings directly", "They aren’t reported"], answer: 1, why: "That’s the distinguishing feature of AFS." },
+    { q: "Where does a temporary unrealized market-rate gain on available-for-sale debt appear?", options: ["Net income", "Other comprehensive income", "Retained earnings directly", "They aren’t reported"], answer: 1, why: "That’s the distinguishing feature of AFS." },
     { q: "Held-to-maturity debt is accounted for at:", options: ["Fair value", "Amortized cost", "Lower of cost or market", "Replacement cost"], answer: 1, why: "The amortized cost approach." },
     { q: "Owning 35% of another company’s stock usually calls for:", options: ["Fair value", "The equity method", "Consolidation", "Amortized cost"], answer: 1, why: "20–50% suggests significant influence." },
     { q: "Owning 70% of another company’s stock requires:", options: ["Fair value", "The equity method", "Consolidation", "Held-to-maturity accounting"], answer: 2, why: "Over 50% is control." },

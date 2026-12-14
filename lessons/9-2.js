@@ -1,6 +1,7 @@
 /* Lesson 9.2 · Debt Securities (trading and available-for-sale) */
 HUB.register("9-2", {
-  summary: "Trading and available-for-sale debt are both carried at fair value. The difference is where the change in value goes: net income or other comprehensive income.",
+    summary: "For debt securities, separate interest from price changes. A trading price change affects earnings. A temporary market-rate change on available-for-sale debt goes to other comprehensive income.",
+    sectionMap: "122234",
   objectives: [
     "Account for trading debt securities",
     "Record available-for-sale debt securities and their fair value changes",
@@ -104,8 +105,8 @@ HUB.register("9-2", {
 
   quiz: [
     { q: "Trading and available-for-sale debt securities are both reported at:", options: ["Amortized cost", "Fair value", "Historical cost", "Face value"], answer: 1, why: "They differ only in where value changes go." },
-    { q: "A $5,000 decline in AFS debt is recorded with a debit to:", options: ["Unrealized Loss in net income", "Unrealized Gain/Loss – OCI", "Interest Expense", "Retained Earnings"], answer: 1, why: "AFS changes bypass net income." },
-    { q: "Why are AFS value changes kept out of net income?", options: ["They aren’t real", "With intent to hold longer, temporary swings shouldn’t move net income", "GAAP forbids recording them", "They’re tax items"], answer: 1, why: "That’s the rationale for OCI." },
+    { q: "An available-for-sale bond falls $5,000 solely because market rates rose. The company can and intends to hold through recovery. What is debited?", options: ["Unrealized Loss in net income", "Unrealized Gain/Loss – OCI", "Interest Expense", "Retained Earnings"], answer: 1, why: "AFS changes bypass net income." },
+    { q: "Where does a temporary, unrealized market-rate gain on available-for-sale debt appear?", options: ["Interest income", "Other comprehensive income", "Dividend income", "Sales revenue"], answer: 1, why: "Separate interest income from price changes. Credit losses require a separate assessment." },
     { q: "Interest received on AFS debt is reported in:", options: ["OCI", "Net income", "Equity directly", "Not reported"], answer: 1, why: "Interest income is ordinary income." },
     { q: "Net income $10,000 and an AFS unrealized gain of $15,000. Comprehensive income is:", options: ["$10,000", "$15,000", "$25,000", "$5,000"], answer: 2, why: "Net income + OCI." },
     { q: "Accumulated other comprehensive income appears in:", options: ["Current assets", "Stockholders’ equity", "Long-term liabilities", "The income statement only"], answer: 1, why: "It’s appended to equity." }

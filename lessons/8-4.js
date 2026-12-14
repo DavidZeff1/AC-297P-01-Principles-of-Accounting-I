@@ -1,6 +1,7 @@
 /* Lesson 8.4 · Lower of Cost or Net Realizable Value */
 HUB.register("8-4", {
-  summary: "Conservatism says don’t overstate assets. When inventory can’t be sold for what it cost, write it down to net realizable value, item by item or in aggregate.",
+    summary: "For FIFO or average cost, estimate what a sale will bring after completion and selling costs. If that amount falls below recorded cost, write inventory down to it.",
+    sectionMap: "122233",
   objectives: [
     "Explain conservatism",
     "Compute net realizable value for inventory",
@@ -11,7 +12,7 @@ HUB.register("8-4", {
 <section class="sec" data-toc="Conservatism">
   <div class="eyebrow kind">Concept</div>
   <h2>A touch of conservatism</h2>
-  <p>Accountants aim to be unbiased, but they apply some <b>conservatism</b>: avoid overstating assets and income, and lean toward the higher amount for liabilities when things are uncertain. It’s a general measurement principle, not a hard rule.</p>
+  <p>A cautious estimate should still be unbiased. This lesson applies the US lower-of-cost-or-NRV rule to FIFO and average-cost inventory. LIFO and the retail inventory method use a separate lower-of-cost-or-market test.</p>
   <p>Inventory can face an uncertain future: obsolescence, oversupply, defects, big price declines. If inventory is carried above what it can realistically bring in, it’s <b>written down</b> to its <b>net realizable value (NRV)</b>. The write-down is a loss that reduces income.</p>
   <div data-widget="journal" data-key="wd"></div>
 </section>
@@ -92,7 +93,7 @@ HUB.register("8-4", {
   quiz: [
     { q: "Conservatism suggests that accountants should:", options: ["Overstate assets when uncertain", "Avoid overstating assets and income", "Ignore liabilities", "Always use fair value"], answer: 1, why: "Uncertainty is resolved toward lower assets and income." },
     { q: "Selling price $100, costs to complete and sell $15. NRV is:", options: ["$115", "$85", "$100", "$15"], answer: 1, why: "$100 − $15 = $85." },
-    { q: "Inventory cost $80 per unit; NRV $70. The inventory is reported at:", options: ["$80", "$70", "$75", "$150"], answer: 1, why: "The lower of cost or NRV." },
+    { q: "A FIFO inventory item costs $80 and has an NRV of $70. What amount is reported?", options: ["$80", "$70", "$75", "$150"], answer: 1, why: "The lower of cost or NRV." },
     { q: "A write-down to NRV is recorded as:", options: ["Debit Inventory, credit Loss", "Debit Loss for Decline in NRV, credit Inventory", "Debit Cost of Goods Sold, credit Cash", "No entry"], answer: 1, why: "The loss reduces income; inventory decreases." },
     { q: "Applied in aggregate, a write-down is needed only when:", options: ["Any item’s NRV is below cost", "Total NRV is below total cost", "Prices rise", "LIFO is used"], answer: 1, why: "Gains on some items offset declines on others." },
     { q: "Under U.S. GAAP, if written-down inventory recovers in value the next year:", options: ["It’s written back up", "The write-down isn’t reversed", "A gain is recorded", "It’s reclassified"], answer: 1, why: "The written-down amount becomes the new basis." }

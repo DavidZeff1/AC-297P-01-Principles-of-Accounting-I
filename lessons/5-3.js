@@ -1,6 +1,7 @@
 /* Lesson 5.3 · Alternative Inventory System (perpetual) */
 HUB.register("5-3", {
-  summary: "The perpetual system updates inventory and cost of goods sold with every purchase and sale, giving managers real-time data. Scan sales at a register and watch the books update, then reconcile with a physical count.",
+    summary: "A perpetual sale records two amounts. The selling price creates revenue. The cost moves out of Inventory and into Cost of Goods Sold. Reverse both when resalable goods come back.",
+    sectionMap: "122234",
   objectives: [
     "Explain the weakness of the periodic system",
     "Record purchases and sales under the perpetual system",

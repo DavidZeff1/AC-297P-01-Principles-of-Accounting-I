@@ -1,6 +1,7 @@
 /* Lesson 11.6 · Intangibles */
 HUB.register("11-6", {
-  summary: "Patents, copyrights, franchises, trademarks, and goodwill have no physical form but drive earnings. Purchased intangibles with a definite life are amortized; indefinite-life ones are tested for impairment.",
+    summary: "A right can lose its value before its legal protection expires. Amortize a finite-lived right over its useful life. An indefinite-lived right needs regular impairment testing.",
+    sectionMap: "1222331",
   objectives: [
     "Define intangible assets and when they’re recorded",
     "Amortize a purchased intangible with a definite life",
@@ -57,7 +58,7 @@ HUB.register("11-6", {
     <li><span>Intangibles lack physical form; purchased ones are recorded at cost. U.S. rules rarely record self-created intangibles.</span></li>
     <li><span>Definite life: <b>amortize</b> over economic life, usually crediting the asset directly.</span></li>
     <li><span>Indefinite life (trademarks, brands, domains, goodwill): no amortization; test for impairment (goodwill at least annually).</span></li>
-    <li><span>Patents: amortize over useful life, no more than 20 years. Copyrights: life of creator + 70 years legally, usually shorter economically.</span></li>
+    <li><span>For patents and copyrights, compare remaining legal rights with the expected period of economic benefit.</span></li>
     <li><span>Private companies may amortize goodwill over 10 years.</span></li>
   </ol>
 </section>`,
@@ -68,10 +69,10 @@ HUB.register("11-6", {
       { date: "Dec. 31 (each year)", lines: [["Amortization Expense", 10000, 0], ["Patent", 0, 10000]], memo: "Annual amortization: $50,000 ÷ 5 years" }
     ]},
     types: { numbered: false, items: [
-      { t: "Patents", b: "<p>Exclusive rights to use or make a product. Includes the purchase cost and costs to register and protect it. Amortize over the useful life, <b>not more than the 20-year legal life</b>.</p>" },
+      { t: "Patents", b: "<p>Exclusive rights to use or make a product. Includes the purchase cost and costs to register and protect it. For a nonrenewable right, use the shorter of economic life and remaining legal life.</p>" },
       { t: "Copyrights", b: "<p>Exclusive rights to produce or sell an artistic or published work. Legal life: the creator’s life <b>plus 70 years</b>. Amortize over the usually shorter economic life.</p>" },
       { t: "Franchises", b: "<p>Rights to make or sell certain products or perform services on an exclusive or semi-exclusive basis. Amortize over the estimated useful life.</p>" },
-      { t: "Trademarks, brands, domains", b: "<p>Short legal lives, but renewable again and again, so they have <b>indefinite</b> lives and aren’t amortized.</p>" },
+      { t: "Trademarks, brands, domains", b: "<p>When renewals are expected and there is no foreseeable end to benefits, these can have <b>indefinite</b> lives and require impairment testing.</p>" },
       { t: "Goodwill", b: "<p>Arises only from acquiring a business: the excess of the price over the fair value of identifiable net assets, perhaps for outstanding management or an earnings record. Indefinite life: not amortized, but tested for impairment <b>at least annually</b>.</p><p>Companies without public shareholders may simplify: combine certain customer-related intangibles and noncompete agreements with goodwill, and amortize goodwill over <b>10 years</b>.</p>" }
     ]}
   },
@@ -93,7 +94,7 @@ HUB.register("11-6", {
     terms: [
       { term: "Intangible asset", back: "An asset lacking physical existence that contributes to earnings." },
       { term: "Amortization", back: "Allocating an intangible’s cost over its useful life." },
-      { term: "Patent", back: "Exclusive right to use or make a product; amortized over useful life, max 20 years." },
+      { term: "Patent", back: "An exclusive right amortized over its useful life, limited by remaining legal protection for a nonrenewable right." },
       { term: "Copyright", back: "Exclusive right to a creative work; legal life of creator plus 70 years." },
       { term: "Franchise", back: "Right to sell products or services on an exclusive or semi-exclusive basis." },
       { term: "Trademark / brand", back: "Renewable legal protection; indefinite life, not amortized." },
@@ -105,7 +106,7 @@ HUB.register("11-6", {
     { q: "The defining characteristic of an intangible asset is:", options: ["High cost", "Lack of physical existence", "Short life", "It’s always purchased"], answer: 1, why: "Patents, copyrights, brands, and so on." },
     { q: "A $50,000 patent with a five-year life is amortized by:", options: ["$5,000 a year", "$10,000 a year", "$2,500 a year", "Nothing; patents aren’t amortized"], answer: 1, why: "$50,000 ÷ 5." },
     { q: "The amortization entry for a patent usually credits:", options: ["Accumulated Amortization", "Patent", "Cash", "Amortization Expense"], answer: 1, why: "The asset is reduced directly." },
-    { q: "A patent’s amortization period can’t exceed:", options: ["5 years", "10 years", "20 years", "40 years"], answer: 2, why: "Its legal life." },
+    { q: "A patent has 20 years of nonrenewable legal protection remaining. What is the maximum possible amortization period?", options: ["5 years", "10 years", "20 years", "40 years"], answer: 2, why: "The legal term caps the useful life. Earlier obsolescence could shorten it further." },
     { q: "Which intangible is NOT amortized (for a public company)?", options: ["Patent", "Franchise", "Goodwill", "Copyright"], answer: 2, why: "Indefinite life; tested for impairment instead." },
     { q: "Goodwill should be tested for impairment:", options: ["Never", "At least annually", "Every five years", "Only when sold"], answer: 1, why: "That’s the rule." },
     { q: "Under U.S. GAAP, internally created intangibles are:", options: ["Always recorded at fair value", "Seldom recorded on the balance sheet", "Amortized over 40 years", "Recorded as goodwill"], answer: 1, why: "U.S. rules are restrictive." }

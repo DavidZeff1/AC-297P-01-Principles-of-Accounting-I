@@ -1,6 +1,7 @@
 /* Lesson 3.5 · The Adjusting Process and Related Entries */
 HUB.register("3-5", {
-  summary: "Before statements are prepared, the accounts must catch up with time. Learn the adjusting entries for prepaid expenses, supplies, depreciation, unearned revenue, and accruals.",
+    summary: "Compare the balance on the books with what remains at year-end. If Supplies shows $800 and only $250 is left, move the $550 used into expense.",
+    sectionMap: "2344567719",
   objectives: [
     "Explain why adjusting entries are needed and when they’re made",
     "Record adjustments for prepaid expenses, supplies, and depreciation",
@@ -246,7 +247,7 @@ HUB.register("3-5", {
     { q: "A three-year insurance policy costing $9,000 was bought January 1. The December 31 adjusting entry is:", options: ["Debit Prepaid Insurance $3,000, credit Insurance Expense $3,000", "Debit Insurance Expense $3,000, credit Prepaid Insurance $3,000", "Debit Insurance Expense $9,000, credit Cash $9,000", "No entry is needed"], answer: 1, why: "One year has expired: move $3,000 from the asset to expense." },
     { q: "Supplies began at $200, $1,000 were purchased, and $300 are on hand at year end. Supplies expense is:", options: ["$1,000", "$1,200", "$900", "$300"], answer: 2, why: "$200 + $1,000 − $300 = $900 used." },
     { q: "Accumulated Depreciation is a:", options: ["Liability", "Expense", "Contra asset", "Revenue"], answer: 2, why: "It’s subtracted from the related asset on the balance sheet." },
-    { q: "A $150,000 truck with a 3-year life has been used for 2 years (straight-line). Its book value is:", options: ["$150,000", "$100,000", "$50,000", "$0"], answer: 2, why: "$150,000 − $100,000 accumulated depreciation = $50,000." },
+    { q: "A $150,000 truck has a three-year life and no salvage value. What is book value after two full years of straight-line depreciation?", options: ["$150,000", "$100,000", "$50,000", "$0"], answer: 2, why: "$150,000 − $100,000 accumulated depreciation = $50,000." },
     { q: "Cash collected in advance for future services is initially recorded as a credit to:", options: ["Service Revenue", "Unearned Revenue", "Accounts Receivable", "Prepaid Expense"], answer: 1, why: "It’s a liability until the services are delivered." },
     { q: "Employees earn $1,000 per day and have worked 3 unpaid days at year end. The adjusting entry is:", options: ["Debit Salaries Payable, credit Cash $3,000", "Debit Salaries Expense, credit Salaries Payable $3,000", "Debit Cash, credit Salaries Expense $3,000", "No entry until payday"], answer: 1, why: "The expense was incurred in this period, and the amount is owed." },
     { q: "Interest on $100,000 at 6% for 18 months totals:", options: ["$6,000", "$9,000", "$18,000", "$3,000"], answer: 1, why: "$100,000 × 6% × 1.5 = $9,000." },

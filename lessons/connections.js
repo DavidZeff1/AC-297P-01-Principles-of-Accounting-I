@@ -133,7 +133,7 @@ HUB.connections = {
   "3-3": {
     overview: ["flow", "Customer agreement", "Identify distinct promises", "Allocate the price", "Recognize revenue as each promise is fulfilled"],
     sections: {
-      "Two conditions": ["flow", "Exchange with a customer", "Has the business earned its share?", "Recognize only the portion earned"],
+      "When to recognize revenue": ["branch", "When does control pass?", "At a point in time~Phone handed over at pickup", "Over time~Service provided each month"],
       "Complex contracts": ["flow", "Identify contract", "Identify promises", "Determine price", "Allocate by relative prices", "Recognize as delivered"],
       "A bundle example": ["branch", "$600 phone bundle", "Phone delivered~$225 at delivery", "Service over 12 months~$375 total at $31.25 per month"],
     }
@@ -614,7 +614,7 @@ HUB.connections = {
     sections: {
       "Between interest dates": ["formula", "$6,000~Full coupon", "−", "$2,000~Accrued interest collected", "=", "$4,000~Issuer’s net interest"],
       "Early retirement": ["formula", "Carrying amount retired", "−", "Reacquisition price", "=", "Gain if positive, loss if negative"],
-      "Fair value option": ["branch", "Fair value inputs", "Level 1~Quoted identical instrument", "Level 2~Observable comparable inputs", "Level 3~Unobservable model inputs"],
+      "Fair value option": ["branch", "Fair value inputs", "Level 1~Unadjusted active-market quote for identical instrument", "Level 2~Observable comparable inputs", "Level 3~Unobservable model inputs"],
     }
   },
   "13-6": {

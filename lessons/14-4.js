@@ -1,6 +1,7 @@
 /* Lesson 14.4 · Stock Splits and Stock Dividends */
 HUB.register("14-4", {
-  summary: "Splits and stock dividends hand shareholders more shares without changing what they own. A split needs only a memo; a stock dividend moves retained earnings into paid-in capital at market (small) or par (large).",
+    summary: "Double everyone’s shares and each owner still has the same fraction. A split changes shares and par per share. A stock dividend also moves amounts within equity.",
+    sectionMap: "12223343",
   objectives: [
     "Explain the effect of a stock split on shares, par, and ownership",
     "Explain why companies split their stock",

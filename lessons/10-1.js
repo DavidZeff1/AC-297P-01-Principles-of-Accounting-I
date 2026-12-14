@@ -1,6 +1,7 @@
 /* Lesson 10.1 · What Costs Are Included in PP&E? */
 HUB.register("10-1", {
-  summary: "Which costs become part of a long-lived asset and which are expensed: capital expenditures, land vs. land improvements, interest and training, lump-sum purchases, and materiality.",
+    summary: "Include what it takes to get an asset ready for use. Split a package price using relative fair values so land stays separate from assets that wear out.",
+    sectionMap: "12223445",
   objectives: [
     "Describe the PP&E section of the balance sheet",
     "Distinguish capital expenditures from expenses",

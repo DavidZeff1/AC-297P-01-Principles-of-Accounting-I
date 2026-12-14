@@ -1,6 +1,7 @@
 /* Lesson 14.3 · Treasury Stock */
 HUB.register("14-3", {
-  summary: "When a company buys back its own shares, cash and equity fall by the same amount. Treasury stock is a contra equity account, and no gain or loss is ever reported on dealings in a company’s own stock.",
+    summary: "Buying back shares reduces cash and equity. Those shares remain issued but leave the outstanding count. Reissuing them changes equity without creating a sales profit.",
+    sectionMap: "1222231",
   objectives: [
     "Explain why companies buy back their own stock",
     "Record treasury stock purchases under the cost method",
@@ -36,7 +37,7 @@ HUB.register("14-3", {
 <section class="sec" data-toc="Reissuing shares">
   <div class="eyebrow kind try">Try it</div>
   <h2>Selling treasury shares again</h2>
-  <p>When treasury shares are reissued, debit Cash for the amount received and credit Treasury Stock for their <b>cost</b>. Any difference goes to <b>Paid-in Capital in Excess of Par</b>, never to income. Embassy reissues 4,000 of the shares it bought at $60.</p>
+  <p>When treasury shares are reissued, debit Cash for the amount received and credit Treasury Stock for their <b>cost</b>. Above cost, credit <b>Paid-in Capital from Treasury Stock</b>. Below cost, first debit the available balance from prior treasury transactions of this class, then debit Retained Earnings for any remainder. This calculator assumes at least $40,000 of that paid-in capital is available. Embassy reissues 4,000 of the shares it bought at $60.</p>
   <div class="panel"><div data-widget="calc" data-key="re"></div></div>
 </section>
 
@@ -60,7 +61,7 @@ HUB.register("14-3", {
     <li><span>Treasury stock is the company’s own reacquired stock.</span></li>
     <li><span>Cost method: debit Treasury Stock, credit Cash for the price paid.</span></li>
     <li><span>It’s a contra equity account, not an asset; issued shares minus treasury shares = outstanding.</span></li>
-    <li><span>No gains or losses on a company’s own stock: reissue differences go to paid-in capital.</span></li>
+    <li><span>Reissue differences stay in equity. A shortfall uses related paid-in capital first, then retained earnings.</span></li>
   </ol>
 </section>`,
 
@@ -70,12 +71,12 @@ HUB.register("14-3", {
       inputs: [{ id: "p", label: "Reissue price per share (cost was $60)", min: 50, max: 70, step: 5, value: 70, fmt: "$" }],
       run: function (v, money) {
         var cash = 4000 * v.p, cost = 240000, d = cash - cost, lines = [["Cash", cash, 0]];
-        if (d < 0) lines.push(["Paid-in Capital in Excess of Par", -d, 0]);
+        if (d < 0) lines.push(["Paid-in Capital from Treasury Stock", -d, 0]);
         lines.push(["Treasury Stock", 0, cost]);
-        if (d > 0) lines.push(["Paid-in Capital in Excess of Par", 0, d]);
+        if (d > 0) lines.push(["Paid-in Capital from Treasury Stock", 0, d]);
         var el = document.createElement("div"); HUB.widgets.journal(el, { entries: [{ date: "", lines: lines, memo: "Reissued 4,000 treasury shares at $" + v.p }] });
         return { html: el.innerHTML,
-          say: d === 0 ? "Reissued at cost: debit Cash and credit Treasury Stock for $240,000. No difference." : "Reissued for " + money(cash) + " against a cost of $240,000: the " + money(Math.abs(d)) + " difference " + (d > 0 ? "increases" : "reduces") + " <b>Paid-in Capital in Excess of Par</b>, not income." };
+          say: d === 0 ? "Reissued at cost: debit Cash and credit Treasury Stock for $240,000. No difference." : "Reissued for " + money(cash) + " against a cost of $240,000: the " + money(Math.abs(d)) + " difference " + (d > 0 ? "increases" : "reduces") + " <b>Paid-in Capital from Treasury Stock</b>, not income." };
       }
     }
   },
@@ -86,7 +87,7 @@ HUB.register("14-3", {
       { term: "Cost method", back: "Record treasury stock at the price paid: debit Treasury Stock, credit Cash." },
       { term: "Contra equity account", back: "An account subtracted in stockholders’ equity, such as Treasury Stock." },
       { term: "Outstanding shares", back: "Issued shares minus treasury shares." },
-      { term: "Reissuance", back: "Debit Cash, credit Treasury Stock at cost; the difference goes to paid-in capital." }
+      { term: "Reissuance", back: "Record cash and remove treasury shares at cost. A shortfall uses related paid-in capital first and retained earnings for the rest." }
     ]
   },
 
@@ -96,7 +97,7 @@ HUB.register("14-3", {
     { q: "Treasury stock is reported as:", options: ["A current asset", "A long-term investment", "A deduction from stockholders’ equity", "An expense"], answer: 2, why: "It’s contra equity." },
     { q: "A treasury stock purchase causes total equity to:", options: ["Increase", "Decrease", "Stay the same", "Double"], answer: 1, why: "Cash and equity fall together." },
     { q: "400,000 shares issued and 10,000 held in treasury means outstanding shares are:", options: ["410,000", "400,000", "390,000", "10,000"], answer: 2, why: "Issued − treasury." },
-    { q: "Treasury shares that cost $60 are reissued for $70. The $10 a share difference is:", options: ["A gain on the income statement", "Credited to Paid-in Capital in Excess of Par", "Credited to Retained Earnings as income", "Ignored"], answer: 1, why: "No gains on a company’s own stock." },
+    { q: "Treasury shares that cost $60 are reissued for $70. The $10 a share difference is:", options: ["A gain on the income statement", "Credited to Paid-in Capital from Treasury Stock", "Credited to Retained Earnings as income", "Ignored"], answer: 1, why: "No gains on a company’s own stock." },
     { q: "Why might a company buy back its own stock?", options: ["To record a gain", "It believes the stock is undervalued", "To increase total assets", "To avoid paying taxes on dividends"], answer: 1, why: "A common stated reason." }
   ],
 

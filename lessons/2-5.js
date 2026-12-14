@@ -1,6 +1,7 @@
 /* Lesson 2.5 · Computerized Processing Systems */
 HUB.register("2-5", {
-  summary: "After the journal entry, everything is mechanical, which is exactly why computers took over transaction processing. See how accounting software works and why you still need to understand debits and credits.",
+    summary: "Software can balance a bill and still record it twice. Trace one invoice from data entry through the ledger to see where a duplicate check belongs.",
+    sectionMap: "112345",
   objectives: [
     "Explain why transaction processing was among the first business tasks computerized",
     "Describe how data entry works in accounting software",

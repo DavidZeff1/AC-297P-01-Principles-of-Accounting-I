@@ -1,6 +1,7 @@
 /* Lesson 5.4 · Income Statement Enhancements */
 HUB.register("5-4", {
-  summary: "Single-step or multiple-step? See how the format of the income statement can reveal or mask what’s really happening, and use margins to track performance.",
+    summary: "Follow net sales down the statement. Subtract merchandise cost for gross profit, then operating expenses for operating income. Divide each subtotal by net sales to compare stores of different sizes.",
+    sectionMap: "1123334",
   objectives: [
     "Prepare single-step and multiple-step income statements",
     "Explain why gains, interest, and taxes are shown separately",

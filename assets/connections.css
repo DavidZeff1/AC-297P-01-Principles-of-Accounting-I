@@ -105,3 +105,9 @@
   .cm-review-row { break-inside: avoid; }
   .cm-review-row .cm-content[hidden] { display: block !important; }
 }
+
+.cm-box button.cm-recall{display:block;margin:10px auto 0;text-align:center}
+.cm-graph .cm-node.cm-covered{position:relative;border:2px dashed var(--ledger);background:var(--ledger-soft)}
+.cm-covered :is(strong,span){visibility:hidden}
+.cm-covered::before{content:"?";position:absolute;inset:0;display:grid;place-items:center;font-size:22px;font-weight:700;color:var(--ledger)}
+@media print{.cm-covered :is(strong,span){visibility:visible}.cm-covered::before,.cm-box button.cm-recall{display:none}}

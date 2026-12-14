@@ -286,7 +286,7 @@
   <div class="goal"><b>The goal: one consistent set of global standards.</b><br><span class="hint">Driven by growth in global trade and finance. Standardization lets you compare companies within one economy; global standards let you compare businesses across borders.</span></div>
 
   <h3>What a GAAP report is supposed to be</h3>
-  <p>Reports prepared under GAAP are <b>general purpose</b>. They aren’t tailored to owners, creditors, or any one group. Standard setters aim for reports with these qualities, so they’re useful for investment and credit decisions. Tap each card.</p>
+  <p>Reports prepared under GAAP are <b>general purpose</b>. They address the shared information needs of existing and potential investors, lenders and other creditors. Standard setters aim for reports with these qualities, so they’re useful for investment and credit decisions. Tap each card.</p>
   <div data-widget="cards" data-key="qualities"></div>
 </section>
 
@@ -395,7 +395,8 @@
 `;
 
   HUB.register("1-1", {
-    summary: "What accounting is, who relies on it, the two branches of the field, who writes the rules, and why accounting numbers always involve judgment.",
+    summary: "A bank wants to know whether a bakery can repay a loan. The baker wants to know what one loaf costs. Start with the decision and choose the numbers that help someone make it.",
+    sectionMap: "132344547675",
     objectives: [
       "Define accounting and name the economic unit it reports on",
       "Match each user group to the question it asks",
@@ -422,7 +423,7 @@
 
     cards: {
       qualities: [
-        { term: "General purpose", sub: "Who is the report for?", back: "Not prepared for any one group. It’s meant to be equally useful to owners, creditors, analysts, and every other external user." },
+        { term: "General purpose", sub: "Who is the report for?", back: "Financial reports address common decisions facing investors, lenders and other creditors. Other readers can use them too." },
         { term: "Neutral", sub: "Is it slanted?", back: "Free from bias. The report doesn’t tilt the numbers to favor any particular user or outcome." },
         { term: "Relevant", sub: "Does it matter?", back: "The information is capable of making a difference in investment and credit decisions." },
         { term: "Representationally faithful", sub: "Is it true to life?", back: "The numbers faithfully depict the real economic events they claim to represent." }
@@ -452,7 +453,7 @@
       { q: "A manager wants internal reports that exclude product development costs from income, even though GAAP requires them to be deducted. This is:", options: ["Prohibited, because all reports must follow GAAP", "Allowed only with FASB approval", "Required to be disclosed to shareholders", "Management’s prerogative, because internal reports need not follow mandatory guidelines"], answer: 3, why: "Managerial accounting serves management’s own needs. It should be logical and rational, but no mandatory rules apply." },
       { q: "In the United States, the private-sector body primarily responsible for developing financial reporting rules is the:", options: ["IASB", "FASB", "IRS", "IFRS"], answer: 1, why: "The Financial Accounting Standards Board (FASB). The IASB is its global counterpart, and IFRS are the IASB’s standards, not an organization." },
       { q: "Why is standardization especially important in financial accounting?", options: ["External users don’t control preparation or see the details, so they need consistent rules to understand and compare reports", "It lets managers design reports in any format they choose", "It removes the need for estimates", "It guarantees every company will be profitable"], answer: 0, why: "Outsiders depend on standard principles to understand reports and compare companies." },
-      { q: "General-purpose financial reports are intended to be:", options: ["Prepared mainly for the company’s creditors", "Prepared mainly for the company’s owners", "Equally useful to all user groups and free from bias", "Customized for each analyst who requests them"], answer: 2, why: "General purpose means not tailored to any one group. Neutrality (freedom from bias) keeps them fair to everyone." },
+      { q: "General-purpose financial reports are intended to be:", options: ["Prepared mainly for the company’s creditors", "Prepared mainly for the company’s owners", "Useful to investors, lenders and other creditors", "Customized for each analyst who requests them"], answer: 2, why: "Investors decide whether to invest. Creditors assess repayment. Both need reliable information about the same business." },
       { q: "What is the main driver behind the FASB and IASB working toward convergence?", options: ["Reducing the number of accountants needed", "Growth in global trade and finance, which calls for comparable reporting across countries", "Eliminating managerial accounting", "Requiring all assets to be reported at fair value"], answer: 1, why: "Just as standardization allows comparisons within one economy, global standards allow business evaluations across borders." },
       { q: "A company bought land for $80,000. It’s now appraised at $120,000. Under the historical cost principle, the land is reported at:", options: ["$120,000", "$100,000", "$40,000", "$80,000"], answer: 3, why: "Historical cost keeps the land at its purchase price, an objective, verifiable amount." },
       { q: "A car is sold with a 3-year warranty. Why do accountants estimate warranty costs instead of waiting three years to report the profit?", options: ["Waiting would make the information too stale to be useful, so reasonable estimates make timely reporting possible", "Warranty costs are always zero", "GAAP forbids reporting any profit until cash is collected", "Estimates are always exactly right"], answer: 0, why: "Timeliness matters. Reasonable estimations are routinely embraced in periodic financial reports." },

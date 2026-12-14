@@ -17,7 +17,8 @@
   }
 
   HUB.register("13-4", {
-    summary: "The effective-interest method charges interest at the market rate on the bond’s current carrying value, so expense changes each period and always reflects the rate that priced the bonds.",
+    summary: "Multiply opening carrying value by the yield for one payment period. Compare that expense with cash interest. The difference gradually removes the premium or discount.",
+    sectionMap: "12212231",
     objectives: [
       "Compute interest expense as carrying value × effective rate per period",
       "Compute amortization as the difference between interest expense and cash paid",

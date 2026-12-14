@@ -1,6 +1,7 @@
 /* Lesson 1.3 · The Accounting Equation */
 HUB.register("1-3", {
-  summary: "The 500-year-old equation every accounting system is built on, what assets, liabilities, and owners’ equity are, and how the equation becomes the balance sheet.",
+    summary: "If a shop owns $900 and owes $600, the owners’ share is $300. Borrow another $100 and both assets and debt rise together. The owners still have $300.",
+    sectionMap: "112223344",
   objectives: [
     "State the accounting equation and rearrange it",
     "Define assets, liabilities, and owners’ equity with examples",

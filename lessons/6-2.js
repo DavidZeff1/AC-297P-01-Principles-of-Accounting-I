@@ -1,6 +1,7 @@
 /* Lesson 6.2 · Cash Management */
 HUB.register("6-2", {
-  summary: "Having enough cash, investing idle cash, and protecting it. Learn ways to improve cash flow and the controls over cash sales, mail receipts, and disbursements.",
+    summary: "A profitable shop can run short of cash before payday. Put collections and payments on a calendar to find the first shortfall and the amount needed to cover it.",
+    sectionMap: "122233",
   objectives: [
     "Explain the treasurer’s role and the cash budget",
     "Compare external and internal ways to improve cash flow",

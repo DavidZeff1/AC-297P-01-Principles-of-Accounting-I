@@ -1,6 +1,7 @@
 /* Lesson 10.2 · Service Life and Cost Allocation */
 HUB.register("10-2", {
-  summary: "Depreciation allocates cost; it doesn’t measure value. Before computing it, estimate the asset’s service life from physical deterioration, obsolescence, and inadequacy.",
+    summary: "Depreciation spreads cost over the periods that benefit from an asset. A machine can rise in resale value while still using up part of its working life.",
+    sectionMap: "12221",
   objectives: [
     "Explain depreciation as allocation, not valuation",
     "Identify the factors that determine service life",

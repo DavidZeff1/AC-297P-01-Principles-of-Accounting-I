@@ -1,6 +1,7 @@
 /* Lesson 13.2 · Bonds Payable */
 HUB.register("13-2", {
-  summary: "Bonds split a big loan into many small ones. The bond indenture sets the terms: security, priority, registration, sinking funds, serial maturities, conversion, call features, and a trustee to enforce it all.",
+    summary: "Read the bond agreement from both sides. Identify who can end the loan early, what protects repayment and who watches over bondholders’ rights.",
+    sectionMap: "1222223",
   objectives: [
     "Describe a bond issue and the bond indenture",
     "Distinguish secured and debenture bonds, registered and bearer bonds",

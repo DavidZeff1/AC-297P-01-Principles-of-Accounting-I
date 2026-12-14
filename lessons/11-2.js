@@ -1,6 +1,7 @@
 /* Lesson 11.2 · Disposal of PP&E */
 HUB.register("11-2", {
-  summary: "When an asset is scrapped or sold, bring depreciation up to date, remove the asset and its accumulated depreciation, and record any gain or loss against book value.",
+    summary: "Bring depreciation up to the disposal date. Remove both original cost and accumulated depreciation. Compare the proceeds with the remaining book value to find the gain or loss.",
+    sectionMap: "12331",
   objectives: [
     "Update depreciation before recording a disposal",
     "Record the abandonment of an asset",

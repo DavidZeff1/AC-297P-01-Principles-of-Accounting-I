@@ -1,6 +1,7 @@
 /* Lesson 6.4 · Petty Cash */
 HUB.register("6-4", {
-  summary: "A small imprest fund for payments too small for a check: how it’s set up, replenished, and balanced, and what Cash Short (Over) is for.",
+    summary: "Cash left in the box plus receipts should equal the fund. Replenishment replaces the missing cash and records the expenses. Change Petty Cash itself only when the fund size changes.",
+    sectionMap: "122333",
   objectives: [
     "Establish a petty cash fund",
     "Replenish the fund and record the expenses",

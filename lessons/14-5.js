@@ -13,7 +13,8 @@
   function money(n) { return n === 0 ? "—" : (n < 0 ? "(" : "") + "$" + Math.abs(n).toLocaleString() + (n < 0 ? ")" : ""); }
 
   HUB.register("14-5", {
-    summary: "The statement of stockholders’ equity explains every change in every equity account in one table. Its retained earnings column is the statement of retained earnings.",
+    summary: "Reconcile each equity column separately. Profit feeds retained earnings, owner investment feeds contributed capital and buybacks reduce total equity. The closing total should match the balance sheet.",
+    sectionMap: "1222223",
     objectives: [
       "Explain why companies present a statement of stockholders’ equity",
       "Prepare a statement of stockholders’ equity from the year’s transactions",

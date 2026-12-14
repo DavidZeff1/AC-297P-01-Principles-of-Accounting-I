@@ -1,6 +1,7 @@
 /* Lesson 7.3 · Allowance Method for Uncollectibles */
 HUB.register("7-3", {
-  summary: "Estimate bad debts with an aging schedule, adjust the allowance to its target, write off accounts without touching income, and monitor receivables with turnover and days outstanding.",
+    summary: "Estimate how much customers may fail to pay. Adjust the allowance to that target. A later write-off removes both the receivable and its allowance, leaving net receivables unchanged.",
+    sectionMap: "11233444",
   objectives: [
     "Report receivables at net realizable value using an allowance",
     "Estimate the allowance with an aging analysis and record the adjustment",

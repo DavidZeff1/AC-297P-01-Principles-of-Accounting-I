@@ -1,27 +1,28 @@
 /* Lesson 3.3 · Basic Elements of Revenue Recognition */
 HUB.register("3-3", {
-  summary: "When is revenue earned? Learn the two conditions for recognizing revenue, and the five-step model used for complex contracts like a phone bundled with a service plan.",
+    summary: "A phone and a year of service are two promises. Split the price using their separate selling prices. Recognize the phone’s share at delivery and the service share as service is provided.",
+    sectionMap: "1112223",
   objectives: [
     "Define recognition",
-    "State the two conditions for recognizing revenue",
+    "Identify when control of a promised good or service passes to a customer",
     "Apply them to manufacturing and ordering situations",
     "Walk through the five-step revenue recognition model"
   ],
   html: `
-<section class="sec" data-toc="Two conditions">
+<section class="sec" data-toc="When to recognize revenue">
   <div class="eyebrow kind">Concept</div>
-  <h2>Revenue needs an exchange and a completed earnings process</h2>
-  <p>To <b>recognize</b> an item means to record it in the accounting records. Revenue is normally recognized when services are rendered, or when goods are sold and delivered. Two conditions must <b>both</b> be met:</p>
+  <h2>What has the customer received so far?</h2>
+  <p>To <b>recognize</b> revenue means to record it as earned. In a customer contract, each distinct promise is a <b>performance obligation</b>. Recognize its share of revenue when or as the customer gains control. Here are two ways that can happen.</p>
   <div class="grid2">
-    <div class="tile"><span class="k">Condition 1</span><h4>An exchange transaction</h4><p>Goods or services are exchanged with a customer.</p></div>
-    <div class="tile"><span class="k">Condition 2</span><h4>The earnings process is complete</h4><p>The company has done what it promised: performed the service or delivered the goods.</p></div>
+    <div class="tile"><span class="k">At a point in time</span><h4>Hand over a phone</h4><p>The customer takes control at pickup. Record the amount allocated to the phone then.</p></div>
+    <div class="tile"><span class="k">Over time</span><h4>Provide phone service</h4><p>The customer receives service each day. If $360 pays for twelve equal months, recognize $30 after each month.</p></div>
   </div>
   <div class="grid2">
     <div class="tile warn"><span class="k">Not yet: off the assembly line</span><p>Production is complete, but nothing has been sold. There’s no exchange.</p></div>
-    <div class="tile warn"><span class="k">Not yet: customer places an order</span><p>There’s an agreement, but the product hasn’t been made and delivered. The earnings process isn’t complete.</p></div>
+    <div class="tile warn"><span class="k">Not yet: customer places an order</span><p>There’s an agreement, but the product hasn’t been made and delivered. The customer has received nothing yet.</p></div>
   </div>
   <div class="panel">
-    <div class="panel-title"><h3>Recognize revenue now?</h3><span class="hint">Check both conditions</span></div>
+    <div class="panel-title"><h3>Recognize revenue now?</h3><span class="hint">Look for transfer of control</span></div>
     <div data-widget="sorter" data-key="now"></div>
   </div>
 </section>
@@ -58,7 +59,7 @@ HUB.register("3-3", {
   <h2>Remember this</h2>
   <ol class="recap">
     <li><span>To <b>recognize</b> is to record in the accounts.</span></li>
-    <li><span>Revenue requires <b>(a) an exchange transaction</b> and <b>(b) a completed earnings process</b>, normally at delivery of goods or performance of services.</span></li>
+    <li><span>Recognize revenue as each promise is fulfilled. Control can pass <b>at a point in time</b> or <b>over time</b>.</span></li>
     <li><span>Neither finishing production nor receiving an order is enough.</span></li>
     <li><span>Five steps: identify the contract, identify performance obligations, determine the price, allocate the price, recognize revenue as each obligation is satisfied.</span></li>
   </ol>
@@ -90,11 +91,11 @@ HUB.register("3-3", {
       categories: [{ id: "yes", label: "Yes" }, { id: "no", label: "Not yet" }],
       items: [
         { text: "A finished car rolls off the assembly line into the factory lot", cat: "no", why: "Production is complete, but no exchange with a customer has happened." },
-        { text: "A customer orders a custom table that hasn’t been built yet", cat: "no", why: "The earnings process isn’t complete until it’s built and delivered." },
+        { text: "A customer orders a custom table that hasn’t been built yet", cat: "no", why: "No work has begun and no goods have transferred." },
         { text: "A lawn service mows a client’s lawn; the client will pay next month", cat: "yes", why: "The service is performed and exchanged. Payment timing doesn’t matter." },
         { text: "A store sells and hands over a TV for cash", cat: "yes", why: "Exchange and delivery are both complete." },
         { text: "A gym collects a full year of membership fees in advance", cat: "no", why: "The gym hasn’t provided the year of service yet." },
-        { text: "A wholesaler ships ordered goods that the customer receives", cat: "yes", why: "Sold and delivered: both conditions are met." }
+        { text: "A wholesaler ships ordered goods that the customer receives", cat: "yes", why: "The customer has taken control of the goods." }
       ]
     }
   },
@@ -102,7 +103,7 @@ HUB.register("3-3", {
   cards: {
     terms: [
       { term: "Recognize", back: "To record an item in the accounting records." },
-      { term: "Revenue recognition conditions", back: "(a) An exchange transaction and (b) a completed earnings process." },
+      { term: "Revenue recognition", back: "Recognize the amount allocated to each obligation when or as the customer gains control." },
       { term: "Performance obligation", back: "A distinct good or service promised to the customer in a contract." },
       { term: "Transaction price", back: "The amount the customer will pay under the contract." },
       { term: "Bundled sale", back: "One price for several goods or services, such as a phone with a service plan." },
@@ -112,8 +113,8 @@ HUB.register("3-3", {
 
   quiz: [
     { q: "To “recognize” revenue means to:", options: ["Collect the cash", "Record it in the accounting records", "Disclose it in a footnote", "Estimate it"], answer: 1, why: "Recognition is recording the item in the accounts." },
-    { q: "The two conditions for revenue recognition are:", options: ["Cash received and goods produced", "An exchange transaction and a completed earnings process", "A signed order and a deposit", "Production complete and goods in inventory"], answer: 1, why: "Both conditions must be met." },
-    { q: "A manufactured product rolls off the assembly line. Should revenue be recognized?", options: ["Yes, production is complete", "No, there has been no exchange transaction", "Yes, if the product is valuable", "Only at year end"], answer: 1, why: "Production alone doesn’t create a sale." },
+    { q: "What triggers revenue recognition for a promise in a customer contract?", options: ["Cash received and goods produced", "Transfer of control of the promised good or service", "A signed order and a deposit", "Production complete and goods in inventory"], answer: 1, why: "Control may pass all at once or over time. A deposit alone leaves the company owing the customer goods or services." },
+    { q: "A product is finished for stock and has no buyer. Can the company recognize revenue?", options: ["Yes, production is complete", "No, there has been no exchange transaction", "Yes, if the product is valuable", "Only at year end"], answer: 1, why: "Production alone doesn’t create a sale." },
     { q: "Which is the FIRST step of the five-step model?", options: ["Determine the transaction price", "Identify the contract with a customer", "Recognize revenue", "Allocate the price"], answer: 1, why: "Everything starts with identifying the contract." },
     { q: "A distinct good or service promised in a contract is a:", options: ["Transaction price", "Performance obligation", "Milestone", "Source document"], answer: 1, why: "Each promised distinct item is a performance obligation." },
     { q: "Revenue is recognized when (or as):", options: ["The contract is signed", "Cash is received", "Each performance obligation is satisfied", "The fiscal year ends"], answer: 2, why: "That’s step 5 of the model." },

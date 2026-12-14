@@ -9,7 +9,8 @@
   }
 
   HUB.register("5-5", {
-    summary: "Internal controls are checks a business uses to catch mistakes, protect what it owns and keep its records accurate.",
+    summary: "Follow the money and the records separately. If one person can take cash and erase the sale, add an independent check at the point where the two records should agree.",
+    sectionMap: "23461427",
     html: `
 <section class="sec" data-toc="The $400 bill">
   <div class="eyebrow kind try">You work in accounts payable</div>

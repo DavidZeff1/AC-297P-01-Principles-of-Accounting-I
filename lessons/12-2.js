@@ -1,6 +1,7 @@
 /* Lesson 12.2 · Notes Payable */
 HUB.register("12-2", {
-  summary: "Borrowing on a short-term note: recording it, accruing interest across year end, and spotting interest tricks like the 360-day year, the rule of 78s, compounding, and interest taken up front.",
+    summary: "Draw the borrowing date, year-end and due date. Accrue interest up to year-end. At payment, clear that payable and expense only the time since year-end.",
+    sectionMap: "1123344",
   objectives: [
     "Record a short-term note payable and its repayment",
     "Accrue interest on a note that spans year end",

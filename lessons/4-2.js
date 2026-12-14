@@ -4,7 +4,8 @@
   var REV = E.adjusted("Revenue"), X = E.accounts.filter(function (a) { return a[1] === "X"; }).map(function (a) { return [a[0], E.adjusted(a[0])]; });
 
   HUB.register("4-2", {
-    summary: "The accounting cycle, start to finish, and its final step: closing. Closing updates Retained Earnings and resets revenues, expenses, and dividends to zero for the next period.",
+    summary: "Next year needs a fresh sales total and the same opening cash that this year ended with. Close temporary accounts into equity and carry permanent balances forward.",
+    sectionMap: "1233343",
     objectives: [
       "List the steps of the accounting cycle",
       "State the two objectives of closing",

@@ -6,7 +6,7 @@ const run=f=>vm.runInContext(fs.readFileSync(f+".js","utf8"),ctx,{filename:f});
 run("assets/course");run("lessons/cases");
 const H=ctx.HUB;
 for(const l of H.order)run("lessons/"+l.id);
-for(const f of ["assets/learning","assets/practice","lessons/drills","lessons/workbooks","assets/study"])run(f);
+for(const f of ["assets/learning","assets/practice","lessons/drills","lessons/challenges","lessons/connections","assets/connections","assets/tutor","lessons/workbooks","assets/study"])run(f);
 const L=H.learn;
 let count=0,withHints=0,variants=0,entries=0;
 const hits=[0,0,0,0];
@@ -111,3 +111,65 @@ for(let i=0;i<20;i++)opts[exam().list[i].q.answer].click();
 assert.equal(L.state.scores['exam-unit2/20'].best,100);
 assert(elems['pr-main'].innerHTML.includes('Chapter 8'));
 console.log("Mock exam, unit results and unsigned credits passed.");
+// Independently generated cases, stable links, and spaced practice.
+assert.equal(withHints,98);
+let steps=0;
+for(const {id} of H.order){
+ const def=H.lessons[id];
+ assert.equal(def.sectionMap.length,def.quiz.length,id);
+ assert(def.summary.length>55,id);
+ let hints=0;
+ def.quiz.forEach((q,i)=>{
+  const key=id+':'+i,t=L.concept(key);
+  assert(t.chart && def.html.includes('data-toc="'+t.name+'"'),key);
+  const mixed=L.mix(q,key);
+  assert(L.coach(mixed).includes('href="#lesson-'+id+'/section-'+t.section+'"'));
+  assert(L.coach(mixed).includes('href="#tutor-'+id+'-'+t.section+'"'));
+  if(mixed.hints.some(Boolean))hints++;
+  for(const item of L.plan(t))assert.equal(L.concept(item).name,t.name);
+ });
+ assert(hints>0,id);
+ for(let n=1;n<=7;n++){
+  const d=L.challenge(id,n);
+  assert(d.scene!==L.drill(id,n).scene && d.steps.length>=2,id);
+  assert(!/undefined|NaN|\$\{|\[\d/.test(d.scene),id);
+  for(const step of d.steps){
+   if(n===1)steps++;
+   assert(step.label&&step.hint,id);
+   if(step.trap)assert.notEqual(step.trap[0],step.value);
+   if(step.choices){
+    assert.equal(new Set(step.choices).size,step.choices.length,id);
+    assert(step.choices.includes(step.value));
+   } else {
+    assert(Number.isFinite(step.value),id);
+    assert.equal(L.parse(String(step.value)),step.value,id);
+   }
+  }
+ }
+}
+const values=(id,n=1)=>Array.from(L.challenge(id,n).steps,s=>s.value);
+for(let n=1;n<=7;n++){
+ assert.deepEqual(values("5-2",n),[.98*(1800+100*n),.02*(1800+100*n),1800+100*n]);
+ assert.deepEqual(values("8-3",n),[5*(6+n),45,29]);
+ assert.equal(values("9-3",n)[2],Number(((1050+105*n)*1.06-(1000+100*n)*.08).toFixed(2)));
+ assert.equal(values("13-4",n)[2],(9000+900*n)*1.04-(10000+1000*n)*.03);
+ assert.equal(values("14-3",n)[1],(100+10*n)*3-200);
+}
+assert.notEqual(L.drill('8-2',1).scene,L.drill('8-3',1).scene);
+L.state.items={};
+const key="5-2:3";
+L.note(key,false);
+assert.equal(L.priorities()[0].name,"Gross vs. net method");
+assert.deepEqual(Array.from(L.plan(L.priorities()[0])),["5-2:2",key]);
+L.note(key,true,true);
+assert.equal(L.state.items[key].streak,0);
+L.note(key,true);
+assert.equal(L.state.items[key].streak,0);
+for(let i=1;i<=2;i++){
+ L.state.items[key].due=0;
+ L.note(key,true);
+ L.note(key,true);
+ assert.equal(L.state.items[key].streak,i);
+ assert.equal(L.priorities().length,2-i);
+}
+console.log('Verified all section links, 525 independent case configurations, '+steps+' independent steps, and tutor scheduling.');

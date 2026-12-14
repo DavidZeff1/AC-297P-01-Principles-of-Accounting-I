@@ -1,6 +1,7 @@
 /* Lesson 8.1 · The Components of Inventory */
 HUB.register("8-1", {
-  summary: "Which goods belong in inventory? Manufacturers’ three kinds of inventory, goods in transit under F.O.B. terms, and consigned goods.",
+    summary: "Count goods the business owns. A shipment may already be yours while goods on your shelves may still belong to a supplier on consignment.",
+    sectionMap: "12233",
   objectives: [
     "Name the inventories of merchants and manufacturers",
     "Decide whether goods in transit belong in inventory",

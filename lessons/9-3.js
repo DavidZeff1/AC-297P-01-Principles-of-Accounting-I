@@ -10,7 +10,8 @@
   function money(n) { var r = Math.round(n * 100) / 100; return (r < 0 ? "(" : "") + "$" + Math.abs(r).toLocaleString("en-US", { minimumFractionDigits: r % 1 ? 2 : 0, maximumFractionDigits: 2 }) + (r < 0 ? ")" : ""); }
 
   HUB.register("9-3", {
-    summary: "Bonds held until maturity are carried at amortized cost. See how a premium or discount is spread over the bond’s life with the straight-line method, and why the cash always ties to the income.",
+    summary: "The bond’s face amount sets the coupon. The amount invested and the market yield determine interest income under effective interest. Their difference moves the investment toward face value.",
+    sectionMap: "12233343",
     objectives: [
       "Describe a bond’s face value, stated rate, and term",
       "Explain why bonds sell at par, a premium, or a discount",

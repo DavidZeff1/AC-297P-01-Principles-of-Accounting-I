@@ -1,6 +1,7 @@
 /* Lesson 2.3 · The General Ledger */
 HUB.register("2-3", {
-  summary: "The ledger gives every account its own page. Posting copies each journal entry onto those pages, so every balance is always up to date.",
+    summary: "The journal tells you what happened on Tuesday. The ledger gathers every change to Cash so you can find its balance. Posting moves each entry to its account and keeps a trail back.",
+    sectionMap: "1233411",
   objectives: [
     "Describe the general ledger and its running-balance accounts",
     "Post journal entries to the ledger with cross-references",
