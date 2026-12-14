@@ -1031,3 +1031,15 @@ body.vo-on .check-deck :is(.check-next,.quiz-result) { scroll-margin-bottom: 100
   .check-deck .choice { flex: 1 1 auto; }
   .panel:has(.check-deck) { padding: 14px; }
 }
+
+/* Keep the navigation, voice control and completion count separate on narrow phones. */
+@media (max-width: 520px) {
+  .topbar .wrap { gap: 6px; padding-inline: max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right)); }
+  .topbar .brand { flex: none; }
+  .topnav a { padding-inline: 7px; gap: 4px; }
+  .topbar .vo-toggle { padding-inline: 8px; }
+}
+@media (max-width: 370px) {
+  .topnav svg { display: none; }
+  .topbar .wrap { flex-wrap: wrap; }
+}

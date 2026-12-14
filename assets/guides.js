@@ -57,7 +57,7 @@
         options[check.answer].classList.add("right");
         if (!ok) opt.classList.add("wrong");
         feedback.className = "gx-feedback feedback " + (ok ? "right" : "wrong");
-        feedback.innerHTML = "<b>" + (ok ? "Correct." : "The answer is " + text(check.choices[check.answer]) + ".") + "</b> " + text(check.feedback);
+        feedback.innerHTML = "<b>" + (ok ? "Correct." : text(check.choices[check.answer]) + " is correct.") + "</b> " + text(check.feedback);
         reset.hidden = false;
         reset.focus({ preventScroll: true });
         reset.scrollIntoView({ block: "nearest" });

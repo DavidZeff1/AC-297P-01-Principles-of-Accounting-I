@@ -191,7 +191,7 @@ HUB.examples = {
     kind: "flow",
     rows: [["After the return", "$10,400 − $600"], ["Discount on $9,800", "1% × $9,800 = $98"], ["Cash payment", "$9,800 − $98 = $9,702"]],
     why: "The gross method starts at the full price. The net method assumes you will earn the discount, so it records the original purchase at $10,296 and the return at $594. Both reach the same cash payment.",
-    check: {"question": "Under the net method you miss the discount. How much goes to Purchase Discounts Lost?", "choices": ["$104", "$98"], "answer": 1, "feedback": "The returned items no longer qualify. The supplier receives $9,800 instead of $9,702. That $98 difference is the lost discount."}
+    check: {"question": "Suppose you pay late instead. Under the net method, how much goes to Purchase Discounts Lost?", "choices": ["$104", "$98"], "answer": 1, "feedback": "The returned items no longer qualify. The supplier receives $9,800 instead of $9,702. That $98 difference is the lost discount."}
   },
   "5-3": {
     title: "Why does a sale change inventory at cost?",
@@ -519,7 +519,7 @@ HUB.examples = {
     kind: "flow",
     rows: [["Bondholder lends", "$1,000 per bond"], ["Company pays interest", "$60 each year per bond"], ["At maturity", "Repay $1,000 per bond"]],
     why: "The bond indenture is the contract that sets these terms. Each investor owns part of the loan and the company is the borrower.",
-    check: {"question": "An investor buys five bonds. What annual interest is due to this investor?", "choices": ["$300", "$6,000"], "answer": 0, "feedback": "Each bond earns $60 a year. Five earn $300. The $6,000 amount is what the company pays all investors across the 100 bonds."}
+    check: {"question": "An investor buys five bonds. What annual interest is due to this investor?", "choices": ["$300", "$6,000"], "answer": 0, "feedback": "Each bond earns $60 a year. Five earn $300. The company pays $6,000 in total across all 100 bonds."}
   },
   "13-3": {
     title: "Why would someone pay less than a bond’s face value?",
