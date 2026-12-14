@@ -229,8 +229,9 @@
       if (k === q.answer) b.classList.add("right"); else if (k === j) b.classList.add("wrong"); else b.classList.add("dim");
     });
     var last = run.i === run.list.length - 1;
+    var explanation = (!ok && q.hints && q.hints[j]) || q.why;
     document.getElementById("pq-fb").innerHTML = '<div class="pq-verdict ' + (ok ? "ok" : "no") + '">' + (ok ? "Correct!" : "Not quite. The answer is " + LETTERS[q.answer] + ": " + q.options[q.answer] + ".") + '</div>' +
-      (q.why ? '<p class="pq-why">' + q.why + '</p>' : '') +
+      (explanation ? '<p class="pq-why">' + explanation + '</p>' : '') +
       '<div class="pq-next"><a href="#lesson-' + it.lesson.id + '" class="pq-review">Review lesson ' + it.lesson.num + '</a><button type="button" class="btn" id="pq-go">' + (last ? "See my score" : "Next question →") + '</button></div>';
     var go = document.getElementById("pq-go"); go.focus({ preventScroll: true });
     go.addEventListener("click", function () { if (last) finish(); else { run.i++; drawQ(); } });

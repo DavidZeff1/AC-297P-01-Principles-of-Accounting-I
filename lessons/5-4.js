@@ -10,8 +10,10 @@ HUB.register("5-4", {
   html: `
 <section class="sec" data-toc="Two formats">
   <div class="eyebrow kind try">Compare</div>
-  <h2>Single-step or multiple-step</h2>
-  <p>Accountants consider how much detail readers can absorb. A <b>single-step</b> statement lists all revenues and gains together, then all expenses and losses, and subtracts once. A <b>multiple-step</b> statement divides results into stages. Toggle between them for Hunter Company.</p>
+  <h2>How did $653,000 in sales become $39,000 in profit?</h2>
+  <p>Read Hunter Company’s income statement one subtotal at a time. Each bar shows how much of the original sales amount remains.</p>
+  <div data-widget="amounts" data-key="overview"></div>
+  <p>Both formats end at <b>$39,000</b>. The <b>single-step</b> format subtracts total expenses from revenues and gains. The <b>multiple-step</b> format also shows what the company earned from running its business. Switch formats to find the $70,000 operating income figure.</p>
   <div class="panel">
     <div class="seg" role="group" aria-label="Format"><button type="button" class="on" data-voice-state data-fmt="multi">Multiple-step</button><button type="button" data-voice-state data-fmt="single">Single-step</button></div>
     <div class="grid2" style="margin-top:14px"><div id="hunter"></div><div class="tile" id="hunter-note" aria-live="polite"></div></div>
@@ -80,6 +82,12 @@ HUB.register("5-4", {
 </section>`,
 
   data: {
+    overview: [
+      ["Net sales", 653000, "Start with sales after deductions"],
+      ["Gross profit", 370000, "Subtract $283,000 for goods sold"],
+      ["Operating income", 70000, "Subtract $300,000 to run the business"],
+      ["Net income", 39000, "Add a $5,000 gain, then subtract $20,000 interest and $16,000 tax"]
+    ],
     parts: { numbered: false, items: [
       { t: "Gross profit", b: "<p>Net sales − cost of goods sold: the margin on merchandise.</p>" },
       { t: "Selling vs. G&A", b: "<p><b>Selling expenses</b> relate to selling merchandise; <b>general and administrative</b> expenses to managing the business. Some costs are allocated between them, like depreciation on a headquarters used for both.</p>" },

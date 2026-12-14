@@ -10,8 +10,10 @@ HUB.register("5-1", {
   html: `
 <section class="sec" data-toc="Gross profit">
   <div class="eyebrow kind">Concept</div>
-  <h2>Merchants earn a gross profit</h2>
-  <p>Earlier chapters used service businesses like law firms and architects. <b>Merchants</b> buy inventory and resell it at a higher price, in stores or online. Their income statements show an intermediate amount: <b>gross profit</b> = sales − cost of goods sold.</p>
+  <h2>How much of a sale is profit?</h2>
+  <p>Chair Depot sells $500,000 of furniture. The furniture it sold cost $300,000. That leaves <b>$200,000 of gross profit</b> to cover the cost of running the store.</p>
+  <div data-widget="amounts" data-key="overview"></div>
+  <p>A <b>merchant</b> buys goods to resell. The cost of goods sold (COGS) is the cost of the items customers bought. Returns and discounts reduce sales first. Then you subtract COGS to find gross profit.</p>
   <div class="grid2">
     <div data-widget="statement" data-key="chair"></div>
     <div class="tile"><span class="k">Why it matters</span><p>Gross profit shows the company sells merchandise for more than it costs. If the <b>gross profit rate</b> is thin, the business may struggle to make money even when sales rise. If it’s strong, more sales can sharply improve net income, especially when operating expenses don’t change.</p></div>
@@ -90,6 +92,11 @@ HUB.register("5-1", {
 </section>`,
 
   data: {
+    overview: [
+      ["Net sales", 500000, "Sales after returns and discounts"],
+      ["Gross profit", 200000, "Subtract $300,000 for the goods sold"],
+      ["Net income", 50000, "Subtract $150,000 in operating expenses"]
+    ],
     chair: { entity: "Chair Depot", title: "Income Statement", date: "For the Year Ended December 31, 20X5", rows: [
       { l: "Sales", a: 500000 },
       { l: "Cost of goods sold", a: -300000, ua: true },

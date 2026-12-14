@@ -38,6 +38,9 @@ HUB.addDefs({
   "Separation of duties": ["Split tasks so no one person can both handle an asset and hide a theft of it.", "The cashier handles cash; a different employee records it in the books."],
   "Collusion": ["Two or more employees secretly working together to commit fraud.", "A cashier and a bookkeeper team up to steal cash and cover it up."],
   "Purchase order": ["The official document placing an order with a supplier.", "Purchasing issues PO #4521 for 200 laptops."],
-  "Receiving report": ["A record that ordered goods actually arrived in good condition.", "The dock counts 200 laptops, checks them, and signs the receiving report."],
+  "Receiving report": ["The warehouse’s count and condition report, including shortages or damage.", "The dock counts 200 laptops, checks them, and signs the receiving report."],
+  "Supplier invoice": ["The bill from the seller.", "An invoice for ten pairs at $40 asks the store to pay $400."],
+  "Independent verification": ["Someone else checks whether the figures agree.", "A supervisor counts the cash and compares it with the expected drawer balance."],
+  "Prenumbered documents": ["Number each form before use so gaps stand out.", "Checks 101 and 103 are on file. Find out what happened to 102."],
   "Document matching": ["Checking that the order, the delivery, and the bill all agree before paying.", "Pay the invoice only if it matches PO #4521 and the receiving report."]
 });

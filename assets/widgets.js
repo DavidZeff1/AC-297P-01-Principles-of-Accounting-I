@@ -271,6 +271,17 @@
     paint(false);
   };
 
+  /* Proportional amounts. Each row is [label, positive amount, explanation]. */
+  W.amounts = function (el, rows) {
+    var max = Math.max.apply(null, rows.map(function (row) { return row[1]; })) || 1;
+    el.innerHTML = '<div class="amounts">' + rows.map(function (row) {
+      var value = money(row[1], { dec: 0 });
+      return '<div class="amount-row ws-say"><b>' + row[0] + '</b><strong>' + value + '</strong>' +
+        '<div class="amount-track" aria-hidden="true"><i style="width:' + (100 * row[1] / max) + '%"></i></div>' +
+        '<span>' + row[2] + '</span></div>';
+    }).join("") + '</div>';
+  };
+
   /* ---------- steps: a clickable process or sequence ----------
      { items: [{ t: title, b: html }], numbered: true } */
   W.steps = function (el, d) {
@@ -281,7 +292,7 @@
     var body = el.querySelector(".st-body"), cur = 0;
     function show(i, quiet) {
       cur = i;
-      el.querySelectorAll(".st-dot").forEach(function (b, k) { b.classList.toggle("on", k === i); b.classList.toggle("done", k < i); });
+      el.querySelectorAll(".st-dot").forEach(function (b, k) { b.classList.toggle("on", k === i); b.classList.toggle("done", k < i); b.setAttribute("aria-pressed", String(k === i)); });
       body.setAttribute("aria-live", quiet ? "off" : "polite");
       body.innerHTML = '<h4>' + (d.numbered === false ? "" : "Step " + (i + 1) + ": ") + d.items[i].t + '</h4><div>' + d.items[i].b + '</div>';
       if (HUB.mountIn && body.querySelector("[data-widget]")) HUB.mountIn(body);

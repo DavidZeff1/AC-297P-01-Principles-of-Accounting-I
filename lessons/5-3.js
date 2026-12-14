@@ -9,9 +9,10 @@ HUB.register("5-3", {
   html: `
 <section class="sec" data-toc="Why perpetual">
   <div class="eyebrow kind">Concept</div>
-  <h2>Real-time inventory data</h2>
-  <p>Under the periodic system, inventory records are updated only at closing, after a physical count. That gives no real-time information about inventory levels or gross profit, which can be very costly when inventory is significant. Managers need to know what’s selling and what isn’t.</p>
-  <p>That’s why many merchants use <b>perpetual</b> inventory systems. Bar code scanners at checkout speed up the line and feed the accounting system, so each purchase or sale immediately updates inventory and cost of sales.</p>
+  <h2>Why does one sale need two entries?</h2>
+  <p>A customer buys merchandise on credit for <b>$1,500</b>. The store paid <b>$1,000</b> for it. One amount tells you what the customer owes. The other tells you what left the shelf.</p>
+  <div data-widget="amounts" data-key="overview"></div>
+  <p>A <b>perpetual</b> system updates Inventory with each purchase and sale. A <b>periodic</b> system records the sale now and calculates the cost of goods sold at period end using a physical count.</p>
   <div class="panel scroll-x">
     <table class="plain">
       <thead><tr><th></th><th>Periodic</th><th>Perpetual</th></tr></thead>
@@ -80,6 +81,11 @@ HUB.register("5-3", {
 </section>`,
 
   data: {
+    overview: [
+      ["Sale on credit", 1500, "Debit Accounts Receivable · Credit Sales"],
+      ["Cost of goods sold", 1000, "Debit Cost of Goods Sold · Credit Inventory"],
+      ["Gross profit", 500, "$1,500 less $1,000 · No third entry"]
+    ],
     entries: { entries: [
       { date: "", lines: [["Inventory", 5000, 0], ["Accounts Payable", 0, 5000]], memo: "Purchased inventory on account" },
       { date: "", lines: [["Accounts Receivable", 1500, 0], ["Sales", 0, 1500]], memo: "Sold goods at their selling price" },

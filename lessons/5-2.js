@@ -10,11 +10,13 @@ HUB.register("5-2", {
   html: `
 <section class="sec" data-toc="Periodic purchases">
   <div class="eyebrow kind">Concept</div>
-  <h2>Inventory needs careful attention</h2>
-  <p>Walk into almost any store and you’ll see a big investment in inventory. Even a profitable merchant can get into trouble if goods sit unsold and go out of style or become obsolete. (Chapter 8 is devoted to inventory; this lesson covers what’s unique to a merchant’s purchases.)</p>
+  <h2>How much do you still owe the supplier?</h2>
+  <p>You buy $5,000 of goods on account and return $1,000. The supplier offers 2% off if you pay within ten days. Apply the discount to the goods you kept.</p>
+  <div data-widget="amounts" data-key="overview"></div>
+  <p>Taking 2% of the original $5,000 would give a $100 discount. That includes $20 on goods you already sent back. Start with the <b>remaining balance</b>. Now follow each entry, starting with the original purchase.</p>
   <div class="grid2">
-    <div class="tile"><span class="k">Periodic system</span><p>Easier to implement, but less robust. Purchases are recorded in a <b>Purchases</b> account; inventory is counted at period end.</p></div>
-    <div class="tile alt"><span class="k">Perpetual system</span><p>Constant, real-time updating. A far better management tool. Covered in lesson 5.3.</p></div>
+    <div class="tile"><span class="k">Periodic system</span><p>Debit <b>Purchases</b> when you buy goods. Count the remaining inventory at period end.</p></div>
+    <div class="tile alt"><span class="k">Perpetual system</span><p>Debit <b>Inventory</b> directly. Update it again each time goods are sold. See lesson 5.3.</p></div>
   </div>
   <div data-widget="journal" data-key="purch"></div>
   <p>The <b>Purchases</b> account is neither an asset nor an expense by itself. It accumulates everything bought during the period, and that total is later divided between <b>cost of goods sold</b> (goods resold) and <b>inventory</b> (goods still on hand).</p>
@@ -36,7 +38,7 @@ HUB.register("5-2", {
 <section class="sec" data-toc="Gross vs. net method">
   <div class="eyebrow kind try">Try it</div>
   <h2>Gross method vs. net method</h2>
-  <p>A $5,000 purchase on terms 2/10, n/30. The <b>gross method</b> records the purchase at the full invoice amount and tracks discounts <i>taken</i>. The <b>net method</b> records it net of the expected discount and tracks discounts <i>lost</i>.</p>
+  <p>Start fresh with a $5,000 purchase and no returns. The terms 2/10, n/30 mean 2% off within ten days, otherwise the full amount is due in 30 days. The <b>gross method</b> records the purchase at the full invoice amount and tracks discounts <i>taken</i>. The <b>net method</b> records it net of the expected discount and tracks discounts <i>lost</i>.</p>
   <div class="panel">
     <div class="seg" role="group" aria-label="Payment timing"><button type="button" class="on" data-voice-state data-pay="in">Paid within 10 days</button><button type="button" data-voice-state data-pay="late">Paid after 10 days</button></div>
     <div class="grid2" style="margin-top:14px">
@@ -115,6 +117,11 @@ HUB.register("5-2", {
 </section>`,
 
   data: {
+    overview: [
+      ["Invoice", 5000, "You bought on credit"],
+      ["After the return", 4000, "Subtract the $1,000 return"],
+      ["Pay within 10 days", 3920, "Subtract 2% of $4,000, or $80"]
+    ],
     purch: { entries: [{ date: "", lines: [["Purchases", 5000, 0], ["Accounts Payable", 0, 5000]], memo: "Bought merchandise on account (periodic system)" }] },
     pret: { entries: [{ date: "", lines: [["Accounts Payable", 1000, 0], ["Purchase Returns and Allowances", 0, 1000]], memo: "Returned merchandise to the supplier; debit memorandum" }] },
     cost: {

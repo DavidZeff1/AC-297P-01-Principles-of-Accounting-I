@@ -104,6 +104,8 @@ const CLICKABLES = [".flow-step", ".users-svg .node", ".era-btn", ".flip", "[dat
     for (let k = 0; k <= quiz.length; k++) {
       await open();
       for (let i = 0; i < quiz.length; i++) {
+        if (i) await page.locator('[data-widget="quiz"] .check-next').click();
+        await add(id, await all());
         const j = i < k ? quiz[i] : (quiz[i] === 0 ? 1 : 0);
         await page.locator(`.quiz-q[data-i="${i}"] .opt[data-j="${j}"]`).click(); await wait(220);
         await add(id, await spoken());
@@ -116,10 +118,11 @@ const CLICKABLES = [".flow-step", ".users-svg .node", ".era-btn", ".flip", "[dat
         for (const cats of sorters) for (const cat of cats) {
           await page.evaluate(([row, cat, right]) => {
             const r = document.querySelectorAll(".sorter-item")[row];
+            if (r.hidden) r.closest(".check-deck").querySelector(".check-next").click();
             const b = [...r.querySelectorAll(".choice")].find(x => (x.getAttribute("data-cat") === cat) === right);
             b.click();
           }, [row++, cat, right]);
-          await wait(220); await add(id, await spoken());
+          await wait(220); await add(id, await spoken()); await add(id, await all());
         }
         await add(id, await all());
       } else {

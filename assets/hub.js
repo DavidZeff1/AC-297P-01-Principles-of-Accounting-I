@@ -291,87 +291,126 @@
     });
   }
 
+  /* The same pacing for short classification exercises and end-of-lesson checks.
+     Keep each row mounted so review, narration and keyboard focus use the original text. */
   function sorter(el, cfg) {
     if (!cfg) return;
-    var score = 0, answered = 0;
-    var h = '<div class="sorter">';
-    cfg.items.forEach(function (it, i) {
-      h += '<div class="sorter-item" data-i="' + i + '"><div class="q">' + it.text + '</div><div class="choice-row">';
-      cfg.categories.forEach(function (c) { h += '<button type="button" class="choice" data-cat="' + c.id + '">' + c.label + '</button>'; });
-      h += '</div></div>';
+    var questions = cfg.items.map(function (it) {
+      return { q: it.text, options: cfg.categories.map(function (c) { return c.label; }),
+        answer: cfg.categories.findIndex(function (c) { return c.id === it.cat; }), why: it.why };
     });
-    h += '</div><div class="scoreline"><span id="' + (el.id || "s") + '-score">0 of ' + cfg.items.length + ' sorted</span><button type="button" class="btn ghost small" data-reset>Reset</button></div>';
-    el.innerHTML = h;
-    var scoreEl = el.querySelector(".scoreline span");
-    el.querySelectorAll(".sorter-item").forEach(function (row) {
-      var it = cfg.items[+row.getAttribute("data-i")];
-      row.querySelectorAll(".choice").forEach(function (b) {
-        b.addEventListener("click", function () {
-          var ok = b.getAttribute("data-cat") === it.cat;
-          row.querySelectorAll(".choice").forEach(function (x) {
-            x.disabled = true;
-            if (x.getAttribute("data-cat") === it.cat) x.classList.add("right");
-          });
-          if (!ok) b.classList.add("wrong");
-          var fb = document.createElement("div");
-          fb.className = "feedback " + (ok ? "right" : "wrong");
-          fb.innerHTML = (ok ? "<b>Correct.</b> " : "<b>Not quite.</b> ") + it.why;
-          row.appendChild(fb);
-          if (HUB.voice) HUB.voice.say(fb);
-          answered++; if (ok) score++;
-          scoreEl.textContent = answered === cfg.items.length ? "You sorted " + score + " of " + cfg.items.length + " correctly." : answered + " of " + cfg.items.length + " sorted · " + score + " correct";
-        });
-      });
-    });
-    el.querySelector("[data-reset]").addEventListener("click", function () { sorter(el, cfg); });
+    checkDeck(el, questions, null, cfg.categories);
   }
 
   function quiz(el, qs, id) {
-    var letters = "ABCDEF", answered = 0, right = 0;
-    var h = '';
+    checkDeck(el, qs, id, null);
+  }
+
+  function checkDeck(el, all, id, categories, retry) {
+    var qs = retry || all, missed = [], current = 0;
+    if (!qs.length) return;
+    var short = !!categories, single = short && qs.length === 1;
+    var h = '<div class="check-deck">';
+    if (!single) h += '<div class="check-head"><span></span><progress max="' + qs.length + '" value="0" aria-label="Questions answered"></progress></div>';
     qs.forEach(function (q, i) {
-      h += '<div class="quiz-q" data-i="' + i + '"><div class="stem"><span class="n">' + String(i + 1).padStart(2, "0") + '</span><span>' + q.q + '</span></div><div class="opts">';
-      q.options.forEach(function (o, j) { h += '<button type="button" class="opt" data-j="' + j + '"><span class="letter">' + letters[j] + '</span><span>' + o + '</span></button>'; });
+      h += '<div class="' + (short ? 'sorter-item' : 'quiz-q') + '" data-i="' + i + '"' + (i ? ' hidden' : '') + '>';
+      h += short ? '<div class="q" tabindex="-1">' + q.q + '</div><div class="choice-row">' :
+        '<div class="stem" tabindex="-1"><span class="n">' + String(i + 1).padStart(2, "0") + '</span><span>' + q.q + '</span></div><div class="opts">';
+      q.options.forEach(function (o, j) {
+        h += short ? '<button type="button" class="choice" data-cat="' + categories[j].id + '">' + o + '</button>' :
+          '<button type="button" class="opt" data-j="' + j + '"><span class="letter">' + String.fromCharCode(65 + j) + '</span><span>' + o + '</span></button>';
+      });
       h += '</div></div>';
     });
-    h += '<div class="quiz-result" hidden></div>';
-    el.innerHTML = h;
-    var result = el.querySelector(".quiz-result"), fbLast = null;
-    if (HUB.voice) HUB.voice.decorateQuiz(el);
-    el.querySelectorAll(".quiz-q").forEach(function (qe) {
-      var q = qs[+qe.getAttribute("data-i")];
-      qe.querySelectorAll(".opt").forEach(function (b) {
+    el.innerHTML = h + '<button type="button" class="btn check-next" hidden>Next question →</button>' +
+      '<div class="quiz-result" hidden></div></div>';
+    var rows = el.querySelectorAll(short ? ".sorter-item" : ".quiz-q");
+    var next = el.querySelector(".check-next"), result = el.querySelector(".quiz-result");
+    var head = el.querySelector(".check-head");
+    if (HUB.voice && !short) HUB.voice.decorateQuiz(el);
+    function count(n) {
+      if (!head) return;
+      head.querySelector("span").textContent = (retry ? "Retry · " : "") + "Question " + (current + 1) + " of " + qs.length;
+      head.querySelector("progress").value = n;
+    }
+    function focusQuestion() {
+      var prompt = el.querySelector(".quiz-q:not([hidden]) .stem, .sorter-item:not([hidden]) .q");
+      prompt.focus({ preventScroll: true });
+      var box = el.getBoundingClientRect();
+      if (box.top < 85 || box.bottom > window.innerHeight) el.scrollIntoView({ block: "start" });
+    }
+    function restart(subset) {
+      checkDeck(el, all, id, categories, subset);
+      focusQuestion();
+    }
+    count(0);
+    next.addEventListener("click", function () {
+      rows[current].hidden = true;
+      rows[++current].hidden = false;
+      next.hidden = true;
+      count(current);
+      focusQuestion();
+      if (HUB.voice) HUB.voice.say(rows[current]);
+    });
+    rows.forEach(function (row, i) {
+      var q = qs[i], buttons = row.querySelectorAll(short ? ".choice" : ".opt");
+      buttons.forEach(function (b, j) {
         b.addEventListener("click", function () {
-          var j = +b.getAttribute("data-j"), ok = j === q.answer;
-          qe.querySelectorAll(".opt").forEach(function (x) {
-            x.disabled = true;
-            if (+x.getAttribute("data-j") === q.answer) x.classList.add("right");
-          });
-          if (!ok) b.classList.add("wrong");
+          if (i !== current || b.disabled) return;
+          var ok = j === q.answer;
+          buttons.forEach(function (opt) { opt.disabled = true; });
+          buttons[q.answer].classList.add("right");
+          if (!ok) { b.classList.add("wrong"); missed.push(q); }
           var fb = document.createElement("div");
           fb.className = "feedback " + (ok ? "right" : "wrong");
-          fb.innerHTML = (ok ? "<b>Correct.</b> " : "<b>Not quite.</b> ") + q.why;
-          qe.appendChild(fb);
-          fbLast = fb;
-          if (HUB.voice && answered + 1 < qs.length) HUB.voice.say(fb);
-          answered++; if (ok) right++;
-          if (answered === qs.length) finish();
+          fb.setAttribute("role", "status");
+          fb.innerHTML = (ok ? "<b>Correct.</b> " : "<b>Correct answer — " + q.options[q.answer] + ".</b> ") +
+            ((!ok && q.hints && q.hints[j]) || q.why || "");
+          row.appendChild(fb);
+          count(current + 1);
+          if (i + 1 === qs.length) finish(fb);
+          else {
+            next.hidden = false;
+            next.focus({ preventScroll: true });
+            next.scrollIntoView({ block: "nearest" });
+            if (HUB.voice) HUB.voice.say(fb);
+          }
         });
       });
     });
-    function finish() {
-      var pct = Math.round(100 * right / qs.length), pass = pct >= 75;
-      state.quiz[id] = Math.max(state.quiz[id] || 0, pct);
-      if (pass) state.done[id] = true;
-      save(); updateProgress(); if (api.repaintComplete) api.repaintComplete();
+    function finish(fb) {
+      var right = qs.length - missed.length, pct = Math.round(100 * right / qs.length), pass = pct >= 75;
+      var graded = !short && !retry;
+      if (graded) {
+        state.quiz[id] = Math.max(state.quiz[id] || 0, pct);
+        if (pass) state.done[id] = true;
+        save(); updateProgress(); if (api.repaintComplete) api.repaintComplete();
+        if (pass) toast("Passed · lesson marked complete");
+      }
       result.hidden = false;
-      result.classList.toggle("fail", !pass);
-      result.innerHTML = '<div class="big">' + pct + '%</div><div style="flex:1;min-width:200px"><b>' + right + ' of ' + qs.length + ' correct.</b> ' +
-        (pass ? 'That clears the 75% bar Canvas uses for “Did You Learn?”. This lesson is marked complete.' : 'Canvas needs 75% on “Did You Learn?”. Review the explanations above, then try again.') +
-        '</div><button type="button" class="btn ghost small">Retake</button>';
-      result.querySelector("button").addEventListener("click", function () { quiz(el, qs, id); el.scrollIntoView({ block: "start" }); });
-      if (pass) toast("Passed · lesson marked complete");
-      if (HUB.voice) HUB.voice.say(fbLast.textContent + " " + result.textContent.replace("Retake", ""));
+      result.classList.toggle("fail", graded && !pass);
+      var status = right + ' of ' + qs.length + ' correct.';
+      if (graded) status += pass ? " Lesson complete." : " Try the full check again to reach 75%.";
+      if (retry && !short) status += " This practice round keeps your full score unchanged.";
+      result.innerHTML = (graded ? '<div class="big">' + pct + '%</div>' : '') +
+        (single ? '' : '<div role="status">' + status + '</div>') +
+        (missed.length && !single ? '<button type="button" class="btn small" data-missed>Retry missed (' + missed.length + ')</button>' : '') +
+        (qs.length > 1 ? '<button type="button" class="btn ghost small" aria-expanded="false" data-review>Review answers</button>' : '') +
+        '<button type="button" class="btn ghost small" data-reset>' + (short ? 'Reset' : 'Retake full check') + '</button>';
+      result.querySelector("[data-reset]").onclick = function () { restart(); };
+      var again = result.querySelector("[data-missed]"), review = result.querySelector("[data-review]");
+      if (again) again.onclick = function () { restart(missed); };
+      if (review) review.onclick = function () {
+        var expand = review.getAttribute("aria-expanded") === "false";
+        rows.forEach(function (row, i) { row.hidden = !expand && i !== current; });
+        head.hidden = expand;
+        review.textContent = expand ? "Close review" : "Review answers";
+        review.setAttribute("aria-expanded", String(expand));
+        if (expand) focusQuestion();
+      };
+      result.querySelector("button").focus({ preventScroll: true });
+      result.scrollIntoView({ block: "nearest" });
+      if (HUB.voice) HUB.voice.say(single ? fb : fb.textContent + " " + status);
     }
   }
 
