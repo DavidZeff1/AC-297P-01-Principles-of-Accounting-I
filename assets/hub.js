@@ -99,6 +99,7 @@
       return;
     }
     state.last = id; save();
+    var example = HUB.guides && HUB.examples && HUB.examples[id];
 
     var h = '<div class="focusbar" id="focusbar"><div class="wrap fb-row">' +
       '<button type="button" class="fb-exit" id="fb-exit" aria-label="Exit focus mode">✕<span> Exit focus</span></button>' +
@@ -111,16 +112,18 @@
       '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="2.5"/></svg>Focus mode</button>' +
       '<button type="button" class="btn ghost small listen-btn" id="listen-btn" title="Read this lesson aloud (V toggles voice-over)">' + (HUB.voice ? HUB.voice.iconSpeaker : '') + 'Read aloud</button></div>';
     h += '<div class="lesson-title"><div class="lesson-tab">' + meta.num + '</div><h1>' + esc(meta.title) + '</h1></div>';
+    if (example) h += '<button type="button" class="gx-outline" aria-expanded="false" aria-controls="gx-outline-body">Lesson overview and goals</button><div id="gx-outline-body" hidden>';
     if (def.summary) h += '<p class="lesson-sub">' + def.summary + '</p>';
-    if (HUB.talk && HUB.talk.has(id)) h += '<section class="talk" id="talk" aria-label="Audio lesson"></section>';
     if (def.objectives) {
       h += '<div class="objectives">';
       def.objectives.forEach(function (o, i) { h += '<div class="objective"><b>' + (i + 1) + '</b><span>' + o + '</span></div>'; });
       h += '</div>';
     }
+    if (example) h += '</div>';
+    if (HUB.talk && HUB.talk.has(id)) h += '<section class="talk" id="talk" aria-label="Audio lesson"></section>';
     h += '</div></header>';
     h += '<div class="wrap lesson-layout"><aside class="toc"><div class="eyebrow">In this lesson</div><ol id="toc"></ol></aside>';
-    h += '<main class="lesson-body" id="lesson-body">' + def.html;
+    h += '<main class="lesson-body" id="lesson-body">' + (example ? HUB.guides.render(example) : "") + def.html;
     h += '<nav class="focus-nav" id="focus-nav"><button type="button" id="fn-prev"></button><button type="button" class="next" id="fn-next"></button></nav>';
     h += '<footer class="lesson-foot"><div class="complete-row"><button class="btn" id="complete-btn"></button><span class="hint" id="complete-hint"></span></div>';
     h += '<nav class="foot-nav">';
@@ -136,6 +139,14 @@
     if (typeof def.init === "function") {
       try { def.init(body, api); } catch (e) { console.error("Lesson init failed", e); }
     }
+    if (example) {
+      var outline = app.querySelector(".gx-outline"), goals = document.getElementById("gx-outline-body");
+      outline.addEventListener("click", function () {
+        goals.hidden = !goals.hidden;
+        outline.setAttribute("aria-expanded", String(!goals.hidden));
+      });
+    }
+    if (HUB.guides) HUB.guides.bind(body, def, example);
     setupFocus(body);
     var lb = document.getElementById("listen-btn");
     lb.addEventListener("click", function () { if (HUB.voice) HUB.voice.listenAll(); });

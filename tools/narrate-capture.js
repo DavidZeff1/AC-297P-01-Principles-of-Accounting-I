@@ -64,6 +64,17 @@ const CLICKABLES = [".flow-step", ".users-svg .node", ".era-btn", ".flip", "[dat
     await open();
     await add(id, await all());
 
+    /* Include the optional outline and both responses to the opening case. */
+    if (await page.locator(".gx-outline").count()) {
+      await page.locator(".gx-outline").click();
+      await add(id, await all());
+      await page.locator(".gx-outline").click();
+      for (const option of await page.locator(".gx-options .opt").all()) {
+        await option.click(); await wait(220);
+        await add(id, await spoken());
+        await page.locator(".gx-reset").click();
+      }
+    }
     /* click through every interactive state */
     for (const sel of CLICKABLES) {
       const n = await page.locator(sel).count();
